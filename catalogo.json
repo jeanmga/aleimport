@@ -6,6 +6,30 @@
   ],
   "produtos": [
     {
+      "id": "p_1797708113944",
+      "name": "Perfume Mont Blanc Individuel 75ml",
+      "category": "Perfumaria",
+      "price": 196,
+      "stock": 0,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/individuel/individuel1.jpg"
+      ],
+      "description": "Pirâmide olfativa\nTopo: Lavanda, alecrim, canela, abacaxi, zimbro, coentro e menta (variações em catálogos também citam bergamota).\nCoração: Flor de laranjeira, violeta, gerânio e jasmim.\nFundo: Sândalo, âmbar, almíscar, patchouli, baunilha e fava tonka (com nuances de framboesa e cacau escuro em fontes de perfumaria).\nComo ele se comporta na pele\nFamília e acordes: Listado como oriental amadeirado, ele equilibra frescor aromático com calor doce e atalcado.\nFixação e projeção: Avaliações no Parfumo e na Scentapedia apontam fixação moderada a boa (cerca de 4–8 horas) e projeção mais contida após as primeiras horas.\nOcasiões: Funciona bem no escritório, em encontros casuais e em dias amenos, sem pesar como um oriental denso.",
+      "featured": false
+    },
+    {
+      "id": "p_1797707795391",
+      "name": "Perfume Silver Scent Jacques Bogart 100ml",
+      "category": "Perfumaria",
+      "price": 139,
+      "stock": 0,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/silverscent/silver1.jpg"
+      ],
+      "description": "Silver Scent Eau de Toilette da Jacques Bogart é um perfume masculino clássico de 2006, conhecido por seu contraste entre frescor cítrico e fundo quente, doce e amadeirado.\n\nPirâmide olfativa\nTopo: flor de laranjeira e limão.\nCoração: lavanda, cardamomo, noz-moscada, coentro, alecrim e gerânio.\nFundo: lichia, fava tonka, madeira de teca e vetiver.\nComo ele se comporta na pele\nFamília e acordes: aparece em catálogos como âmbar amadeirado ou oriental amadeirado, com destaque aromático, cítrico, especiado e um toque adocicado frutado.\nPresença e duração: avaliações em comunidades como o Parfumo e relatos de compradores apontam fixação e projeção acima da média, além de bom custo-benefício.\nOcasiões: funciona melhor à noite, em dias amenos ou frios e em encontros onde você quer um rastro marcante.",
+      "featured": false
+    },
+    {
       "id": "p_1797704414424",
       "name": "Perfume Lady Million Paco Rabanne Eau de Parfum 80ml Feminino",
       "category": "Perfumaria",
