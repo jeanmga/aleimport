@@ -697,12 +697,35 @@
         }
 
         /* =========================================================
-           PERSISTÊNCIA (localStorage)
+           PERSISTÊNCIA (catalogo.json + localStorage)
         ========================================================= */
         async function loadData() {
             try {
-                const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-                products = savedProducts ? JSON.parse(savedProducts) : structuredClone(DEFAULT_PRODUCTS);
+                let loadedProducts = null;
+
+                // 1. Tenta carregar o arquivo online catalogo.json (sem cache antigo)
+                try {
+                    const response = await fetch('./catalogo.json?t=' + Date.now(), { cache: 'no-store' });
+                    if (response.ok) {
+                        const jsonData = await response.json();
+                        if (Array.isArray(jsonData)) {
+                            loadedProducts = jsonData;
+                        }
+                    }
+                } catch (fetchErr) {
+                    console.warn('Não foi possível carregar catalogo.json, usando fallback local:', fetchErr);
+                }
+
+                // 2. Se não houver catalogo.json, usa o localStorage ou os exemplos
+                if (loadedProducts !== null) {
+                    products = loadedProducts;
+                    try {
+                        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+                    } catch (e) {}
+                } else {
+                    const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                    products = savedProducts ? JSON.parse(savedProducts) : structuredClone(DEFAULT_PRODUCTS);
+                }
 
                 // Migra produtos antigos que tinham apenas `image` para `images[]`
                 products = products.map(p => ({
@@ -1548,7 +1571,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `ale-import-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.download = 'catalogo.json';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
