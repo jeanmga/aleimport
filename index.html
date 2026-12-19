@@ -504,6 +504,7 @@
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_ADMIN_HASH = 'ale_import_admin_hash_v2';
+        const CATALOG_VERSION = '2026-12-19-1'; // Altere a cada publicação para forçar atualização do catálogo
         const DEFAULT_WHATSAPP = '5544991776073'; // Coloque seu número: 55 + DDD + Número
         const DEFAULT_ADMIN_HASH = '4426f405580f6e34162bced8837b99f59e8b4e3f639ebe7d2c9d6e6f69e86370'; // Hash SHA-256
 
@@ -704,17 +705,16 @@
                 let loadedProducts = null;
                 let loadedCategories = null;
 
-                // 1. Tenta carregar o arquivo online catalogo.json (sem cache antigo)
+                // 1. Prioriza sempre o catalogo.json online com versionamento para reduzir cache de clientes
                 try {
-                    const response = await fetch('./catalogo.json?t=' + Date.now(), { cache: 'no-store' });
+                    const catalogUrl = `./catalogo.json?v=${encodeURIComponent(CATALOG_VERSION)}&t=${Date.now()}`;
+                    const response = await fetch(catalogUrl, { cache: 'no-store' });
                     if (response.ok) {
                         const jsonData = await response.json();
                         if (Array.isArray(jsonData)) {
-                            // Compatibilidade com formato antigo (apenas array de produtos)
                             loadedProducts = jsonData;
                             loadedCategories = [];
                         } else if (jsonData && Array.isArray(jsonData.produtos)) {
-                            // Novo formato com { categorias, produtos }
                             loadedProducts = jsonData.produtos;
                             loadedCategories = Array.isArray(jsonData.categorias) ? jsonData.categorias : [];
                         }
@@ -723,7 +723,7 @@
                     console.warn('Não foi possível carregar catalogo.json, usando fallback local:', fetchErr);
                 }
 
-                // 2. Se não houver catalogo.json, usa o localStorage ou os exemplos
+                // 2. Se o fetch falhar (offline/erro), usa localStorage como fallback; se online, sincroniza
                 if (loadedProducts !== null) {
                     products = loadedProducts;
                     categoriesList = loadedCategories || [];
@@ -736,6 +736,9 @@
                     const savedCategories = localStorage.getItem(STORAGE_KEY_CATEGORIES);
                     products = savedProducts ? JSON.parse(savedProducts) : structuredClone(DEFAULT_PRODUCTS);
                     categoriesList = savedCategories ? JSON.parse(savedCategories) : [];
+                    if (savedProducts) {
+                        showToast('Exibindo catálogo salvo localmente (sem conexão com catalogo.json).', 'error');
+                    }
                 }
 
                 // Migra produtos antigos que tinham apenas `image` para `images[]`
