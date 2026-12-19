@@ -2,9 +2,36 @@
   "categorias": [
     "Perfumaria",
     "Cosméticos",
-    "Miniaturas"
+    "Miniaturas",
+    "Utilidades Domésticas"
   ],
   "produtos": [
+    {
+      "id": "p_1797715742771",
+      "name": "Perfumador de Roupas Arm & Hammer Light Lavender Escape 680g (24 oz)",
+      "category": "Utilidades Domésticas",
+      "price": 122,
+      "stock": 2,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/limpeza/armhammer/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/limpeza/armhammer/image2.jpeg"
+      ],
+      "description": "Cristais perfumados para lavagem com aroma leve de lavanda, sem corantes, parabenos ou perfumes pesados. Dissolvem em água fria e funcionam em máquinas padrão ou HE.\n\nConteúdo: 1 frasco de 680 g (24 oz).\nIndicação: roupas do dia a dia, toalhas, roupas de cama e tecidos laváveis.\nUso: adicione no cesto antes das roupas e siga com o sabão habitual.",
+      "featured": false
+    },
+    {
+      "id": "p_1797714971401",
+      "name": "Desodorante Spray Corporal Secret Whole Body Peach & Vanilla Blossoms 28g – Sem Alumínio",
+      "category": "Cosméticos",
+      "price": 74,
+      "stock": 6,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/secretwholebody/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/secretwholebody/image1.jpeg"
+      ],
+      "description": "Secret Whole Body Deodorant Spray – Peach & Vanilla Blossoms (28 g / 1.0 oz)\n\nDesodorante em spray corporal sem alumínio e com pH balanceado, desenvolvido para proteção contra odores por até 72 horas em áreas sensíveis e de uso diário. Combina notas suaves de pêssego e flores de baunilha em um formato compacto de 28 g, fácil de levar na bolsa ou em viagens.\n\nIndicação: pele sensível, uso diário e retoques rápidos ao longo do dia.\nDiferenciais: fórmula sem alumínio, pH balanceado e fragrância frutada floral leve.\nConteúdo: 1 frasco spray de 28 g (1.0 oz).",
+      "featured": false
+    },
     {
       "id": "p_1797711350138",
       "name": "Perfume Silver Scent Intense Jacques Bogart 100ml edt",
@@ -159,24 +186,24 @@
       "price": 49,
       "stock": 5,
       "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image0.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image3.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image4.jpg"
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image2.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image3.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image4.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image5.jpeg"
       ],
       "description": "A Palmer's Cocoa Butter Formula Daily Skin Therapy é uma loção corporal de terapia diária intensiva, formulada especialmente para aliviar e transformar peles secas e ásperas. Enriquecida com manteiga de cacau pura e vitamina E, atua suavizando marcas, uniformizando o tom da pele e garantindo 48 horas de hidratação profunda.\n\nFórmula: Manteiga de cacau pura + Vitamina E\nAção: Alivia a pele seca e áspera, suaviza marcas e uniformiza o tom\nHidratação: 48 horas de proteção intensiva\nTamanho: 50 ml (1.7 fl. oz.) — frasco compacto, prático para levar na bolsa ou em viagens\nRecomendação: Produto importado e recomendado por dermatologistas",
       "featured": false
     },
     {
       "id": "p_1797683646615",
-      "name": "Palmer´s Coconut Oil Formula 50ml",
+      "name": "Loção Hidratante Corporal Palmer´s Coconut Oil Formula 50ml",
       "category": "Cosméticos",
       "price": 49,
       "stock": 5,
       "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpg"
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpeg"
       ],
       "description": "Palmer's Coconut Oil Formula® – Loção Hidratante Corporal Diária (50 ml / 1.7 fl. oz.)\n\nDeixe sua pele macia, nutrida e com um toque sedoso o dia todo! A loção hidratante Palmer's Coconut Hydrate combina o poder do óleo de coco com Vitamina E e Café Verde para oferecer uma hidratação profunda e duradoura, com aquele aroma tropical suave e delicioso.\n\nPrincipais benefícios:\n\nHidratação por 48 horas: Mantém a pele nutrida e protegida contra o ressecamento.\nCom Vitamina E e Café Verde: Ajuda a revitalizar a pele, promovendo uma aparência saudável e radiante (youthful radiance).\nDermatologicamente aprovado: Fórmula suave e segura para o uso diário.\nTamanho ideal (50 ml): Perfeito para levar na bolsa, mochila, nécessaire ou em viagens.\n\nInformações do produto:\n\nMarca: Palmer's (Original / Importado)\nLinha: Coconut Oil Formula – Coconut Hydrate\nConteúdo: 50 ml / 1.7 fl. oz.\nIndicação: Hidratação corporal diária para todos os tipos de pele.\n\nModo de usar:\nAplique generosamente sobre o corpo limpo e seco, massageando suavemente até a completa absorção. Use diariamente ou sempre que sentir necessidade de hidratação extra.",
       "featured": false
