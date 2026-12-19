@@ -6,6 +6,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1797711350138",
+      "name": "Perfume Silver Scent Intense Jacques Bogart 100ml edt",
+      "category": "Perfumaria",
+      "price": 149,
+      "stock": 0,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/silverintense/silverintense1.jpg"
+      ],
+      "description": "O Silver Scent Intense da Jacques Bogart é um perfume masculino oriental fougère lançado em 2009, conhecido por ser encorpado, doce e de alta projeção.\n\nPirâmide olfativa\nTopo: flor de laranjeira africana, laranja amarga e limão de Amalfi.\nCoração: lavanda, gerânio, noz-moscada, cardamomo, alecrim e coentro.\nFundo: fava tonka, madeira de oud (agarwood), madeira de teca, musgo de carvalho e vetiver.\nComo ele se comporta\nEstilo do cheiro: mistura um frescor cítrico e aromático na saída com um fundo bem doce, amadeirado e levemente resinoso.\nPerformance: usuários em plataformas como o Parfumo costumam destacar fixação e projeção acima da média, além de um perfil sintético marcante.\nOcasiões: funciona melhor em noites, festas e dias mais frios (outono e inverno), já que o dulçor com oud pesa no calor.",
+      "featured": false
+    },
+    {
       "id": "p_1797708113944",
       "name": "Perfume Mont Blanc Individuel 75ml",
       "category": "Perfumaria",
