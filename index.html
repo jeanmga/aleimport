@@ -458,7 +458,14 @@
                 <!-- Lista de Produtos, Edição Rápida & Backup JSON -->
                 <div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                        <h3 class="text-sm font-bold text-black">Produtos Cadastrados & Controle de Estoque</h3>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h3 class="text-sm font-bold text-black">Produtos Cadastrados & Controle de Estoque</h3>
+                            <select id="admin-sort-select" aria-label="Ordenar produtos" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold text-zinc-700 focus:outline-none focus:ring-2 focus:ring-cyan">
+                                <option value="cadastro">Ordem de cadastro</option>
+                                <option value="alpha-asc">Título (A → Z)</option>
+                                <option value="alpha-desc">Título (Z → A)</option>
+                            </select>
+                        </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button id="export-json-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-xs font-semibold text-black transition-colors cursor-pointer">
                                 <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-dark"></i>
@@ -602,6 +609,7 @@
         let activeCategory = 'Todos';
         let searchQuery = '';
         let catalogShuffleOrder = [];
+        let adminSortOrder = 'cadastro';
 
         // Estado do Carrossel
         let carouselIndex = 0;
@@ -1467,14 +1475,26 @@
             lucide.createIcons();
         }
 
+        function getSortedAdminProducts() {
+            const list = products.slice();
+            if (adminSortOrder === 'alpha-asc') {
+                return list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { sensitivity: 'base' }));
+            }
+            if (adminSortOrder === 'alpha-desc') {
+                return list.sort((a, b) => (b.name || '').localeCompare(a.name || '', 'pt-BR', { sensitivity: 'base' }));
+            }
+            return list;
+        }
+
         function renderAdminTable() {
             const tbody = document.getElementById('admin-products-tbody');
-            if (products.length === 0) {
+            const rows = getSortedAdminProducts();
+            if (rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Nenhum produto cadastrado.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = products.map(prod => `
+            tbody.innerHTML = rows.map(prod => `
                 <tr class="hover:bg-zinc-50">
                     <td class="px-4 py-3 font-semibold text-black max-w-[200px] truncate" title="${prod.name}">${prod.name}</td>
                     <td class="px-4 py-3 text-zinc-600">${prod.category}</td>
@@ -1736,6 +1756,11 @@
         document.getElementById('search-input').addEventListener('input', (e) => {
             searchQuery = e.target.value;
             renderProducts();
+        });
+
+        document.getElementById('admin-sort-select').addEventListener('change', (e) => {
+            adminSortOrder = e.target.value;
+            renderAdminTable();
         });
 
         // Inicialização ao carregar a página
