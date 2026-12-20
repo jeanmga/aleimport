@@ -1,0 +1,32 @@
+{
+  "numero": 101,
+  "id": "PED-101",
+  "pasta_sugerida": "pedidos/01-pendente/pedido101.json",
+  "criado_em": "2026-12-20T22:03:22.919Z",
+  "retirada_pessoalmente": false,
+  "valores": {
+    "subtotal": 1,
+    "frete": 0.5,
+    "total": 1.5
+  },
+  "itens": [
+    {
+      "id": "TEST-1RL",
+      "title": "Item de Teste - Validacao de Conta",
+      "unit_price": 1,
+      "quantity": 1
+    }
+  ],
+  "cliente": {
+    "nome": "JEAN CARLO ANGELI",
+    "cpf": "02014801908",
+    "email": "jeanmga@hotmail.com",
+    "telefone": "44998651993",
+    "endereco": "R. Moscados, 74",
+    "complemento": "apto 1301",
+    "cidade": "Maringá",
+    "uf": "PR",
+    "observacao": "Pagamento de teste R$ 1,00"
+  },
+  "pagamento_link": "https://sandbox.mercadopago.com.br/checkout/v1/redirect?pref_id=3954806322-6adef435-ee18-4b0e-ac21-697f50ce2ab1"
+}
