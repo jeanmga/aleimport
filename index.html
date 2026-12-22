@@ -259,7 +259,7 @@
 
             <div id="checkout-confirmation" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
                 <div class="text-sm font-extrabold text-emerald-900">Pedido <span id="conf-order-id"></span> registrado!</div>
-                <p class="text-xs text-emerald-800">Os dados do pedido foram enviados automaticamente para o atendimento.</p>
+                <p id="conf-github-status" class="text-xs text-emerald-800">Os dados do pedido foram enviados para o atendimento.</p>
                 <div class="flex flex-col gap-2">
                     <a id="conf-mp-link" href="#" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center">
                         Pagar no Mercado Pago
@@ -334,7 +334,6 @@
             </div>
 
             <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-                <!-- Abas internas do Painel Admin -->
                 <div class="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-3">
                     <button id="admin-tab-products" type="button" class="px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer">
                         Produtos & Estoque
@@ -459,8 +458,14 @@
                 <div id="admin-sales-view" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-50 border border-zinc-200 rounded-xl p-4">
                         <div class="flex flex-wrap items-center gap-2">
+                            <button id="sync-github-orders-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black hover:bg-zinc-800 text-cyan text-xs font-extrabold cursor-pointer">
+                                Atualizar do GitHub
+                            </button>
+                            <button id="change-worker-key-btn" type="button" class="px-3 py-2 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold cursor-pointer">
+                                Chave Worker
+                            </button>
                             <label class="px-3.5 py-2 rounded-xl bg-cyan hover:bg-cyan-dark text-black text-xs font-extrabold cursor-pointer">
-                                Carregar Pasta / JSONs
+                                Backup Local (JSONs)
                                 <input id="sales-files-input" type="file" accept=".json,application/json" multiple webkitdirectory class="hidden">
                             </label>
                             <select id="sales-stage-filter" class="px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs font-semibold">
@@ -468,8 +473,8 @@
                                 <option value="01-pendente">01-pendente</option>
                                 <option value="02-pago-preparo">02-pago-preparo</option>
                                 <option value="03-enviado">03-enviado</option>
-                                <option value="04-entregue">04-entregue</option>
-                                <option value="99-cancelado">99-cancelado</option>
+                                <option value="04-concluido">04-concluido</option>
+                                <option value="05-cancelado">05-cancelado</option>
                             </select>
                             <select id="sales-order-sort" class="px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs font-semibold">
                                 <option value="desc">Pedido (maior → menor)</option>
@@ -480,6 +485,10 @@
                             <div class="text-[11px] text-zinc-500 font-semibold">Total Confirmado (02–04)</div>
                             <div id="sales-revenue-total" class="text-lg font-black text-emerald-700">R$ 0,00</div>
                         </div>
+                    </div>
+
+                    <div id="sales-sync-status" class="text-xs text-zinc-500 px-1">
+                        Sincronização direta com o repositório privado <strong>aleimport-pedidos</strong> via Cloudflare Worker.
                     </div>
 
                     <div class="overflow-x-auto border border-zinc-200 rounded-xl">
@@ -495,7 +504,7 @@
                                 </tr>
                             </thead>
                             <tbody id="sales-orders-tbody" class="divide-y divide-zinc-200 bg-white">
-                                <tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Selecione a pasta pedidos/ ou os arquivos .json para montar a lista.</td></tr>
+                                <tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Clique em "Atualizar do GitHub" para carregar os pedidos.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -505,14 +514,18 @@
     </div>
 
     <script>
-        const WORKER_URL = 'https://aleimport-mp.jeanmgapr.workers.dev/';
+        const WORKER_BASE = 'https://aleimport-mp.jeanmgapr.workers.dev';
+        const WORKER_CHECKOUT_URL = `${WORKER_BASE}/`;
+        const ADMIN_KEY_SESSION = 'ale_admin_api_key';
+        const ORDER_STAGES = ['01-pendente', '02-pago-preparo', '03-enviado', '04-concluido', '05-cancelado'];
+
         const FRETE_PADRAO = 25.00;
         const STORAGE_KEY_PRODUCTS = 'ale_import_products_v2';
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_ADMIN_HASH = 'ale_import_admin_hash_v2';
         const STORAGE_KEY_NEXT_ORDER = 'ale_next_order_num';
-        const CATALOG_VERSION = '2026-12-20-mp-tg-vendas';
+        const CATALOG_VERSION = '2026-12-21-gh-orders-live';
         const DEFAULT_WHATSAPP = '5544991776073';
         const DEFAULT_ADMIN_HASH = '4426f405580f6e34162bced8837b99f59e8b4e3f639ebe7d2c9d6e6f69e86370';
 
@@ -535,6 +548,7 @@
         let salesOrders = [];
         let salesStageFilter = 'ALL';
         let salesOrderSort = 'desc';
+        let isSyncingOrders = false;
 
         function formatCurrency(v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
         function formatPhoneDisplay(num) {
@@ -549,7 +563,7 @@
             t.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-sm font-medium ${type === 'error' ? 'bg-red-600 text-white border-red-700' : 'bg-black text-white border-cyan'}`;
             t.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-cyan'}"></span><span>${msg}</span>`;
             c.appendChild(t);
-            setTimeout(() => t.remove(), 3200);
+            setTimeout(() => t.remove(), 3400);
         }
         function getPlaceholderImage(text) { return `https://placehold.co/800x600/09090b/06B6D4?text=${encodeURIComponent((text || 'ALE Import').slice(0,18))}`; }
         function getProductImages(prod) {
@@ -826,7 +840,7 @@
             };
 
             try {
-                const resp = await fetch(WORKER_URL, {
+                const resp = await fetch(WORKER_CHECKOUT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -852,6 +866,9 @@
                 const payUrl = data.init_point || data.sandbox_init_point || '#';
                 const waText = encodeURIComponent(`Olá! Acabei de gerar o pedido ${orderId} na ALE Import (Total: ${formatCurrency(subtotal + frete)}).`);
                 document.getElementById('conf-order-id').textContent = orderId;
+                document.getElementById('conf-github-status').textContent = data.githubSaved
+                    ? 'Pedido gravado automaticamente em aleimport-pedidos (01-pendente) e enviado ao Telegram.'
+                    : 'Pedido enviado ao Telegram (verifique o GitHub/Worker se não gravou no repo).';
                 document.getElementById('conf-mp-link').href = payUrl;
                 document.getElementById('conf-wa-link').href = `https://wa.me/${storeWhatsapp}?text=${waText}`;
                 document.getElementById('checkout-confirmation').classList.remove('hidden');
@@ -860,7 +877,7 @@
                 updateCartUI();
                 renderProducts();
                 renderCarousel();
-                showToast(`Pedido ${orderId} enviado para o atendimento!`);
+                showToast(`Pedido ${orderId} registrado!`);
             } catch (err) {
                 showToast('Erro ao gerar pagamento: ' + err.message, 'error');
             } finally {
@@ -879,7 +896,10 @@
             document.getElementById('admin-tab-sales').className = isSales
                 ? 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer'
                 : 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer';
-            if (isSales) renderSalesTable();
+            if (isSales) {
+                renderSalesTable();
+                fetchOrdersFromGitHub({ promptIfMissing: false });
+            }
         }
 
         function requestAdminAccess() {
@@ -898,7 +918,11 @@
             if (h === adminHash) { isAdminAuthenticated = true; closeAdminLogin(); openAdminPanel(); }
             else document.getElementById('admin-login-error').classList.remove('hidden');
         });
-        document.getElementById('admin-logout-btn').addEventListener('click', () => { isAdminAuthenticated = false; closeAdminPanel(); });
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem(ADMIN_KEY_SESSION);
+            closeAdminPanel();
+        });
         document.getElementById('change-password-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             adminHash = await hashPassword(document.getElementById('admin-new-password').value);
@@ -959,42 +983,173 @@
             const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
         });
 
-        // Vendas (Pedidos)
+        // Vendas (Pedidos) — GitHub via Cloudflare Worker + Backup Local
+        function getAdminApiKey(promptIfMissing = true) {
+            let key = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
+            if (!key && promptIfMissing) {
+                key = (window.prompt('Informe a ADMIN_API_KEY do Worker para acessar os pedidos:') || '').trim();
+                if (key) sessionStorage.setItem(ADMIN_KEY_SESSION, key);
+            }
+            return key;
+        }
+        function setSalesStatus(text, isError = false) {
+            const el = document.getElementById('sales-sync-status');
+            if (!el) return;
+            el.className = `text-xs px-1 ${isError ? 'text-red-600 font-semibold' : 'text-zinc-500'}`;
+            el.innerHTML = text;
+        }
         function detectOrderStage(parsed, relPath = '') {
-            const source = `${parsed.etapa || ''} ${parsed.pasta_sugerida || ''} ${relPath}`;
-            const match = source.match(/(01-pendente|02-pago-preparo|03-enviado|04-entregue|99-cancelado)/);
-            return match ? match[1] : '01-pendente';
+            const source = `${parsed.stage || ''} ${parsed.etapa || ''} ${parsed.pasta_sugerida || ''} ${relPath}`;
+            const match = source.match(/(01-pendente|02-pago-preparo|03-enviado|04-concluido|05-cancelado|04-entregue|99-cancelado)/);
+            if (!match) return '01-pendente';
+            if (match[1] === '04-entregue') return '04-concluido';
+            if (match[1] === '99-cancelado') return '05-cancelado';
+            return match[1];
         }
         function extractOrderNumber(order) {
             const raw = String(order.numero ?? order.id ?? '').replace(/\D/g, '');
             return parseInt(raw, 10) || 0;
         }
+        function normalizeOrder(parsed, fallbackStage = '01-pendente', fallbackPath = '') {
+            const stage = detectOrderStage(parsed, fallbackPath || fallbackStage);
+            const num = extractOrderNumber(parsed);
+            const id = parsed.id || (num ? `PED-${num}` : `PED-${Date.now()}`);
+            return {
+                ...parsed,
+                numero: num,
+                id,
+                stage,
+                etapa: stage,
+                _ghPath: parsed._ghPath || fallbackPath || '',
+                _ghSha: parsed._ghSha || '',
+            };
+        }
+
+        async function fetchOrdersFromGitHub({ promptIfMissing = true } = {}) {
+            if (isSyncingOrders) return;
+            const apiKey = getAdminApiKey(promptIfMissing);
+            if (!apiKey) {
+                setSalesStatus('Informe a <strong>ADMIN_API_KEY</strong> (ou use "Backup Local") para listar os pedidos.');
+                return;
+            }
+
+            isSyncingOrders = true;
+            const btn = document.getElementById('sync-github-orders-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando...'; }
+
+            try {
+                const res = await fetch(`${WORKER_BASE}/orders`, {
+                    headers: { 'x-admin-key': apiKey },
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (res.status === 401) {
+                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
+                    setSalesStatus('ADMIN_API_KEY inválida. Clique em <strong>Chave Worker</strong> para tentar novamente.', true);
+                    showToast('ADMIN_API_KEY inválida.', 'error');
+                    return;
+                }
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+
+                const list = Array.isArray(data.orders) ? data.orders : [];
+                salesOrders = list.map(o => normalizeOrder(o, o.stage || '01-pendente', o._ghPath || ''));
+                renderSalesTable();
+                setSalesStatus(`Sincronizado com o GitHub: <strong>${salesOrders.length}</strong> pedido(s) carregado(s).`);
+            } catch (err) {
+                setSalesStatus(`Falha ao buscar no GitHub: ${err.message}`, true);
+                showToast('Erro ao carregar pedidos do GitHub: ' + err.message, 'error');
+            } finally {
+                isSyncingOrders = false;
+                if (btn) { btn.disabled = false; btn.textContent = 'Atualizar do GitHub'; }
+            }
+        }
+
+        async function moveOrderStageOnGitHub(orderId, newStage) {
+            const idx = salesOrders.findIndex(o => String(o.id) === String(orderId));
+            const order = idx >= 0 ? salesOrders[idx] : null;
+            if (!order) return;
+
+            if (!order._ghPath || !order._ghSha) {
+                order.stage = newStage;
+                order.etapa = newStage;
+                renderSalesTable();
+                showToast('Etapa alterada localmente (sem vínculo GitHub para mover pasta).', 'error');
+                return;
+            }
+
+            const apiKey = getAdminApiKey(true);
+            if (!apiKey) return;
+
+            try {
+                const res = await fetch(`${WORKER_BASE}/orders/stage`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-key': apiKey,
+                    },
+                    body: JSON.stringify({
+                        fromPath: order._ghPath,
+                        toStage: newStage,
+                        sha: order._ghSha,
+                        orderData: order,
+                    }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.status === 401) {
+                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
+                    throw new Error('ADMIN_API_KEY inválida');
+                }
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+
+                order.stage = newStage;
+                order.etapa = newStage;
+                order._ghPath = data.path || order._ghPath;
+                order._ghSha = data.sha || order._ghSha;
+                order.pasta_sugerida = `${order._ghPath}`;
+                renderSalesTable();
+                setSalesStatus(`Pedido <strong>${order.id}</strong> movido no GitHub para <strong>${newStage}</strong>.`);
+                showToast(`Pedido ${order.id} movido para ${newStage}.`);
+            } catch (err) {
+                showToast('Erro ao mover no GitHub: ' + err.message, 'error');
+                await fetchOrdersFromGitHub({ promptIfMissing: false });
+            }
+        }
+
+        document.getElementById('sync-github-orders-btn').addEventListener('click', () => fetchOrdersFromGitHub({ promptIfMissing: true }));
+        document.getElementById('change-worker-key-btn').addEventListener('click', () => {
+            sessionStorage.removeItem(ADMIN_KEY_SESSION);
+            fetchOrdersFromGitHub({ promptIfMissing: true });
+        });
+
         document.getElementById('sales-files-input').addEventListener('change', async (e) => {
             const files = Array.from(e.target.files || []).filter(f => f.name.toLowerCase().endsWith('.json'));
             for (const file of files) {
                 try {
                     const parsed = JSON.parse(await file.text());
                     if (!parsed || (!parsed.id && !parsed.numero && !parsed.itens)) continue;
-                    const stage = detectOrderStage(parsed, file.webkitRelativePath || '');
-                    const num = extractOrderNumber(parsed);
-                    const normalized = { ...parsed, numero: num, id: parsed.id || `PED-${num}`, etapa: stage };
+                    const normalized = normalizeOrder(parsed, '01-pendente', file.webkitRelativePath || '');
                     salesOrders = salesOrders.filter(o => o.id !== normalized.id);
                     salesOrders.push(normalized);
                 } catch (_) {}
             }
             renderSalesTable();
-            showToast(`${salesOrders.length} pedido(s) carregado(s) no painel de vendas.`);
+            showToast(`${salesOrders.length} pedido(s) carregado(s) do backup local.`);
             e.target.value = '';
         });
+
         function renderSalesTable() {
             const tbody = document.getElementById('sales-orders-tbody');
             const confirmedTotal = salesOrders
-                .filter(o => ['02-pago-preparo', '03-enviado', '04-entregue'].includes(o.etapa))
+                .filter(o => ['02-pago-preparo', '03-enviado', '04-concluido', '04-entregue'].includes(o.stage || o.etapa))
                 .reduce((sum, o) => sum + Number(o.valores?.total || 0), 0);
             document.getElementById('sales-revenue-total').textContent = formatCurrency(confirmedTotal);
 
             const list = salesOrders
-                .filter(o => salesStageFilter === 'ALL' || o.etapa === salesStageFilter)
+                .filter(o => salesStageFilter === 'ALL' || (o.stage || o.etapa) === salesStageFilter)
                 .sort((a, b) => salesOrderSort === 'asc' ? extractOrderNumber(a) - extractOrderNumber(b) : extractOrderNumber(b) - extractOrderNumber(a));
 
             if (!list.length) {
@@ -1002,33 +1157,29 @@
                 return;
             }
             tbody.innerHTML = list.map((o) => {
-                const idx = salesOrders.findIndex(x => x.id === o.id);
+                const currentStage = o.stage || o.etapa || '01-pendente';
+                const safeId = String(o.id).replace(/'/g, "\\'");
                 return `
                     <tr class="hover:bg-zinc-50">
                         <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${o.id})</span></td>
                         <td class="px-4 py-3">
-                            <select onchange="changeOrderStage(${idx}, this.value)" class="px-2 py-1 rounded-lg border border-zinc-300 bg-white text-xs font-bold">
-                                ${['01-pendente','02-pago-preparo','03-enviado','04-entregue','99-cancelado'].map(st => `<option value="${st}" ${o.etapa === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            <select onchange="moveOrderStageOnGitHub('${safeId}', this.value)" class="px-2 py-1 rounded-lg border border-zinc-300 bg-white text-xs font-bold">
+                                ${ORDER_STAGES.map(st => `<option value="${st}" ${currentStage === st ? 'selected' : ''}>${st}</option>`).join('')}
                             </select>
                         </td>
                         <td class="px-4 py-3 font-medium">${o.cliente?.nome || '—'}</td>
                         <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}</td>
                         <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || 0)}</td>
                         <td class="px-4 py-3 text-right">
-                            <button type="button" onclick="exportUpdatedOrder(${idx})" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
+                            <button type="button" onclick="exportUpdatedOrder('${safeId}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
                         </td>
                     </tr>
                 `;
             }).join('');
         }
-        function changeOrderStage(idx, newStage) {
-            if (!salesOrders[idx]) return;
-            salesOrders[idx].etapa = newStage;
-            salesOrders[idx].pasta_sugerida = `pedidos/${newStage}/pedido${extractOrderNumber(salesOrders[idx])}.json`;
-            renderSalesTable();
-        }
-        function exportUpdatedOrder(idx) {
-            const o = salesOrders[idx];
+
+        function exportUpdatedOrder(orderId) {
+            const o = salesOrders.find(x => String(x.id) === String(orderId));
             if (!o) return;
             const blob = new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
