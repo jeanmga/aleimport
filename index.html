@@ -517,7 +517,7 @@
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_NEXT_ORDER = 'ale_next_order_num';
-        const CATALOG_VERSION = '2026-12-22-auth-worker-toast-green';
+        const CATALOG_VERSION = '2026-12-22-email-resend-v1';
         const DEFAULT_WHATSAPP = '5544991776073';
 
         let products = [];
@@ -557,7 +557,7 @@
             t.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-sm font-semibold ${styleClass}`;
             t.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${msg}</span>`;
             c.appendChild(t);
-            setTimeout(() => t.remove(), 3400);
+            setTimeout(() => t.remove(), 3800);
         }
         function getPlaceholderImage(text) { return `https://placehold.co/800x600/09090b/06B6D4?text=${encodeURIComponent((text || 'ALE Import').slice(0,18))}`; }
         function getProductImages(prod) {
@@ -789,6 +789,14 @@
         document.getElementById('checkout-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!cart.length) return;
+
+            const customerEmail = document.getElementById('customer-email').value.trim();
+            if (!customerEmail || !customerEmail.includes('@')) {
+                showToast('Informe um e-mail válido para receber as atualizações do pedido.', 'error');
+                document.getElementById('customer-email').focus();
+                return;
+            }
+
             const btn = document.getElementById('checkout-submit-btn');
             btn.disabled = true; btn.querySelector('span').textContent = 'Processando...';
 
@@ -811,11 +819,15 @@
                 criado_em: new Date().toISOString(),
                 retirada_pessoalmente: pickup,
                 valores: { subtotal, frete, total: subtotal + frete },
+                total: subtotal + frete,
+                frete,
                 itens: itemsPayload,
+                items: itemsPayload,
+                email: customerEmail,
                 cliente: {
                     nome: document.getElementById('customer-name').value.trim(),
                     cpf: document.getElementById('customer-cpf').value.trim(),
-                    email: document.getElementById('customer-email').value.trim(),
+                    email: customerEmail,
                     telefone: document.getElementById('customer-phone').value.trim(),
                     endereco: pickup ? 'Retirada pessoalmente' : document.getElementById('customer-address').value.trim(),
                     complemento: document.getElementById('customer-complement').value.trim(),
@@ -835,7 +847,7 @@
                         retirada: pickup,
                         frete_custom: frete,
                         nome: pedidoObj.cliente.nome,
-                        email: pedidoObj.cliente.email,
+                        email: customerEmail,
                         pedido_json: pedidoObj
                     })
                 });
@@ -992,7 +1004,7 @@
             const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
         });
 
-        // Vendas (Pedidos) — GitHub via Cloudflare Worker + Backup Local
+        // Vendas (Pedidos) — GitHub via Cloudflare Worker + Resend + Backup Local
         function getAdminApiKey(promptIfMissing = true) {
             let key = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
             if (!key && promptIfMissing) {
@@ -1091,6 +1103,31 @@
             const apiKey = getAdminApiKey(true);
             if (!apiKey) return;
 
+            let rastreio = order.rastreio || order.codigo_rastreio || '';
+            let linkRastreio = order.linkRastreio || order.link_rastreio || 'https://rastreamento.correios.com.br/app/index.php';
+
+            if (newStage === '03-enviado') {
+                const informado = window.prompt(`Código de rastreamento para o pedido ${order.id} (deixe em branco se ainda não tiver):`, rastreio);
+                if (informado === null) {
+                    renderSalesTable();
+                    return;
+                }
+                rastreio = informado.trim();
+                if (rastreio) {
+                    const linkInformado = window.prompt('Link para acompanhar o rastreamento:', linkRastreio);
+                    if (linkInformado !== null && linkInformado.trim()) {
+                        linkRastreio = linkInformado.trim();
+                    }
+                }
+            }
+
+            const orderDataToSend = {
+                ...order,
+                rastreio,
+                codigo_rastreio: rastreio,
+                linkRastreio,
+            };
+
             try {
                 const res = await fetch(`${WORKER_BASE}/orders/stage`, {
                     method: 'PATCH',
@@ -1102,7 +1139,7 @@
                         fromPath: order._ghPath,
                         toStage: newStage,
                         sha: order._ghSha,
-                        orderData: order,
+                        orderData: orderDataToSend,
                     }),
                 });
                 const data = await res.json().catch(() => ({}));
@@ -1116,12 +1153,31 @@
 
                 order.stage = newStage;
                 order.etapa = newStage;
+                order.rastreio = rastreio;
+                order.codigo_rastreio = rastreio;
+                order.linkRastreio = linkRastreio;
                 order._ghPath = data.path || order._ghPath;
                 order._ghSha = data.sha || order._ghSha;
                 order.pasta_sugerida = `${order._ghPath}`;
+
+                let emailMsg = '';
+                if (data.email) {
+                    if (data.email.ok) {
+                        if (data.email.tipo === 'confirmado') order.email_confirmado_enviado = true;
+                        if (data.email.tipo === 'enviado') order.email_enviado_enviado = true;
+                        if (data.email.tipo === 'entregue') order.email_entregue_enviado = true;
+                        emailMsg = ` • E-mail "${data.email.tipo}" enviado ao cliente!`;
+                    } else {
+                        emailMsg = ` • Aviso e-mail: ${data.email.error || 'não enviado'}`;
+                        showToast(`Pedido movido, mas e-mail não enviado: ${data.email.error || 'verifique o Resend'}`, 'error');
+                    }
+                }
+
                 renderSalesTable();
-                setSalesStatus(`Pedido <strong>${order.id}</strong> movido no GitHub para <strong>${newStage}</strong>.`);
-                showToast(`Pedido ${order.id} movido para ${newStage}.`);
+                setSalesStatus(`Pedido <strong>${order.id}</strong> movido no GitHub para <strong>${newStage}</strong>.${emailMsg}`);
+                if (!data.email || data.email.ok) {
+                    showToast(`Pedido ${order.id} movido para ${newStage}${data.email?.ok ? ' e e-mail enviado!' : '.'}`);
+                }
             } catch (err) {
                 showToast('Erro ao mover no GitHub: ' + err.message, 'error');
                 await fetchOrdersFromGitHub({ promptIfMissing: false });
@@ -1154,7 +1210,7 @@
             const tbody = document.getElementById('sales-orders-tbody');
             const confirmedTotal = salesOrders
                 .filter(o => ['02-pago-preparo', '03-enviado', '04-concluido', '04-entregue'].includes(o.stage || o.etapa))
-                .reduce((sum, o) => sum + Number(o.valores?.total || 0), 0);
+                .reduce((sum, o) => sum + Number(o.valores?.total || o.total || 0), 0);
             document.getElementById('sales-revenue-total').textContent = formatCurrency(confirmedTotal);
 
             const list = salesOrders
@@ -1168,6 +1224,7 @@
             tbody.innerHTML = list.map((o) => {
                 const currentStage = o.stage || o.etapa || '01-pendente';
                 const safeId = String(o.id).replace(/'/g, "\\'");
+                const clientEmail = o.cliente?.email || o.email || '';
                 return `
                     <tr class="hover:bg-zinc-50">
                         <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${o.id})</span></td>
@@ -1176,9 +1233,12 @@
                                 ${ORDER_STAGES.map(st => `<option value="${st}" ${currentStage === st ? 'selected' : ''}>${st}</option>`).join('')}
                             </select>
                         </td>
-                        <td class="px-4 py-3 font-medium">${o.cliente?.nome || '—'}</td>
+                        <td class="px-4 py-3">
+                            <div class="font-medium text-black">${o.cliente?.nome || '—'}</div>
+                            ${clientEmail ? `<div class="text-[11px] text-zinc-500">${clientEmail}</div>` : ''}
+                        </td>
                         <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}</td>
-                        <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || 0)}</td>
+                        <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || o.total || 0)}</td>
                         <td class="px-4 py-3 text-right">
                             <button type="button" onclick="exportUpdatedOrder('${safeId}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
                         </td>
