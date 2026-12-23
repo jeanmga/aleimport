@@ -394,7 +394,7 @@
                                 </div>
                             </div>
                             <div class="sm:col-span-2 lg:col-span-3">
-                                <label class="block text-xs font-semibold text-zinc-700 mb-1">URLs das Fotos</label>
+                                <label class="block text-xs font-semibold text-zinc-700 mb-1">URLs das Fotos (separadas por vírgula ou linha)</label>
                                 <textarea id="prod-images" rows="2" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
                             </div>
                             <div class="sm:col-span-2">
@@ -422,6 +422,7 @@
                                 </select>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
+                                <button id="sync-catalog-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">Salvar no GitHub</button>
                                 <button id="export-json-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-xs font-semibold cursor-pointer">Exportar catalogo.json</button>
                                 <label class="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-xs font-semibold cursor-pointer">
                                     Importar JSON
@@ -517,7 +518,7 @@
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_NEXT_ORDER = 'ale_next_order_num';
-        const CATALOG_VERSION = '2026-12-22-email-resend-v1';
+        const CATALOG_VERSION = '2026-12-23-catalog-sync-v1';
         const DEFAULT_WHATSAPP = '5544991776073';
 
         let products = [];
@@ -534,6 +535,8 @@
         let featuredSlides = [];
         let currentDetailProductId = null;
         let currentDetailQty = 1;
+        let catalogSyncTimer = null;
+        let isSyncingCatalog = false;
 
         let salesOrders = [];
         let salesStageFilter = 'ALL';
@@ -607,9 +610,64 @@
             catalogShuffleOrder = shuffleArray(products.map(p => p.id));
         }
 
-        function saveProducts() {
+        function saveProducts({ syncGitHub = true, immediate = false } = {}) {
             localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
             localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
+            if (syncGitHub) scheduleCatalogSync(immediate);
+        }
+
+        function scheduleCatalogSync(immediate = false) {
+            if (catalogSyncTimer) clearTimeout(catalogSyncTimer);
+            if (immediate) {
+                syncCatalogToGitHub();
+                return;
+            }
+            catalogSyncTimer = setTimeout(() => {
+                syncCatalogToGitHub();
+            }, 800);
+        }
+
+        async function syncCatalogToGitHub() {
+            if (isSyncingCatalog) return;
+            const apiKey = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
+            if (!apiKey) {
+                showToast('Salvo local. Faça login com ADMIN_API_KEY para salvar no GitHub.', 'error');
+                return;
+            }
+
+            isSyncingCatalog = true;
+            const syncBtn = document.getElementById('sync-catalog-now-btn');
+            if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Salvando...'; }
+
+            const payload = {
+                categorias: getCategories().filter(c => c !== 'Todos'),
+                produtos: products,
+            };
+
+            try {
+                const res = await fetch(`${WORKER_BASE}/catalog`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-key': apiKey,
+                    },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.status === 401) {
+                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
+                    throw new Error('ADMIN_API_KEY inválida');
+                }
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+                showToast('catalogo.json salvo no GitHub!');
+            } catch (err) {
+                showToast('Erro ao salvar catalogo.json: ' + err.message, 'error');
+            } finally {
+                isSyncingCatalog = false;
+                if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Salvar no GitHub'; }
+            }
         }
 
         function renderCarousel() {
@@ -858,7 +916,7 @@
                     const p = products.find(x => x.id === item.id);
                     if (p) p.stock = Math.max(0, p.stock - item.qty);
                 });
-                saveProducts();
+                saveProducts({ syncGitHub: false });
                 setNextOrderNumber(num + 1);
 
                 const payUrl = data.init_point || data.sandbox_init_point || '#';
@@ -907,7 +965,7 @@
             const m = document.getElementById('admin-login-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closeAdminLogin() { const m = document.getElementById('admin-login-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openAdminPanel() { renderAdminTable(); switchAdminTab('products'); const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openAdminPanel() { resetProductForm(); renderAdminTable(); switchAdminTab('products'); const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeAdminPanel() { const m = document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
         document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
@@ -962,46 +1020,147 @@
             showToast('Sequência de pedidos atualizada.');
         });
 
+        function resetProductForm() {
+            const form = document.getElementById('add-product-form');
+            form.reset();
+            document.getElementById('prod-edit-id').value = '';
+            document.getElementById('product-form-title').innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4 text-cyan"></i> Adicionar Novo Produto';
+            document.getElementById('prod-submit-btn').textContent = '+ Cadastrar Produto';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function startEditProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('prod-edit-id').value = p.id;
+            document.getElementById('prod-name').value = p.name || '';
+            document.getElementById('prod-category').value = p.category || '';
+            document.getElementById('prod-price').value = p.price ?? '';
+            document.getElementById('prod-stock').value = p.stock ?? 0;
+            document.getElementById('prod-images').value = getProductImages(p).join('\n');
+            document.getElementById('prod-description').value = p.description || '';
+            document.getElementById('prod-featured').checked = Boolean(p.featured);
+            document.getElementById('product-form-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-cyan"></i> Editando Produto';
+            document.getElementById('prod-submit-btn').textContent = 'Salvar Alterações';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('add-product-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            lucide.createIcons();
+        }
+
         function renderAdminTable() {
             const tbody = document.getElementById('admin-products-tbody');
             const rows = products.slice();
             if (adminSortOrder === 'alpha-asc') rows.sort((a,b) => a.name.localeCompare(b.name,'pt-BR'));
             if (adminSortOrder === 'alpha-desc') rows.sort((a,b) => b.name.localeCompare(a.name,'pt-BR'));
             tbody.innerHTML = rows.map(p => `
-                <tr>
+                <tr class="hover:bg-zinc-50">
                     <td class="px-4 py-3 font-semibold">${p.name}</td>
                     <td class="px-4 py-3 text-zinc-600">${p.category}</td>
                     <td class="px-4 py-3">${formatCurrency(p.price)}</td>
                     <td class="px-4 py-3"><input type="number" min="0" value="${p.stock}" onchange="updateProductStock('${p.id}', this.value)" class="w-16 px-2 py-1 rounded border text-center font-bold"></td>
                     <td class="px-4 py-3 text-center"><input type="checkbox" ${p.featured ? 'checked' : ''} onchange="toggleProductFeatured('${p.id}', this.checked)"></td>
-                    <td class="px-4 py-3 text-right"><button type="button" onclick="deleteProduct('${p.id}')" class="text-red-600 text-xs font-bold cursor-pointer">Excluir</button></td>
+                    <td class="px-4 py-3 text-right">
+                        <div class="inline-flex items-center justify-end gap-1.5">
+                            <button type="button" onclick="startEditProduct('${p.id}')" title="Editar produto" aria-label="Editar produto" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 transition-colors cursor-pointer">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="deleteProduct('${p.id}')" title="Excluir produto" aria-label="Excluir produto" class="p-1.5 rounded-lg text-red-600 hover:text-white hover:bg-red-600 transition-colors cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
                 </tr>
             `).join('');
+            lucide.createIcons();
         }
         function updateProductStock(id, v) { const p = products.find(x => x.id === id); if (p) { p.stock = Math.max(0, parseInt(v,10)||0); saveProducts(); renderProducts(); renderCarousel(); } }
         function toggleProductFeatured(id, c) { const p = products.find(x => x.id === id); if (p) { p.featured = c; saveProducts(); renderCarousel(); } }
-        function deleteProduct(id) { products = products.filter(x => x.id !== id); saveProducts(); renderAdminTable(); renderProducts(); renderCarousel(); }
+        function deleteProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            if (!window.confirm(`Excluir "${p.name}" do catálogo?`)) return;
+            products = products.filter(x => x.id !== id);
+            if (document.getElementById('prod-edit-id').value === id) resetProductForm();
+            saveProducts({ immediate: true });
+            renderAdminTable();
+            renderProducts();
+            renderCarousel();
+        }
+
+        document.getElementById('cancel-edit-btn').addEventListener('click', resetProductForm);
 
         document.getElementById('add-product-form').addEventListener('submit', (e) => {
             e.preventDefault();
+            const editId = document.getElementById('prod-edit-id').value.trim();
             const name = document.getElementById('prod-name').value.trim();
             const category = document.getElementById('prod-category').value.trim();
             const price = parseFloat(document.getElementById('prod-price').value);
             const stock = Math.max(0, parseInt(document.getElementById('prod-stock').value, 10) || 0);
             const imgs = parseImageUrls(document.getElementById('prod-images').value);
-            products.unshift({
-                id: 'p_' + Date.now(), name, category, price, stock,
-                images: imgs.length ? imgs : [getPlaceholderImage(name)],
-                description: document.getElementById('prod-description').value.trim(),
-                featured: document.getElementById('prod-featured').checked
-            });
-            saveProducts(); e.target.reset(); renderAdminTable(); renderCategories(); renderProducts(); renderCarousel();
+            const description = document.getElementById('prod-description').value.trim();
+            const featured = document.getElementById('prod-featured').checked;
+
+            if (category && !categoriesList.includes(category)) categoriesList.push(category);
+
+            if (editId) {
+                const idx = products.findIndex(x => x.id === editId);
+                if (idx >= 0) {
+                    products[idx] = {
+                        ...products[idx],
+                        name, category, price, stock,
+                        images: imgs.length ? imgs : [getPlaceholderImage(name)],
+                        description, featured
+                    };
+                }
+            } else {
+                const newId = 'p_' + Date.now();
+                products.unshift({
+                    id: newId, name, category, price, stock,
+                    images: imgs.length ? imgs : [getPlaceholderImage(name)],
+                    description, featured
+                });
+                catalogShuffleOrder.unshift(newId);
+            }
+
+            saveProducts({ immediate: true });
+            resetProductForm();
+            renderAdminTable();
+            renderCategories();
+            renderProducts();
+            renderCarousel();
         });
+
+        document.getElementById('sync-catalog-now-btn').addEventListener('click', () => syncCatalogToGitHub());
 
         document.getElementById('export-json-btn').addEventListener('click', () => {
             const blob = new Blob([JSON.stringify({ categorias: getCategories().filter(c => c !== 'Todos'), produtos: products }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                const nextProducts = Array.isArray(parsed) ? parsed : (parsed.produtos || []);
+                if (!Array.isArray(nextProducts)) throw new Error('Formato inválido');
+                products = nextProducts.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
+                categoriesList = Array.isArray(parsed.categorias) ? parsed.categorias : [];
+                catalogShuffleOrder = shuffleArray(products.map(p => p.id));
+                saveProducts({ immediate: true });
+                resetProductForm();
+                renderAdminTable();
+                renderCategories();
+                renderProducts();
+                renderCarousel();
+                showToast('Catálogo importado e enviado ao GitHub!');
+            } catch (err) {
+                showToast('Erro ao importar JSON: ' + err.message, 'error');
+            } finally {
+                e.target.value = '';
+            }
         });
 
         // Vendas (Pedidos) — GitHub via Cloudflare Worker + Resend + Backup Local
