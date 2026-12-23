@@ -1,283 +1,115 @@
-{
-  "categorias": [
-    "Perfumaria",
-    "Cosméticos",
-    "Miniaturas",
-    "Utilidades Domésticas"
-  ],
-  "produtos": [
-    {
-      "id": "p_1797715742771",
-      "name": "Perfumador de Roupas Arm & Hammer Light Lavender Escape 680g (24 oz)",
-      "category": "Utilidades Domésticas",
-      "price": 122,
-      "stock": 2,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/limpeza/armhammer/image1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/limpeza/armhammer/image2.jpeg"
-      ],
-      "description": "Cristais perfumados para lavagem com aroma leve de lavanda, sem corantes, parabenos ou perfumes pesados. Dissolvem em água fria e funcionam em máquinas padrão ou HE.\n\nConteúdo: 1 frasco de 680 g (24 oz).\nIndicação: roupas do dia a dia, toalhas, roupas de cama e tecidos laváveis.\nUso: adicione no cesto antes das roupas e siga com o sabão habitual.",
-      "featured": false
-    },
-    {
-      "id": "p_1797714971401",
-      "name": "Desodorante Spray Corporal Secret Whole Body Peach & Vanilla Blossoms 28g – Sem Alumínio",
-      "category": "Cosméticos",
-      "price": 74,
-      "stock": 6,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/secretwholebody/image1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/secretwholebody/image1.jpeg"
-      ],
-      "description": "Secret Whole Body Deodorant Spray – Peach & Vanilla Blossoms (28 g / 1.0 oz)\n\nDesodorante em spray corporal sem alumínio e com pH balanceado, desenvolvido para proteção contra odores por até 72 horas em áreas sensíveis e de uso diário. Combina notas suaves de pêssego e flores de baunilha em um formato compacto de 28 g, fácil de levar na bolsa ou em viagens.\n\nIndicação: pele sensível, uso diário e retoques rápidos ao longo do dia.\nDiferenciais: fórmula sem alumínio, pH balanceado e fragrância frutada floral leve.\nConteúdo: 1 frasco spray de 28 g (1.0 oz).",
-      "featured": false
-    },
-    {
-      "id": "p_1797711350138",
-      "name": "Perfume Silver Scent Intense Jacques Bogart 100ml edt",
-      "category": "Perfumaria",
-      "price": 149,
-      "stock": 0,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/silverintense/silverintense1.jpg"
-      ],
-      "description": "O Silver Scent Intense da Jacques Bogart é um perfume masculino oriental fougère lançado em 2009, conhecido por ser encorpado, doce e de alta projeção.\n\nPirâmide olfativa\nTopo: flor de laranjeira africana, laranja amarga e limão de Amalfi.\nCoração: lavanda, gerânio, noz-moscada, cardamomo, alecrim e coentro.\nFundo: fava tonka, madeira de oud (agarwood), madeira de teca, musgo de carvalho e vetiver.\nComo ele se comporta\nEstilo do cheiro: mistura um frescor cítrico e aromático na saída com um fundo bem doce, amadeirado e levemente resinoso.\nPerformance: usuários em plataformas como o Parfumo costumam destacar fixação e projeção acima da média, além de um perfil sintético marcante.\nOcasiões: funciona melhor em noites, festas e dias mais frios (outono e inverno), já que o dulçor com oud pesa no calor.",
-      "featured": false
-    },
-    {
-      "id": "p_1797708113944",
-      "name": "Perfume Mont Blanc Individuel 75ml",
-      "category": "Perfumaria",
-      "price": 196,
-      "stock": 0,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/individuel/individuel1.jpg"
-      ],
-      "description": "Pirâmide olfativa\nTopo: Lavanda, alecrim, canela, abacaxi, zimbro, coentro e menta (variações em catálogos também citam bergamota).\nCoração: Flor de laranjeira, violeta, gerânio e jasmim.\nFundo: Sândalo, âmbar, almíscar, patchouli, baunilha e fava tonka (com nuances de framboesa e cacau escuro em fontes de perfumaria).\nComo ele se comporta na pele\nFamília e acordes: Listado como oriental amadeirado, ele equilibra frescor aromático com calor doce e atalcado.\nFixação e projeção: Avaliações no Parfumo e na Scentapedia apontam fixação moderada a boa (cerca de 4–8 horas) e projeção mais contida após as primeiras horas.\nOcasiões: Funciona bem no escritório, em encontros casuais e em dias amenos, sem pesar como um oriental denso.",
-      "featured": false
-    },
-    {
-      "id": "p_1797707795391",
-      "name": "Perfume Silver Scent Jacques Bogart 100ml",
-      "category": "Perfumaria",
-      "price": 139,
-      "stock": 0,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/silverscent/silver1.jpg"
-      ],
-      "description": "Silver Scent Eau de Toilette da Jacques Bogart é um perfume masculino clássico de 2006, conhecido por seu contraste entre frescor cítrico e fundo quente, doce e amadeirado.\n\nPirâmide olfativa\nTopo: flor de laranjeira e limão.\nCoração: lavanda, cardamomo, noz-moscada, coentro, alecrim e gerânio.\nFundo: lichia, fava tonka, madeira de teca e vetiver.\nComo ele se comporta na pele\nFamília e acordes: aparece em catálogos como âmbar amadeirado ou oriental amadeirado, com destaque aromático, cítrico, especiado e um toque adocicado frutado.\nPresença e duração: avaliações em comunidades como o Parfumo e relatos de compradores apontam fixação e projeção acima da média, além de bom custo-benefício.\nOcasiões: funciona melhor à noite, em dias amenos ou frios e em encontros onde você quer um rastro marcante.",
-      "featured": false
-    },
-    {
-      "id": "p_1797704414424",
-      "name": "Perfume Lady Million Paco Rabanne Eau de Parfum 80ml Feminino",
-      "category": "Perfumaria",
-      "price": 469,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ladymillion/ladymillion1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ladymillion/ladymillion2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ladymillion/ladymillion3.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ladymillion/ladymillion4.jpeg"
-      ],
-      "description": "Paco Rabanne Lady Million Eau de Parfum 80 ml – Feminino\n\nLuxuoso, envolvente e sedutor, o Lady Million de Paco Rabanne é um clássico da perfumaria feminina da família olfativa floral frutado amadeirado. Feito para mulheres confiantes, marcantes e cheias de atitude, ele chega no icônico frasco dourado em formato de diamante, que traduz todo o glamour e a sofisticação da fragrância.\n\nPirâmide Olfativa\n\nNotas de topo: framboesa, néroli e limão de Amalfi\nNotas de coração: jasmim, flor de laranjeira africana e gardênia\nNotas de fundo: mel branco, patchouli e âmbar\n\nPor que escolher o Lady Million?\n\nCombinação irresistível entre o toque frutado e floral luminoso com um fundo quente, adocicado e sofisticado de mel e âmbar.\nExcelente fixação e projeção marcante (concentração Eau de Parfum).\nFrasco de 80 ml (2.7 fl. oz.) com ótimo rendimento.\nIdeal para festas, jantares, encontros, eventos especiais e noites.\n\nProduto original, lacrado e pronto para envio. Garanta já o seu!",
-      "featured": true
-    },
-    {
-      "id": "p_1797703905952",
-      "name": "Perfume Azzaro Wanted Eau de Toilette 100ml Masculino",
-      "category": "Perfumaria",
-      "price": 384,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted3.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted4.jpeg"
-      ],
-      "description": "Azzaro Wanted Eau de Toilette 100 ml – Masculino\n\nOusado, vibrante e irresistível, o Azzaro Wanted é um perfume masculino da família olfativa amadeirado especiado, feito para homens confiantes que gostam de se destacar. Seu icônico frasco em formato de tambor de revólver com acabamento cromado e detalhes dourados já traduz toda a atitude e sofisticação da fragrância.\n\nPirâmide Olfativa\n\nNotas de topo: limão, gengibre, lavanda e hortelã\nNotas de coração: cardamomo da Guatemala, zimbro (junípero), maçã e gerânio\nNotas de fundo: fava tonka, vetiver do Haiti e madeira de âmbar\n\nPor que escolher o Azzaro Wanted?\n\nEquilíbrio marcante entre o frescor cítrico e aromático na saída e um fundo quente, especiado e levemente adocicado.\nÓtima projeção e fixação para quem busca presença sem passar despercebido.\nFrasco de 100 ml (3.3 fl. oz.) com excelente rendimento.\nIdeal para noites, encontros, festas, eventos e climas amenos.\n\nProduto original, lacrado e pronto para envio. Garanta já o seu!",
-      "featured": false
-    },
-    {
-      "id": "p_1797703268328",
-      "name": "Perfume Azzaro Pour Homme Eau de Toilette 100ml Masculino",
-      "category": "Perfumaria",
-      "price": 199,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzaro/azzaro1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzaro/azzaro2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzaro/azzaro3.jpeg"
-      ],
-      "description": "Azzaro Pour Homme Eau de Toilette 100 ml – Masculino\n\nClássico, elegante e atemporal, o Azzaro Pour Homme é um ícone da perfumaria masculina da família olfativa fougère aromático amadeirado. Criado para o homem confiante e sofisticado, entrega uma fragrância marcante que equilibra frescor aromático com notas quentes e masculinas.\n\nPirâmide Olfativa\n\nNotas de topo: anis estrelado, lavanda, limão siciliano, alcarávia, manjericão, bergamota, sálvia esclaréia e íris\nNotas de coração: vetiver, sândalo, patchouli, cedro, bagas de zimbro e cardamomo\nNotas de fundo: musgo de carvalho, couro, âmbar, almíscar e fava tonka\n\nPor que escolher o Azzaro Pour Homme?\n\nFragrância clássica com excelente fixação e presença inconfundível.\nFrasco de 100 ml (3.4 fl. oz.) ideal para quem busca ótimo rendimento.\nPerfeito para reuniões, eventos, jantares, noites e climas amenos.\n\nProduto original, lacrado e pronto para envio. Garanta já o seu!",
-      "featured": false
-    },
-    {
-      "id": "p_1797702543336",
-      "name": "Perfume Diesel Only the Brave Tatoo 125ml",
-      "category": "Perfumaria",
-      "price": 299,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/onlythebravetatoo/only1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/onlythebravetatoo/only2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/onlythebravetatoo/only3.jpeg"
-      ],
-      "description": "Marcante, audacioso e cheio de personalidade, o Diesel Only The Brave Tattoo é um perfume masculino da família amadeirado ambarado criado para quem gosta de deixar uma assinatura única na pele. Seu icônico frasco preto em formato de punho fechado com acabamento inspirado na arte da tatuagem já entrega a atitude da fragrância.\n\nPirâmide Olfativa\n\nNotas de topo: maçã (Granny Smith)\nNotas de coração: pimenta Bourbon e sálvia\nNotas de fundo: benjoim, patchouli, folha de tabaco e madeira de âmbar\n\nPor que escolher o Only The Brave Tattoo?\n\nContraste envolvente entre o frescor frutado da maçã na saída e um fundo quente, especiado e amadeirado com toque de tabaco.\nFrasco colecionável de 125 ml, prático para o dia a dia ou para levar em viagens.\nIdeal para saídas noturnas, encontros, eventos e climas mais amenos.\n\nProduto original, lacrado e pronto para envio. Garanta o seu!",
-      "featured": true
-    },
-    {
-      "id": "p_1797702055792",
-      "name": "Perfume Le Male Jean Paul Gaultier 125ml",
-      "category": "Perfumaria",
-      "price": 419,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/lemale/lemale1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/lemale/lemale2.jpeg"
-      ],
-      "description": "O Le Male Eau de Toilette 125 ml, da Jean Paul Gaultier, é um perfume masculino da família olfativa fougère oriental (âmbar aromático), famoso por unir o frescor limpo da lavanda e da menta com um fundo doce e marcante de baunilha. Lançado em 1995 e inspirado no visual clássico dos marinheiros, ele vem no icônico frasco em formato de torso masculino com listras.\n\nPirâmide Olfativa\nNotas de topo: menta (hortelã), lavanda, bergamota, artemísia e cardamomo.\nNotas de coração: flor de laranjeira, canela e cominho (alcarávia).\nNotas de fundo: baunilha, fava tonka, âmbar, cedro e sândalo.\nIntensidade e Quando Usar\nIntensidade: moderada a intensa, deixando um rastro marcante na pele.\nOcasiões: funciona muito bem em encontros, saídas noturnas, eventos especiais e dias de clima mais ameno.\n\nEscolha o Le Male EDT se você procura um perfume masculino clássico que equilibra frescor aromático com um toque doce e sensual; pule se você prefere fragrâncias puramente cítricas, aquáticas ou bem discretas.",
-      "featured": false
-    },
-    {
-      "id": "p_1797701706144",
-      "name": "Perfume Acqua di Giò Giorgio Armani 100ml",
-      "category": "Perfumaria",
-      "price": 349,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/acquadigio/gio1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/acquadigio/gio2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/acquadigio/gio3.jpeg"
-      ],
-      "description": "O Acqua di Giò de Giorgio Armani (Eau de Toilette) é um perfume masculino da família olfativa aquático aromático, conhecido pelo frescor marinho e sensação de liberdade e leveza. Lançado em 1996, ele combina notas cítricas vibrantes com acordes oceânicos e um fundo amadeirado suave.\n\nPirâmide Olfativa (Eau de Toilette)\nNotas de topo: bergamota, limão siciliano, limão tahiti, tangerina (mandarina), laranja, jasmim e néroli.\nNotas de coração: notas oceânicas (acorde marinho), calone, alecrim, coentro, frésia, ciclâmen, violeta, noz-moscada, pêssego, rosa, jasmim, jacinto e resedá.\nNotas de fundo: almíscar branco (musk), cedro, patchouli, musgo de carvalho e âmbar.\nFixação e Quando Usar\nIntensidade e projeção: moderada, deixando um rastro fresco e limpo sem pesar.\nFixação: média na pele.\nOcasiões: funciona muito bem no dia a dia, em dias quentes, na primavera e no verão.\n\nEscolha o Acqua di Giò EDT se você quer um perfume clássico, fresco e versátil para o calor; prefira a versão Eau de Parfum ou Parfum se busca mais intensidade e fixação com base amadeirada e mineral mais presente.",
-      "featured": false
-    },
-    {
-      "id": "p_1797701608264",
-      "name": "Perfume Calvin Klein CK One 100ml EDT",
-      "category": "Perfumaria",
-      "price": 159,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ckone/ckone1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/ckone/ckone2.jpeg"
-      ],
-      "description": "O Calvin Klein CK One combina frutas cítricas vibrantes com um fundo suave e amadeirado, resultando em uma fragrância leve e fácil de agradar.\n\nPirâmide Olfativa\nNotas de topo: abacaxi, notas verdes, tangerina, mamão papaia, bergamota, cardamomo e limão siciliano (além de chá verde em algumas edições da descrição oficial).\nNotas de coração: noz-moscada, violeta, raiz de íris, jasmim, lírio-do-vale e rosa.\nNotas de fundo: sândalo, âmbar, almíscar (musk), cedro e musgo de carvalho.\nFixação e Quando Usar\nIntensidade: leve a moderada, ficando rente à pele sem pesar ou incomodar quem está por perto.\nFixação: média, ideal para reaplicar ao longo do dia.\nOcasiões: funciona muito bem no dia a dia, no trabalho, na faculdade e em dias quentes de primavera e verão.\n\nEscolha o CK One se você procura um perfume coringa, discreto e refrescante para usar o tempo todo; evite se você prefere fragrâncias doces, intensas ou de longa projeção.",
-      "featured": false
-    },
-    {
-      "id": "p_1797685475504",
-      "name": "Perfume Asad Lattafa 100ml EDP",
-      "category": "Perfumaria",
-      "price": 182,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad2.jpeg"
-      ],
-      "description": "O Lattafa Asad Eau de Parfum é uma fragrância masculina intensa, marcante e sofisticada, que combina especiarias quentes com um fundo adocicado e amadeirado de alta fixação. Apresentado em um frasco preto fosco com detalhes dourados em relevo, é a escolha ideal para a noite, dias mais frios e ocasiões especiais em que você deseja deixar uma impressão inesquecível.\n\nFamília olfativa: Oriental Especiado / Amadeirado\nNotas de topo: Pimenta preta, tabaco e abacaxi\nNotas de coração: Patchouli, café e íris\nNotas de fundo: Baunilha, âmbar, madeira seca, benjoim e ládano\nConcentração: Eau de Parfum (EDP) — excelente projeção e longa duração\nVolume: 100 ml (3.4 fl. oz.) — frasco com borrifador e caixa original lacrada",
-      "featured": true
-    },
-    {
-      "id": "p_1797684169663",
-      "name": "Loção Hidratante Corporal Palmer's Cocoa Butter Formula 50ml - Manteiga de Cacau e Vitamina E (Importado)",
-      "category": "Cosméticos",
-      "price": 49,
-      "stock": 5,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image2.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image3.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image4.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/Image5.jpeg"
-      ],
-      "description": "A Palmer's Cocoa Butter Formula Daily Skin Therapy é uma loção corporal de terapia diária intensiva, formulada especialmente para aliviar e transformar peles secas e ásperas. Enriquecida com manteiga de cacau pura e vitamina E, atua suavizando marcas, uniformizando o tom da pele e garantindo 48 horas de hidratação profunda.\n\nFórmula: Manteiga de cacau pura + Vitamina E\nAção: Alivia a pele seca e áspera, suaviza marcas e uniformiza o tom\nHidratação: 48 horas de proteção intensiva\nTamanho: 50 ml (1.7 fl. oz.) — frasco compacto, prático para levar na bolsa ou em viagens\nRecomendação: Produto importado e recomendado por dermatologistas",
-      "featured": false
-    },
-    {
-      "id": "p_1797683646615",
-      "name": "Loção Hidratante Corporal Palmer´s Coconut Oil Formula 50ml",
-      "category": "Cosméticos",
-      "price": 49,
-      "stock": 5,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpeg",
-        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpeg"
-      ],
-      "description": "Palmer's Coconut Oil Formula® – Loção Hidratante Corporal Diária (50 ml / 1.7 fl. oz.)\n\nDeixe sua pele macia, nutrida e com um toque sedoso o dia todo! A loção hidratante Palmer's Coconut Hydrate combina o poder do óleo de coco com Vitamina E e Café Verde para oferecer uma hidratação profunda e duradoura, com aquele aroma tropical suave e delicioso.\n\nPrincipais benefícios:\n\nHidratação por 48 horas: Mantém a pele nutrida e protegida contra o ressecamento.\nCom Vitamina E e Café Verde: Ajuda a revitalizar a pele, promovendo uma aparência saudável e radiante (youthful radiance).\nDermatologicamente aprovado: Fórmula suave e segura para o uso diário.\nTamanho ideal (50 ml): Perfeito para levar na bolsa, mochila, nécessaire ou em viagens.\n\nInformações do produto:\n\nMarca: Palmer's (Original / Importado)\nLinha: Coconut Oil Formula – Coconut Hydrate\nConteúdo: 50 ml / 1.7 fl. oz.\nIndicação: Hidratação corporal diária para todos os tipos de pele.\n\nModo de usar:\nAplique generosamente sobre o corpo limpo e seco, massageando suavemente até a completa absorção. Use diariamente ou sempre que sentir necessidade de hidratação extra.",
-      "featured": false
-    },
-    {
-      "id": "p_1797682354134",
-      "name": "Miniatura Fórmula 1 RedBull 1:24",
-      "category": "Miniaturas",
-      "price": 129,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula3.jpg"
-      ],
-      "description": "Miniatura Fórmula 1 RedBull escala 1:24. Pneus de borracha, rico em detalhes, lindo!",
-      "featured": false
-    },
-    {
-      "id": "p_1797682082647",
-      "name": "Miniatura Nissan Skyline GTR R34 1:24 do Brian do Velozes e Furiosos - Som e Luz",
-      "category": "Miniaturas",
-      "price": 129,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline3.jpg"
-      ],
-      "description": "Lindo Skyline R34 do filme velozes e furiosos de Brian O´Connor. Abre portas, capo e porta malas, rico em detalhes. Som e Luz",
-      "featured": false
-    },
-    {
-      "id": "p_1797681674521",
-      "name": "Miniatura Nissan Versa Sunny 1:36 Cinza Importado",
-      "category": "Miniaturas",
-      "price": 29.9,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa3.jpg"
-      ],
-      "description": "Miniatura 1:36 Nissan Versa Cinza",
-      "featured": true
-    },
-    {
-      "id": "p_1797681192224",
-      "name": "Miniatura RX7 Ham Velozes e Furiosos 1:24 som e luz",
-      "category": "Miniaturas",
-      "price": 129,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-3.jpg"
-      ],
-      "description": "Miniatura RX7 Veilside do Ham do filme Velozes e Furiosos. Linda miniatura rica em detalhes.",
-      "featured": true
-    },
-    {
-      "id": "p2",
-      "name": "Miniatura Toyota Supra 1:24 Velozes e Furiosos som e luz",
-      "category": "Miniaturas",
-      "price": 129,
-      "stock": 6,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra2.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra3.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra4.jpg"
-      ],
-      "description": "Miniatura colecionável em metal escala 1:24 com acabamento premium. Possui abertura de portas, capô e porta-malas, pneus de borracha e interior rico em detalhes.",
-      "featured": true
-    }
-  ]
-}
+[
+  {
+    "id": "p_1797685475504",
+    "name": "Perfume Asad Lattafa 100ml EDP",
+    "category": "Perfumaria",
+    "price": 182,
+    "stock": 1,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad1.jpeg",
+      "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad2.jpeg"
+    ],
+    "description": "O Lattafa Asad Eau de Parfum é uma fragrância masculina intensa, marcante e sofisticada, que combina especiarias quentes com um fundo adocicado e amadeirado de alta fixação. Apresentado em um frasco preto fosco com detalhes dourados em relevo, é a escolha ideal para a noite, dias mais frios e ocasiões especiais em que você deseja deixar uma impressão inesquecível.\n\nFamília olfativa: Oriental Especiado / Amadeirado\nNotas de topo: Pimenta preta, tabaco e abacaxi\nNotas de coração: Patchouli, café e íris\nNotas de fundo: Baunilha, âmbar, madeira seca, benjoim e ládano\nConcentração: Eau de Parfum (EDP) — excelente projeção e longa duração\nVolume: 100 ml (3.4 fl. oz.) — frasco com borrifador e caixa original lacrada",
+    "featured": true
+  },
+  {
+    "id": "p_1797684169663",
+    "name": "Loção Hidratante Corporal Palmer's Cocoa Butter Formula 50ml - Manteiga de Cacau e Vitamina E (Importado)",
+    "category": "Cosméticos",
+    "price": 49,
+    "stock": 5,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image0.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image3.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image4.jpg"
+    ],
+    "description": "A Palmer's Cocoa Butter Formula Daily Skin Therapy é uma loção corporal de terapia diária intensiva, formulada especialmente para aliviar e transformar peles secas e ásperas. Enriquecida com manteiga de cacau pura e vitamina E, atua suavizando marcas, uniformizando o tom da pele e garantindo 48 horas de hidratação profunda.\n\nFórmula: Manteiga de cacau pura + Vitamina E\nAção: Alivia a pele seca e áspera, suaviza marcas e uniformiza o tom\nHidratação: 48 horas de proteção intensiva\nTamanho: 50 ml (1.7 fl. oz.) — frasco compacto, prático para levar na bolsa ou em viagens\nRecomendação: Produto importado e recomendado por dermatologistas",
+    "featured": false
+  },
+  {
+    "id": "p_1797683646615",
+    "name": "Palmer´s Coconut Oil Formula 50ml",
+    "category": "Cosméticos",
+    "price": 49,
+    "stock": 5,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpg"
+    ],
+    "description": "Palmer's Coconut Oil Formula® – Loção Hidratante Corporal Diária (50 ml / 1.7 fl. oz.)\n\nDeixe sua pele macia, nutrida e com um toque sedoso o dia todo! A loção hidratante Palmer's Coconut Hydrate combina o poder do óleo de coco com Vitamina E e Café Verde para oferecer uma hidratação profunda e duradoura, com aquele aroma tropical suave e delicioso.\n\nPrincipais benefícios:\n\nHidratação por 48 horas: Mantém a pele nutrida e protegida contra o ressecamento.\nCom Vitamina E e Café Verde: Ajuda a revitalizar a pele, promovendo uma aparência saudável e radiante (youthful radiance).\nDermatologicamente aprovado: Fórmula suave e segura para o uso diário.\nTamanho ideal (50 ml): Perfeito para levar na bolsa, mochila, nécessaire ou em viagens.\n\nInformações do produto:\n\nMarca: Palmer's (Original / Importado)\nLinha: Coconut Oil Formula – Coconut Hydrate\nConteúdo: 50 ml / 1.7 fl. oz.\nIndicação: Hidratação corporal diária para todos os tipos de pele.\n\nModo de usar:\nAplique generosamente sobre o corpo limpo e seco, massageando suavemente até a completa absorção. Use diariamente ou sempre que sentir necessidade de hidratação extra.",
+    "featured": false
+  },
+  {
+    "id": "p_1797682354134",
+    "name": "Miniatura Fórmula 1 RedBull 1:24",
+    "category": "Miniaturas",
+    "price": 129,
+    "stock": 1,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula3.jpg"
+    ],
+    "description": "Miniatura Fórmula 1 RedBull escala 1:24. Pneus de borracha, rico em detalhes, lindo!",
+    "featured": false
+  },
+  {
+    "id": "p_1797682082647",
+    "name": "Miniatura Nissan Skyline GTR R34 1:24 do Brian do Velozes e Furiosos - Som e Luz",
+    "category": "Miniaturas",
+    "price": 129,
+    "stock": 1,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline3.jpg"
+    ],
+    "description": "Lindo Skyline R34 do filme velozes e furiosos de Brian O´Connor. Abre portas, capo e porta malas, rico em detalhes. Som e Luz",
+    "featured": false
+  },
+  {
+    "id": "p_1797681674521",
+    "name": "Miniatura Nissan Versa Sunny 1:36 Cinza Importado",
+    "category": "Miniaturas",
+    "price": 1,
+    "stock": 1,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa3.jpg"
+    ],
+    "description": "Miniatura 1:36 Nissan Versa Cinza",
+    "featured": true
+  },
+  {
+    "id": "p_1797681192224",
+    "name": "Miniatura RX7 Ham Velozes e Furiosos 1:24 som e luz",
+    "category": "Miniaturas",
+    "price": 129,
+    "stock": 1,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-3.jpg"
+    ],
+    "description": "Miniatura RX7 Veilside do Ham do filme Velozes e Furiosos. Linda miniatura rica em detalhes.",
+    "featured": true
+  },
+  {
+    "id": "p2",
+    "name": "Miniatura Toyota Supra 1:24 Velozes e Furiosos som e luz",
+    "category": "Miniaturas",
+    "price": 129,
+    "stock": 6,
+    "images": [
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra1.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra2.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra3.jpg",
+      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra4.jpg"
+    ],
+    "description": "Miniatura colecionável em metal escala 1:24 com acabamento premium. Possui abertura de portas, capô e porta-malas, pneus de borracha e interior rico em detalhes.",
+    "featured": true
+  }
+]
