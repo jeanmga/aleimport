@@ -1,115 +1,122 @@
-[
-  {
-    "id": "p_1797685475504",
-    "name": "Perfume Asad Lattafa 100ml EDP",
-    "category": "Perfumaria",
-    "price": 182,
-    "stock": 1,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad1.jpeg",
-      "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad2.jpeg"
-    ],
-    "description": "O Lattafa Asad Eau de Parfum é uma fragrância masculina intensa, marcante e sofisticada, que combina especiarias quentes com um fundo adocicado e amadeirado de alta fixação. Apresentado em um frasco preto fosco com detalhes dourados em relevo, é a escolha ideal para a noite, dias mais frios e ocasiões especiais em que você deseja deixar uma impressão inesquecível.\n\nFamília olfativa: Oriental Especiado / Amadeirado\nNotas de topo: Pimenta preta, tabaco e abacaxi\nNotas de coração: Patchouli, café e íris\nNotas de fundo: Baunilha, âmbar, madeira seca, benjoim e ládano\nConcentração: Eau de Parfum (EDP) — excelente projeção e longa duração\nVolume: 100 ml (3.4 fl. oz.) — frasco com borrifador e caixa original lacrada",
-    "featured": true
-  },
-  {
-    "id": "p_1797684169663",
-    "name": "Loção Hidratante Corporal Palmer's Cocoa Butter Formula 50ml - Manteiga de Cacau e Vitamina E (Importado)",
-    "category": "Cosméticos",
-    "price": 49,
-    "stock": 5,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image0.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image3.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image4.jpg"
-    ],
-    "description": "A Palmer's Cocoa Butter Formula Daily Skin Therapy é uma loção corporal de terapia diária intensiva, formulada especialmente para aliviar e transformar peles secas e ásperas. Enriquecida com manteiga de cacau pura e vitamina E, atua suavizando marcas, uniformizando o tom da pele e garantindo 48 horas de hidratação profunda.\n\nFórmula: Manteiga de cacau pura + Vitamina E\nAção: Alivia a pele seca e áspera, suaviza marcas e uniformiza o tom\nHidratação: 48 horas de proteção intensiva\nTamanho: 50 ml (1.7 fl. oz.) — frasco compacto, prático para levar na bolsa ou em viagens\nRecomendação: Produto importado e recomendado por dermatologistas",
-    "featured": false
-  },
-  {
-    "id": "p_1797683646615",
-    "name": "Palmer´s Coconut Oil Formula 50ml",
-    "category": "Cosméticos",
-    "price": 49,
-    "stock": 5,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpg"
-    ],
-    "description": "Palmer's Coconut Oil Formula® – Loção Hidratante Corporal Diária (50 ml / 1.7 fl. oz.)\n\nDeixe sua pele macia, nutrida e com um toque sedoso o dia todo! A loção hidratante Palmer's Coconut Hydrate combina o poder do óleo de coco com Vitamina E e Café Verde para oferecer uma hidratação profunda e duradoura, com aquele aroma tropical suave e delicioso.\n\nPrincipais benefícios:\n\nHidratação por 48 horas: Mantém a pele nutrida e protegida contra o ressecamento.\nCom Vitamina E e Café Verde: Ajuda a revitalizar a pele, promovendo uma aparência saudável e radiante (youthful radiance).\nDermatologicamente aprovado: Fórmula suave e segura para o uso diário.\nTamanho ideal (50 ml): Perfeito para levar na bolsa, mochila, nécessaire ou em viagens.\n\nInformações do produto:\n\nMarca: Palmer's (Original / Importado)\nLinha: Coconut Oil Formula – Coconut Hydrate\nConteúdo: 50 ml / 1.7 fl. oz.\nIndicação: Hidratação corporal diária para todos os tipos de pele.\n\nModo de usar:\nAplique generosamente sobre o corpo limpo e seco, massageando suavemente até a completa absorção. Use diariamente ou sempre que sentir necessidade de hidratação extra.",
-    "featured": false
-  },
-  {
-    "id": "p_1797682354134",
-    "name": "Miniatura Fórmula 1 RedBull 1:24",
-    "category": "Miniaturas",
-    "price": 129,
-    "stock": 1,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula3.jpg"
-    ],
-    "description": "Miniatura Fórmula 1 RedBull escala 1:24. Pneus de borracha, rico em detalhes, lindo!",
-    "featured": false
-  },
-  {
-    "id": "p_1797682082647",
-    "name": "Miniatura Nissan Skyline GTR R34 1:24 do Brian do Velozes e Furiosos - Som e Luz",
-    "category": "Miniaturas",
-    "price": 129,
-    "stock": 1,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline3.jpg"
-    ],
-    "description": "Lindo Skyline R34 do filme velozes e furiosos de Brian O´Connor. Abre portas, capo e porta malas, rico em detalhes. Som e Luz",
-    "featured": false
-  },
-  {
-    "id": "p_1797681674521",
-    "name": "Miniatura Nissan Versa Sunny 1:36 Cinza Importado",
-    "category": "Miniaturas",
-    "price": 1,
-    "stock": 1,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa3.jpg"
-    ],
-    "description": "Miniatura 1:36 Nissan Versa Cinza",
-    "featured": true
-  },
-  {
-    "id": "p_1797681192224",
-    "name": "Miniatura RX7 Ham Velozes e Furiosos 1:24 som e luz",
-    "category": "Miniaturas",
-    "price": 129,
-    "stock": 1,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-3.jpg"
-    ],
-    "description": "Miniatura RX7 Veilside do Ham do filme Velozes e Furiosos. Linda miniatura rica em detalhes.",
-    "featured": true
-  },
-  {
-    "id": "p2",
-    "name": "Miniatura Toyota Supra 1:24 Velozes e Furiosos som e luz",
-    "category": "Miniaturas",
-    "price": 129,
-    "stock": 6,
-    "images": [
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra1.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra2.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra3.jpg",
-      "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra4.jpg"
-    ],
-    "description": "Miniatura colecionável em metal escala 1:24 com acabamento premium. Possui abertura de portas, capô e porta-malas, pneus de borracha e interior rico em detalhes.",
-    "featured": true
-  }
-]
+{
+  "categorias": [
+    "Cosméticos",
+    "Perfumaria",
+    "Miniaturas"
+  ],
+  "produtos": [
+    {
+      "id": "p_1797685475504",
+      "name": "Perfume Asad Lattafa 100ml EDP",
+      "category": "Perfumaria",
+      "price": 182,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/perfumaria/asad/asad2.jpeg"
+      ],
+      "description": "O Lattafa Asad Eau de Parfum é uma fragrância masculina intensa, marcante e sofisticada, que combina especiarias quentes com um fundo adocicado e amadeirado de alta fixação. Apresentado em um frasco preto fosco com detalhes dourados em relevo, é a escolha ideal para a noite, dias mais frios e ocasiões especiais em que você deseja deixar uma impressão inesquecível.\n\nFamília olfativa: Oriental Especiado / Amadeirado\nNotas de topo: Pimenta preta, tabaco e abacaxi\nNotas de coração: Patchouli, café e íris\nNotas de fundo: Baunilha, âmbar, madeira seca, benjoim e ládano\nConcentração: Eau de Parfum (EDP) — excelente projeção e longa duração\nVolume: 100 ml (3.4 fl. oz.) — frasco com borrifador e caixa original lacrada",
+      "featured": true
+    },
+    {
+      "id": "p_1797684169663",
+      "name": "Loção Hidratante Corporal Palmer's Cocoa Butter Formula 50ml - Manteiga de Cacau e Vitamina E (Importado)",
+      "category": "Cosméticos",
+      "price": 49,
+      "stock": 5,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image3.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/cocoabuterhelssoftens/image4.jpg"
+      ],
+      "description": "A Palmer's Cocoa Butter Formula Daily Skin Therapy é uma loção corporal de terapia diária intensiva, formulada especialmente para aliviar e transformar peles secas e ásperas. Enriquecida com manteiga de cacau pura e vitamina E, atua suavizando marcas, uniformizando o tom da pele e garantindo 48 horas de hidratação profunda.\n\nFórmula: Manteiga de cacau pura + Vitamina E\nAção: Alivia a pele seca e áspera, suaviza marcas e uniformiza o tom\nHidratação: 48 horas de proteção intensiva\nTamanho: 50 ml (1.7 fl. oz.) — frasco compacto, prático para levar na bolsa ou em viagens\nRecomendação: Produto importado e recomendado por dermatologistas",
+      "featured": false
+    },
+    {
+      "id": "p_1797683646615",
+      "name": "Palmer´s Coconut Oil Formula 50ml",
+      "category": "Cosméticos",
+      "price": 49,
+      "stock": 5,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpeg"
+      ],
+      "description": "Palmer's Coconut Oil Formula® – Loção Hidratante Corporal Diária (50 ml / 1.7 fl. oz.)\n\nDeixe sua pele macia, nutrida e com um toque sedoso o dia todo! A loção hidratante Palmer's Coconut Hydrate combina o poder do óleo de coco com Vitamina E e Café Verde para oferecer uma hidratação profunda e duradoura, com aquele aroma tropical suave e delicioso.\n\nPrincipais benefícios:\n\nHidratação por 48 horas: Mantém a pele nutrida e protegida contra o ressecamento.\nCom Vitamina E e Café Verde: Ajuda a revitalizar a pele, promovendo uma aparência saudável e radiante (youthful radiance).\nDermatologicamente aprovado: Fórmula suave e segura para o uso diário.\nTamanho ideal (50 ml): Perfeito para levar na bolsa, mochila, nécessaire ou em viagens.\n\nInformações do produto:\n\nMarca: Palmer's (Original / Importado)\nLinha: Coconut Oil Formula – Coconut Hydrate\nConteúdo: 50 ml / 1.7 fl. oz.\nIndicação: Hidratação corporal diária para todos os tipos de pele.\n\nModo de usar:\nAplique generosamente sobre o corpo limpo e seco, massageando suavemente até a completa absorção. Use diariamente ou sempre que sentir necessidade de hidratação extra.",
+      "featured": false
+    },
+    {
+      "id": "p_1797682354134",
+      "name": "Miniatura Fórmula 1 RedBull 1:24",
+      "category": "Miniaturas",
+      "price": 129,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/formula1redbull/formula3.jpg"
+      ],
+      "description": "Miniatura Fórmula 1 RedBull escala 1:24. Pneus de borracha, rico em detalhes, lindo!",
+      "featured": false
+    },
+    {
+      "id": "p_1797682082647",
+      "name": "Miniatura Nissan Skyline GTR R34 1:24 do Brian do Velozes e Furiosos - Som e Luz",
+      "category": "Miniaturas",
+      "price": 129,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/skyliner34/skiline3.jpg"
+      ],
+      "description": "Lindo Skyline R34 do filme velozes e furiosos de Brian O´Connor. Abre portas, capo e porta malas, rico em detalhes. Som e Luz",
+      "featured": false
+    },
+    {
+      "id": "p_1797681674521",
+      "name": "Miniatura Nissan Versa Sunny 1:36 Cinza Importado",
+      "category": "Miniaturas",
+      "price": 1,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa3.jpg"
+      ],
+      "description": "Miniatura 1:36 Nissan Versa Cinza",
+      "featured": true
+    },
+    {
+      "id": "p_1797681192224",
+      "name": "Miniatura RX7 Ham Velozes e Furiosos 1:24 som e luz",
+      "category": "Miniaturas",
+      "price": 129,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/rx7ham/rx7-3.jpg"
+      ],
+      "description": "Miniatura RX7 Veilside do Ham do filme Velozes e Furiosos. Linda miniatura rica em detalhes.",
+      "featured": true
+    },
+    {
+      "id": "p2",
+      "name": "Miniatura Toyota Supra 1:24 Velozes e Furiosos som e luz",
+      "category": "Miniaturas",
+      "price": 129,
+      "stock": 6,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra3.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/supra/supra4.jpg"
+      ],
+      "description": "Miniatura colecionável em metal escala 1:24 com acabamento premium. Possui abertura de portas, capô e porta-malas, pneus de borracha e interior rico em detalhes.",
+      "featured": true
+    }
+  ]
+}
