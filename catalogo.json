@@ -9,6 +9,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798118414992",
+      "name": "Máscara Labial Noturna Hidratante b.pure com Ácido Hialurônico 10g (2 em 1)",
+      "category": "Cuidado Pessoal",
+      "price": 52,
+      "stock": 3,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/hydratingnightlipmask/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/hydratingnightlipmask/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/hydratingnightlipmask/image2.jpeg"
+      ],
+      "description": "Acorde com lábios macios, lisos e profundamente hidratados com a b.pure Hydrating Night Lip Mask! Esta fórmula 2 em 1 funciona tanto como máscara noturna intensiva quanto como balm hidratante para o dia a dia, formando uma barreira protetora que combate o ressecamento e as rachaduras.\n\n✨ Principais benefícios:\n\nHidratação Contínua (Dia e Noite): Pode ser usada antes de dormir para tratamento intensivo ou durante o dia como balm.\nÁcido Hialurônico: Atrai e retém a umidade natural, deixando os lábios com aspecto saudável e suave.\nVitamina E e Manteiga de Karité: Nutrem profundamente, ajudando a recuperar lábios ressecados e descamados.\nFórmula 2 em 1 (Mask & Balm): Textura confortável e transparente em bisnaga prática para levar na bolsa ou deixar na cabeceira.\n\nModo de usar:\nAplique uma camada generosa nos lábios limpos antes de dormir para agir durante a noite. Para uso diurno, aplique uma camada fina sempre que sentir necessidade de hidratação.\n\nDetalhes do produto:\n\nMarca: b.pure\nLinha: Hydrating Night Lip Mask\nAtivos principais: Ácido Hialurônico, Vitamina E e Manteiga de Karité\nFormato: Bisnaga (2 em 1: Máscara Labial e Balm)\nPeso líquido: 10g (0.35 oz)",
+      "featured": false
+    },
+    {
       "id": "p_1798076328791",
       "name": "Tônico Facial Thayers Rose Petal Witch Hazel e Aloe Vera 89ml (Sem Álcool)",
       "category": "Beleza e Cuidados Pessoais",
