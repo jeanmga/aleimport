@@ -250,10 +250,32 @@
                     </div>
                 </div>
 
-                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cyan-light/40 border border-cyan/40 cursor-pointer">
-                    <input id="customer-pickup" type="checkbox" class="w-4 h-4 accent-cyan">
-                    <span class="text-xs font-bold text-black">Retirar pessoalmente (frete R$ 0,00)</span>
-                </label>
+                <!-- Cupom de Desconto (1 por pedido) -->
+                <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="coupon-input" class="text-xs font-extrabold uppercase tracking-wider text-zinc-600 flex items-center gap-1.5">
+                            <i data-lucide="ticket-percent" class="w-3.5 h-3.5 text-cyan-dark"></i>
+                            <span>Cupom de Desconto</span>
+                        </label>
+                        <span class="text-[11px] text-zinc-400">1 cupom por pedido</span>
+                    </div>
+                    <div id="coupon-entry-row" class="flex gap-2">
+                        <input id="coupon-input" type="text" placeholder="Digite o código (ex: ALE10)" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm uppercase focus:outline-none focus:ring-2 focus:ring-cyan">
+                        <button id="apply-coupon-btn" type="button" class="px-4 py-2 rounded-xl bg-black hover:bg-cyan text-white hover:text-black text-xs font-extrabold transition-colors cursor-pointer shrink-0">
+                            Aplicar
+                        </button>
+                    </div>
+                    <div id="coupon-applied-box" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cyan-light/50 border border-cyan/50 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-black truncate" id="coupon-applied-label"></div>
+                            <div class="text-zinc-700" id="coupon-applied-detail"></div>
+                        </div>
+                        <button id="remove-coupon-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200 font-bold cursor-pointer shrink-0">
+                            Remover
+                        </button>
+                    </div>
+                    <p id="coupon-feedback" class="text-xs font-semibold hidden"></p>
+                </div>
 
                 <button id="checkout-submit-btn" type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <i data-lucide="credit-card" class="w-5 h-5"></i>
@@ -279,6 +301,10 @@
             <div class="flex justify-between text-zinc-600">
                 <span>Subtotal</span>
                 <span id="cart-subtotal" class="font-medium text-black">R$ 0,00</span>
+            </div>
+            <div id="cart-discount-row" class="hidden justify-between text-emerald-700 font-semibold">
+                <span id="cart-discount-label">Desconto (Cupom)</span>
+                <span id="cart-discount">- R$ 0,00</span>
             </div>
             <div class="flex justify-between text-zinc-600">
                 <span>Frete</span>
@@ -341,6 +367,9 @@
                 <div class="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-3">
                     <button id="admin-tab-products" type="button" class="px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer">
                         Produtos & Estoque
+                    </button>
+                    <button id="admin-tab-coupons" type="button" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer">
+                        Cupons
                     </button>
                     <button id="admin-tab-sales" type="button" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer">
                         Vendas (Pedidos)
@@ -451,6 +480,72 @@
                     </div>
                 </div>
 
+                <!-- Aba: Cupons -->
+                <div id="admin-coupons-view" class="hidden space-y-6">
+                    <div class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 id="coupon-form-title" class="text-sm font-bold text-black flex items-center gap-2">
+                                <i data-lucide="ticket-percent" class="w-4 h-4 text-cyan"></i>
+                                Novo Cupom de Desconto
+                            </h3>
+                            <button id="cancel-coupon-edit-btn" type="button" class="hidden text-xs font-semibold text-zinc-500 hover:text-black underline cursor-pointer">Cancelar edição</button>
+                        </div>
+                        <form id="coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+                            <input id="coupon-edit-code" type="hidden" value="">
+                            <div>
+                                <label for="coupon-code-input" class="block text-xs font-semibold text-zinc-700 mb-1">Código *</label>
+                                <input id="coupon-code-input" type="text" required placeholder="Ex: ALE10 ou FRETEALE" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm uppercase">
+                            </div>
+                            <div>
+                                <label for="coupon-type-input" class="block text-xs font-semibold text-zinc-700 mb-1">Tipo *</label>
+                                <select id="coupon-type-input" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
+                                    <option value="percent">Percentual (% no subtotal)</option>
+                                    <option value="free_shipping">Frete Grátis (zera frete)</option>
+                                </select>
+                            </div>
+                            <div id="coupon-percent-wrapper">
+                                <label for="coupon-percent-input" class="block text-xs font-semibold text-zinc-700 mb-1">Percentual (%) *</label>
+                                <input id="coupon-percent-input" type="number" min="1" max="100" step="0.5" placeholder="Ex: 10" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="coupon-active-input" type="checkbox" checked class="w-4 h-4 accent-cyan">
+                                    <span class="text-xs font-semibold text-zinc-800">Cupom ativo</span>
+                                </label>
+                                <button id="coupon-submit-btn" type="submit" class="w-full px-4 py-2.5 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-bold text-sm cursor-pointer">
+                                    + Salvar Cupom
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-black">Cupons Cadastrados (catalogo.json)</h3>
+                                <p class="text-xs text-zinc-500">Alterações são salvas localmente e enviadas ao GitHub via Worker.</p>
+                            </div>
+                            <button id="sync-coupons-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">
+                                Salvar no GitHub
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto border border-zinc-200 rounded-xl">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-zinc-100 text-zinc-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3">Código</th>
+                                        <th class="px-4 py-3">Tipo</th>
+                                        <th class="px-4 py-3">Benefício</th>
+                                        <th class="px-4 py-3 text-center">Ativo</th>
+                                        <th class="px-4 py-3 text-right">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-coupons-tbody" class="divide-y divide-zinc-200 bg-white"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Aba: Vendas (Pedidos) -->
                 <div id="admin-sales-view" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-50 border border-zinc-200 rounded-xl p-4">
@@ -495,7 +590,7 @@
                                     <th class="px-4 py-3">Pedido</th>
                                     <th class="px-4 py-3">Etapa</th>
                                     <th class="px-4 py-3">Cliente</th>
-                                    <th class="px-4 py-3">Entrega</th>
+                                    <th class="px-4 py-3">Entrega / Cupom</th>
                                     <th class="px-4 py-3">Total</th>
                                     <th class="px-4 py-3 text-right">Ações</th>
                                 </tr>
@@ -519,6 +614,7 @@
         const FRETE_PADRAO = 25.00;
         const STORAGE_KEY_PRODUCTS = 'ale_import_products_v2';
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
+        const STORAGE_KEY_COUPONS = 'ale_import_coupons_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_NEXT_ORDER = 'ale_next_order_num';
         const CATALOG_VERSION = '2026-12-23-catalog-sync-v1';
@@ -526,6 +622,8 @@
 
         let products = [];
         let categoriesList = [];
+        let couponsList = [];
+        let appliedCoupon = null;
         let cart = [];
         let storeWhatsapp = DEFAULT_WHATSAPP;
         let isAdminAuthenticated = false;
@@ -589,6 +687,21 @@
             return a;
         }
 
+        function normalizeCouponCode(code) {
+            return String(code || '').trim().toUpperCase();
+        }
+        function normalizeCoupon(c) {
+            const code = normalizeCouponCode(c?.code);
+            const type = c?.type === 'free_shipping' ? 'free_shipping' : 'percent';
+            const percent = type === 'percent' ? Math.max(0, Math.min(100, Number(c?.percent) || 0)) : 0;
+            return {
+                code,
+                type,
+                percent,
+                active: c?.active !== false,
+            };
+        }
+
         async function loadData() {
             try {
                 const res = await fetch(`./catalogo.json?v=${encodeURIComponent(CATALOG_VERSION)}&t=${Date.now()}`, { cache: 'no-store' });
@@ -596,14 +709,18 @@
                     const json = await res.json();
                     products = Array.isArray(json) ? json : (json.produtos || []);
                     categoriesList = Array.isArray(json.categorias) ? json.categorias : [];
+                    couponsList = Array.isArray(json.cupons) ? json.cupons.map(normalizeCoupon).filter(c => c.code) : [];
                     localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
                     localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
+                    localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
                 } else {
                     throw new Error('fetch falhou');
                 }
             } catch (_) {
                 products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
                 categoriesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || '[]');
+                const storedCoupons = JSON.parse(localStorage.getItem(STORAGE_KEY_COUPONS) || '[]');
+                couponsList = Array.isArray(storedCoupons) ? storedCoupons.map(normalizeCoupon).filter(c => c.code) : [];
             }
             products = products.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
             storeWhatsapp = localStorage.getItem(STORAGE_KEY_WHATSAPP) || DEFAULT_WHATSAPP;
@@ -616,6 +733,7 @@
         function saveProducts({ syncGitHub = true, immediate = false } = {}) {
             localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
             localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
+            localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
             if (syncGitHub) scheduleCatalogSync(immediate);
         }
 
@@ -640,11 +758,14 @@
 
             isSyncingCatalog = true;
             const syncBtn = document.getElementById('sync-catalog-now-btn');
+            const syncCouponsBtn = document.getElementById('sync-coupons-now-btn');
             if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Salvando...'; }
+            if (syncCouponsBtn) { syncCouponsBtn.disabled = true; syncCouponsBtn.textContent = 'Salvando...'; }
 
             const payload = {
                 categorias: getCategories().filter(c => c !== 'Todos'),
                 produtos: products,
+                cupons: couponsList,
             };
 
             try {
@@ -670,6 +791,7 @@
             } finally {
                 isSyncingCatalog = false;
                 if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Salvar no GitHub'; }
+                if (syncCouponsBtn) { syncCouponsBtn.disabled = false; syncCouponsBtn.textContent = 'Salvar no GitHub'; }
             }
         }
 
@@ -830,8 +952,95 @@
             else if (nq <= p.stock) cart[idx].qty = nq;
             updateCartUI(); renderProducts();
         }
-        function isPickup() { return document.getElementById('customer-pickup').checked; }
-        function getFrete() { return cart.length === 0 || isPickup() ? 0 : FRETE_PADRAO; }
+
+        // Cupons no carrinho (1 cupom por pedido)
+        function setCouponFeedback(message, isError = false) {
+            const el = document.getElementById('coupon-feedback');
+            if (!el) return;
+            if (!message) {
+                el.classList.add('hidden');
+                el.textContent = '';
+                return;
+            }
+            el.className = `text-xs font-semibold ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function findValidCoupon(rawCode) {
+            const code = normalizeCouponCode(rawCode);
+            if (!code) return { ok: false, error: 'Digite um código de cupom.' };
+            const found = couponsList.find(c => normalizeCouponCode(c.code) === code);
+            if (!found) return { ok: false, error: 'Cupom não encontrado.' };
+            if (!found.active) return { ok: false, error: 'Este cupom está inativo.' };
+            if (found.type === 'percent' && !(Number(found.percent) > 0)) {
+                return { ok: false, error: 'Cupom percentual inválido.' };
+            }
+            return { ok: true, coupon: normalizeCoupon(found) };
+        }
+
+        function calculateCartTotals(subtotal) {
+            const baseShipping = cart.length === 0 ? 0 : FRETE_PADRAO;
+            let active = null;
+            if (appliedCoupon && cart.length > 0) {
+                const check = findValidCoupon(appliedCoupon.code);
+                if (check.ok) active = check.coupon;
+            }
+            let discount = 0;
+            let shipping = baseShipping;
+            if (active) {
+                if (active.type === 'free_shipping') {
+                    shipping = 0;
+                } else if (active.type === 'percent') {
+                    discount = Math.min(subtotal, Number((subtotal * (active.percent / 100)).toFixed(2)));
+                }
+            }
+            const total = Math.max(0, Number((subtotal - discount + shipping).toFixed(2)));
+            return { subtotal, discount, shipping, total, activeCoupon: active };
+        }
+
+        function applyCouponFromInput() {
+            const inp = document.getElementById('coupon-input');
+            const res = findValidCoupon(inp.value);
+            if (!res.ok) {
+                setCouponFeedback(res.error, true);
+                return;
+            }
+            appliedCoupon = res.coupon;
+            inp.value = res.coupon.code;
+            setCouponFeedback('');
+            updateCartUI();
+            showToast(`Cupom ${res.coupon.code} aplicado!`);
+        }
+
+        function removeAppliedCoupon() {
+            appliedCoupon = null;
+            document.getElementById('coupon-input').value = '';
+            setCouponFeedback('');
+            updateCartUI();
+        }
+
+        function renderCouponUI(activeCoupon, discount) {
+            const entryRow = document.getElementById('coupon-entry-row');
+            const appliedBox = document.getElementById('coupon-applied-box');
+            const label = document.getElementById('coupon-applied-label');
+            const detail = document.getElementById('coupon-applied-detail');
+            if (!entryRow || !appliedBox) return;
+
+            if (activeCoupon) {
+                entryRow.classList.add('hidden');
+                appliedBox.classList.remove('hidden');
+                appliedBox.classList.add('flex');
+                label.textContent = activeCoupon.code;
+                detail.textContent = activeCoupon.type === 'free_shipping'
+                    ? 'Frete Grátis aplicado'
+                    : `${activeCoupon.percent}% de desconto (${formatCurrency(discount)})`;
+            } else {
+                entryRow.classList.remove('hidden');
+                appliedBox.classList.add('hidden');
+                appliedBox.classList.remove('flex');
+            }
+        }
 
         function updateCartUI() {
             document.getElementById('cart-count-badge').textContent = cart.reduce((s,i) => s + i.qty, 0);
@@ -840,6 +1049,9 @@
             if (!cart.length) {
                 box.innerHTML = '<p class="text-sm text-zinc-500 text-center py-6">Seu carrinho está vazio.</p>';
                 form.classList.add('hidden');
+                renderCouponUI(null, 0);
+                document.getElementById('cart-discount-row').classList.add('hidden');
+                document.getElementById('cart-discount-row').classList.remove('flex');
                 document.getElementById('cart-subtotal').textContent = formatCurrency(0);
                 document.getElementById('cart-shipping').textContent = formatCurrency(0);
                 document.getElementById('cart-total').textContent = formatCurrency(0);
@@ -860,19 +1072,39 @@
                     </div>
                 </div>`;
             }).join('');
-            const frete = getFrete();
-            document.getElementById('cart-subtotal').textContent = formatCurrency(sub);
-            document.getElementById('cart-shipping').textContent = formatCurrency(frete);
-            document.getElementById('cart-total').textContent = formatCurrency(sub + frete);
+
+            const totals = calculateCartTotals(sub);
+            if (appliedCoupon && !totals.activeCoupon) {
+                appliedCoupon = null;
+                setCouponFeedback('O cupom anterior não está mais ativo.', true);
+            }
+            renderCouponUI(totals.activeCoupon, totals.discount);
+
+            const discountRow = document.getElementById('cart-discount-row');
+            if (totals.activeCoupon && totals.activeCoupon.type === 'percent' && totals.discount > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('cart-discount-label').textContent = `Desconto (${totals.activeCoupon.code} -${totals.activeCoupon.percent}%)`;
+                document.getElementById('cart-discount').textContent = `- ${formatCurrency(totals.discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            document.getElementById('cart-subtotal').textContent = formatCurrency(totals.subtotal);
+            document.getElementById('cart-shipping').textContent = totals.activeCoupon?.type === 'free_shipping'
+                ? 'Grátis (R$ 0,00)'
+                : formatCurrency(totals.shipping);
+            document.getElementById('cart-total').textContent = formatCurrency(totals.total);
         }
 
-        document.getElementById('customer-pickup').addEventListener('change', (e) => {
-            const pickup = e.target.checked;
-            document.getElementById('customer-address').required = !pickup;
-            document.getElementById('customer-city').required = !pickup;
-            document.getElementById('addr-field').style.opacity = pickup ? '0.5' : '1';
-            document.getElementById('city-field').style.opacity = pickup ? '0.5' : '1';
-            updateCartUI();
+        document.getElementById('apply-coupon-btn').addEventListener('click', applyCouponFromInput);
+        document.getElementById('remove-coupon-btn').addEventListener('click', removeAppliedCoupon);
+        document.getElementById('coupon-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                applyCouponFromInput();
+            }
         });
 
         document.getElementById('checkout-form').addEventListener('submit', async (e) => {
@@ -892,13 +1124,18 @@
             const num = getNextOrderNumber();
             const orderId = `PED-${num}`;
             const fileName = `pedido${num}.json`;
-            const pickup = isPickup();
             const itemsPayload = cart.map(item => {
                 const p = products.find(x => x.id === item.id);
                 return { id: p.id, title: p.name, unit_price: Number(p.price), quantity: item.qty };
             });
             const subtotal = itemsPayload.reduce((s,i) => s + i.unit_price * i.quantity, 0);
-            const frete = pickup ? 0 : FRETE_PADRAO;
+            const totals = calculateCartTotals(subtotal);
+            const couponPayload = totals.activeCoupon ? {
+                code: totals.activeCoupon.code,
+                type: totals.activeCoupon.type,
+                percent: totals.activeCoupon.percent,
+                discount: totals.discount,
+            } : null;
 
             const pedidoObj = {
                 numero: num,
@@ -906,10 +1143,16 @@
                 etapa: '01-pendente',
                 pasta_sugerida: `pedidos/01-pendente/${fileName}`,
                 criado_em: new Date().toISOString(),
-                retirada_pessoalmente: pickup,
-                valores: { subtotal, frete, total: subtotal + frete },
-                total: subtotal + frete,
-                frete,
+                retirada_pessoalmente: false,
+                cupom: couponPayload,
+                valores: {
+                    subtotal: totals.subtotal,
+                    desconto: totals.discount,
+                    frete: totals.shipping,
+                    total: totals.total,
+                },
+                total: totals.total,
+                frete: totals.shipping,
                 itens: itemsPayload,
                 items: itemsPayload,
                 email: customerEmail,
@@ -918,7 +1161,7 @@
                     cpf: document.getElementById('customer-cpf').value.trim(),
                     email: customerEmail,
                     telefone: document.getElementById('customer-phone').value.trim(),
-                    endereco: pickup ? 'Retirada pessoalmente' : document.getElementById('customer-address').value.trim(),
+                    endereco: document.getElementById('customer-address').value.trim(),
                     complemento: document.getElementById('customer-complement').value.trim(),
                     cidade: document.getElementById('customer-city').value.trim(),
                     uf: document.getElementById('customer-uf').value,
@@ -933,8 +1176,10 @@
                     body: JSON.stringify({
                         orderId,
                         items: itemsPayload,
-                        retirada: pickup,
-                        frete_custom: frete,
+                        retirada: false,
+                        frete_custom: totals.shipping,
+                        desconto_cupom: totals.discount,
+                        cupom: couponPayload,
                         nome: pedidoObj.cliente.nome,
                         email: customerEmail,
                         pedido_json: pedidoObj
@@ -951,7 +1196,7 @@
                 setNextOrderNumber(num + 1);
 
                 const payUrl = data.init_point || data.sandbox_init_point || '#';
-                const waText = encodeURIComponent(`Olá! Acabei de gerar o pedido ${orderId} na ALE Import (Total: ${formatCurrency(subtotal + frete)}).`);
+                const waText = encodeURIComponent(`Olá! Acabei de gerar o pedido ${orderId} na ALE Import (Total: ${formatCurrency(totals.total)}).`);
                 document.getElementById('conf-order-id').textContent = orderId;
                 document.getElementById('conf-github-status').textContent = data.githubSaved
                     ? 'Pedido gravado automaticamente em aleimport-pedidos (01-pendente) e enviado ao Telegram.'
@@ -961,6 +1206,9 @@
                 document.getElementById('checkout-confirmation').classList.remove('hidden');
 
                 cart = [];
+                appliedCoupon = null;
+                document.getElementById('coupon-input').value = '';
+                setCouponFeedback('');
                 updateCartUI();
                 renderProducts();
                 renderCarousel();
@@ -975,15 +1223,21 @@
         // Admin & Abas
         function switchAdminTab(tab) {
             const isSales = tab === 'sales';
-            document.getElementById('admin-products-view').classList.toggle('hidden', isSales);
+            const isCoupons = tab === 'coupons';
+            document.getElementById('admin-products-view').classList.toggle('hidden', isSales || isCoupons);
+            document.getElementById('admin-coupons-view').classList.toggle('hidden', !isCoupons);
             document.getElementById('admin-sales-view').classList.toggle('hidden', !isSales);
-            document.getElementById('admin-tab-products').className = !isSales
-                ? 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer'
-                : 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer';
-            document.getElementById('admin-tab-sales').className = isSales
-                ? 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer'
-                : 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer';
-            if (isSales) {
+
+            const activeCls = 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer';
+            const idleCls = 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer';
+
+            document.getElementById('admin-tab-products').className = (!isSales && !isCoupons) ? activeCls : idleCls;
+            document.getElementById('admin-tab-coupons').className = isCoupons ? activeCls : idleCls;
+            document.getElementById('admin-tab-sales').className = isSales ? activeCls : idleCls;
+
+            if (isCoupons) {
+                renderCouponsTable();
+            } else if (isSales) {
                 renderSalesTable();
                 fetchOrdersFromGitHub({ promptIfMissing: false });
             }
@@ -996,7 +1250,7 @@
             const m = document.getElementById('admin-login-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closeAdminLogin() { const m = document.getElementById('admin-login-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openAdminPanel() { resetProductForm(); renderAdminTable(); switchAdminTab('products'); const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openAdminPanel() { resetProductForm(); resetCouponForm(); renderAdminTable(); renderCouponsTable(); switchAdminTab('products'); const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeAdminPanel() { const m = document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
         document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
@@ -1162,10 +1416,157 @@
             renderCarousel();
         });
 
+        // Gerenciamento de Cupons no Admin
+        function updateCouponPercentVisibility() {
+            const type = document.getElementById('coupon-type-input').value;
+            const wrap = document.getElementById('coupon-percent-wrapper');
+            const inp = document.getElementById('coupon-percent-input');
+            const isPercent = type === 'percent';
+            wrap.classList.toggle('hidden', !isPercent);
+            inp.required = isPercent;
+            if (!isPercent) inp.value = '';
+        }
+
+        function resetCouponForm() {
+            document.getElementById('coupon-form').reset();
+            document.getElementById('coupon-edit-code').value = '';
+            document.getElementById('coupon-active-input').checked = true;
+            document.getElementById('coupon-form-title').innerHTML = '<i data-lucide="ticket-percent" class="w-4 h-4 text-cyan"></i> Novo Cupom de Desconto';
+            document.getElementById('coupon-submit-btn').textContent = '+ Salvar Cupom';
+            document.getElementById('cancel-coupon-edit-btn').classList.add('hidden');
+            updateCouponPercentVisibility();
+            lucide.createIcons();
+        }
+
+        function startEditCoupon(code) {
+            const c = couponsList.find(x => normalizeCouponCode(x.code) === normalizeCouponCode(code));
+            if (!c) return;
+            document.getElementById('coupon-edit-code').value = c.code;
+            document.getElementById('coupon-code-input').value = c.code;
+            document.getElementById('coupon-type-input').value = c.type;
+            document.getElementById('coupon-percent-input').value = c.type === 'percent' ? c.percent : '';
+            document.getElementById('coupon-active-input').checked = Boolean(c.active);
+            document.getElementById('coupon-form-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-cyan"></i> Editando Cupom';
+            document.getElementById('coupon-submit-btn').textContent = 'Salvar Alterações';
+            document.getElementById('cancel-coupon-edit-btn').classList.remove('hidden');
+            updateCouponPercentVisibility();
+            lucide.createIcons();
+        }
+
+        function renderCouponsTable() {
+            const tbody = document.getElementById('admin-coupons-tbody');
+            if (!couponsList.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-zinc-400">Nenhum cupom cadastrado ainda.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = couponsList.map(c => {
+                const safeCode = normalizeCouponCode(c.code).replace(/'/g, "\\'");
+                const benefit = c.type === 'free_shipping'
+                    ? 'Frete Grátis (zera frete)'
+                    : `${c.percent}% de desconto`;
+                return `
+                    <tr class="hover:bg-zinc-50">
+                        <td class="px-4 py-3 font-extrabold text-black tracking-wide">${normalizeCouponCode(c.code)}</td>
+                        <td class="px-4 py-3 text-zinc-600">${c.type === 'free_shipping' ? 'Frete Grátis' : 'Percentual'}</td>
+                        <td class="px-4 py-3 font-semibold text-cyan-dark">${benefit}</td>
+                        <td class="px-4 py-3 text-center">
+                            <input type="checkbox" ${c.active ? 'checked' : ''} onchange="toggleCouponActive('${safeCode}', this.checked)">
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <button type="button" onclick="startEditCoupon('${safeCode}')" title="Editar cupom" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 transition-colors cursor-pointer">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="deleteCoupon('${safeCode}')" title="Excluir cupom" class="p-1.5 rounded-lg text-red-600 hover:text-white hover:bg-red-600 transition-colors cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleCouponActive(code, active) {
+            const c = couponsList.find(x => normalizeCouponCode(x.code) === normalizeCouponCode(code));
+            if (!c) return;
+            c.active = Boolean(active);
+            saveProducts({ immediate: true });
+            updateCartUI();
+        }
+
+        function deleteCoupon(code) {
+            const norm = normalizeCouponCode(code);
+            if (!window.confirm(`Excluir o cupom "${norm}"?`)) return;
+            couponsList = couponsList.filter(x => normalizeCouponCode(x.code) !== norm);
+            if (appliedCoupon && normalizeCouponCode(appliedCoupon.code) === norm) {
+                appliedCoupon = null;
+            }
+            if (normalizeCouponCode(document.getElementById('coupon-edit-code').value) === norm) {
+                resetCouponForm();
+            }
+            saveProducts({ immediate: true });
+            renderCouponsTable();
+            updateCartUI();
+        }
+
+        document.getElementById('coupon-type-input').addEventListener('change', updateCouponPercentVisibility);
+        document.getElementById('cancel-coupon-edit-btn').addEventListener('click', resetCouponForm);
+        document.getElementById('sync-coupons-now-btn').addEventListener('click', () => syncCatalogToGitHub());
+
+        document.getElementById('coupon-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editCode = normalizeCouponCode(document.getElementById('coupon-edit-code').value);
+            const code = normalizeCouponCode(document.getElementById('coupon-code-input').value);
+            const type = document.getElementById('coupon-type-input').value === 'free_shipping' ? 'free_shipping' : 'percent';
+            const percent = type === 'percent' ? Number(document.getElementById('coupon-percent-input').value) : 0;
+            const active = document.getElementById('coupon-active-input').checked;
+
+            if (!code) {
+                showToast('Informe um código de cupom.', 'error');
+                return;
+            }
+            if (type === 'percent' && (!(percent > 0) || percent > 100)) {
+                showToast('Informe um percentual entre 1 e 100.', 'error');
+                return;
+            }
+
+            const duplicate = couponsList.some(x => normalizeCouponCode(x.code) === code && normalizeCouponCode(x.code) !== editCode);
+            if (duplicate) {
+                showToast('Já existe um cupom com esse código.', 'error');
+                return;
+            }
+
+            const nextCoupon = { code, type, percent, active };
+            if (editCode) {
+                const idx = couponsList.findIndex(x => normalizeCouponCode(x.code) === editCode);
+                if (idx >= 0) couponsList[idx] = nextCoupon;
+                else couponsList.unshift(nextCoupon);
+            } else {
+                couponsList.unshift(nextCoupon);
+            }
+
+            if (appliedCoupon && (normalizeCouponCode(appliedCoupon.code) === editCode || normalizeCouponCode(appliedCoupon.code) === code)) {
+                appliedCoupon = active ? nextCoupon : null;
+            }
+
+            saveProducts({ immediate: true });
+            resetCouponForm();
+            renderCouponsTable();
+            updateCartUI();
+            showToast(`Cupom ${code} salvo!`);
+        });
+
         document.getElementById('sync-catalog-now-btn').addEventListener('click', () => syncCatalogToGitHub());
 
         document.getElementById('export-json-btn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify({ categorias: getCategories().filter(c => c !== 'Todos'), produtos: products }, null, 2)], { type: 'application/json' });
+            const payload = {
+                categorias: getCategories().filter(c => c !== 'Todos'),
+                produtos: products,
+                cupons: couponsList,
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
         });
@@ -1179,13 +1580,17 @@
                 if (!Array.isArray(nextProducts)) throw new Error('Formato inválido');
                 products = nextProducts.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
                 categoriesList = Array.isArray(parsed.categorias) ? parsed.categorias : [];
+                couponsList = Array.isArray(parsed.cupons) ? parsed.cupons.map(normalizeCoupon).filter(c => c.code) : [];
                 catalogShuffleOrder = shuffleArray(products.map(p => p.id));
                 saveProducts({ immediate: true });
                 resetProductForm();
+                resetCouponForm();
                 renderAdminTable();
+                renderCouponsTable();
                 renderCategories();
                 renderProducts();
                 renderCarousel();
+                updateCartUI();
                 showToast('Catálogo importado e enviado ao GitHub!');
             } catch (err) {
                 showToast('Erro ao importar JSON: ' + err.message, 'error');
@@ -1415,6 +1820,7 @@
                 const currentStage = o.stage || o.etapa || '01-pendente';
                 const safeId = String(o.id).replace(/'/g, "\\'");
                 const clientEmail = o.cliente?.email || o.email || '';
+                const couponInfo = o.cupom?.code ? `<span class="text-cyan-dark font-semibold"> • ${o.cupom.code}</span>` : '';
                 return `
                     <tr class="hover:bg-zinc-50">
                         <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${o.id})</span></td>
@@ -1427,7 +1833,7 @@
                             <div class="font-medium text-black">${o.cliente?.nome || '—'}</div>
                             ${clientEmail ? `<div class="text-[11px] text-zinc-500">${clientEmail}</div>` : ''}
                         </td>
-                        <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}</td>
+                        <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}${couponInfo}</td>
                         <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || o.total || 0)}</td>
                         <td class="px-4 py-3 text-right">
                             <button type="button" onclick="exportUpdatedOrder('${safeId}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
@@ -1447,6 +1853,7 @@
         }
 
         document.getElementById('admin-tab-products').addEventListener('click', () => switchAdminTab('products'));
+        document.getElementById('admin-tab-coupons').addEventListener('click', () => switchAdminTab('coupons'));
         document.getElementById('admin-tab-sales').addEventListener('click', () => switchAdminTab('sales'));
         document.getElementById('sales-stage-filter').addEventListener('change', (e) => { salesStageFilter = e.target.value; renderSalesTable(); });
         document.getElementById('sales-order-sort').addEventListener('change', (e) => { salesOrderSort = e.target.value; renderSalesTable(); });
