@@ -9,6 +9,19 @@
   ],
   "produtos": [
     {
+      "id": "p_1798125646008",
+      "name": "Curativo Líquido Antisséptico e Analgésico Equate Liquid Bandage 9ml",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 69,
+      "stock": 0,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/saudecuidados/liquidbandage/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/saudecuidados/liquidbandage/image1.jpeg"
+      ],
+      "description": "Proteja pequenos cortes, arranhões, bolhas e rachaduras do dia a dia com o Equate Liquid Bandage, um curativo líquido com pincel aplicador integrado que forma uma película protetora flexível e resistente à água. A fórmula combina ação antisséptica e analgésica tópica (cloridrato de diclonina e cloreto de benzetônio) para ajudar a prevenir infecções e aliviar o desconforto imediato em áreas de difícil fixação, como pontas dos dedos e cantos de unhas.\n\nPrincipais características\nBarreira invisível e flexível: acompanha o movimento da pele sem descolar facilmente\nResistente à água: mantém a proteção durante lavagens rápidas e banhos\nAplicador embutido: pincel na tampa para cobertura precisa em pequenos ferimentos\nFormato compacto: frasco de 9 ml (0,3 fl oz) fácil de guardar em estojo, mochila ou nécessaire\nDetalhes do produto\nMarca: Equate\nApresentação: Líquido com pincel aplicador\nConteúdo: 9 ml (0,3 fl oz)\nUso: Externo, em adultos e crianças a partir de 2 anos (limpar a área, aplicar camada fina e aguardar secar)",
+      "featured": false
+    },
+    {
       "id": "p_1798118414992",
       "name": "Máscara Labial Noturna Hidratante b.pure com Ácido Hialurônico 10g (2 em 1)",
       "category": "Beleza e Cuidados Pessoais",
