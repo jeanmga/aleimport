@@ -244,7 +244,7 @@
       "category": "Cosméticos",
       "price": 49,
       "stock": 5,
-      "featured": false,
+      "featured": true,
       "images": [
         "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image1.jpeg",
         "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/coconutoil/image2.jpeg"
