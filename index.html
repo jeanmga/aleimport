@@ -709,7 +709,17 @@
         function stopCarouselAutoplay() { if (carouselTimer) clearInterval(carouselTimer); }
 
         function getCategories() {
-            return ['Todos', ...new Set([...(categoriesList || []), ...products.map(p => p.category).filter(Boolean)])];
+            const ordered = [
+                ...new Set(
+                    [...(categoriesList || []), ...products.map(p => p.category)]
+                        .map(c => (c || '').trim())
+                        .filter(Boolean)
+                ),
+            ]
+                .filter(c => c.toLowerCase() !== 'todos')
+                .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+
+            return ['Todos', ...ordered];
         }
         function renderCategories() {
             const container = document.getElementById('category-filters');
