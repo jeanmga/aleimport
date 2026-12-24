@@ -298,7 +298,7 @@
       "category": "Miniaturas",
       "price": 29,
       "stock": 1,
-      "featured": true,
+      "featured": false,
       "images": [
         "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa1.jpg",
         "https://jeanmga.github.io/aleimport/catalogo/miniaturas/versa/versa2.jpg",
