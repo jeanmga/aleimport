@@ -321,5 +321,13 @@
       ],
       "description": "Miniatura colecionável em metal escala 1:24 com acabamento premium. Possui abertura de portas, capô e porta-malas, pneus de borracha e interior rico em detalhes."
     }
+  ],
+  "cupons": [
+    {
+      "code": "ALENATAL",
+      "type": "free_shipping",
+      "percent": 0,
+      "active": true
+    }
   ]
 }
