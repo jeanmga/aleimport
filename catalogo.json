@@ -2,9 +2,23 @@
   "categorias": [
     "Cosméticos",
     "Perfumaria",
-    "Miniaturas"
+    "Miniaturas",
+    "Cuidado Pessoal"
   ],
   "produtos": [
+    {
+      "id": "p_1798075423873",
+      "name": "Desodorante Corporal Spray Secret Whole Body Peach & Vanilla Blossoms 28g (Sem Alumínio)",
+      "category": "Cuidado Pessoal",
+      "price": 76,
+      "stock": 2,
+      "images": [
+        "catalogo/cosmeticos/secretwholebody/image1.jpeg",
+        "catalogo/cosmeticos/secretwholebodyimage2.jpeg"
+      ],
+      "description": "Sinta-se fresca, protegida e confiante o dia todo com o Secret Whole Body Spray Deodorant! Desenvolvido especialmente para peles sensíveis e para ser usado no corpo todo, ele combina proteção de longa duração com uma fragrância deliciosa e suave de Pêssego e Flores de Baunilha (Peach & Vanilla Blossoms).\n\n✨ Principais benefícios:\n\nProteção 72 horas: Combate os odores por até 3 dias, mesmo em altas temperaturas (testado em até 37°C / 100°F).\nFórmula 3X Odor Fighters: Tripla ação que neutraliza os odores na origem.\nLivre de Alumínio (Aluminum Free): Cuidado delicado para a sua pele, sem bloquear os poros.\npH Balanceado: Respeita o equilíbrio natural da pele, ideal para uso corporal.\nTamanho Prático (28g / 1.0 oz): Compacto e perfeito para levar na bolsa, na nécessaire de academia ou em viagens.\n\nDetalhes do produto:\n\nMarca: Secret\nLinha: Whole Body\nFragrância: Peach & Vanilla Blossoms (Pêssego e Flores de Baunilha)\nTipo: Spray corporal desodorante\nPeso líquido: 28g (1.0 oz)\nIndicação: Peles sensíveis / Corpo todo",
+      "featured": false
+    },
     {
       "id": "p_1797685475504",
       "name": "Perfume Asad Lattafa 100ml EDP",
