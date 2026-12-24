@@ -4,9 +4,22 @@
     "Perfumaria",
     "Miniaturas",
     "Cuidado Pessoal",
-    "Casa e Lavanderia"
+    "Casa e Lavanderia",
+    "Beleza e Cuidados Pessoais"
   ],
   "produtos": [
+    {
+      "id": "p_1798076328791",
+      "name": "Tônico Facial Thayers Rose Petal Witch Hazel e Aloe Vera 89ml (Sem Álcool)",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 79,
+      "stock": 4,
+      "images": [
+        "catalogo/belezaecuidadospessoais/thayerstonicofacial/image0.jpg"
+      ],
+      "description": "Purifique, acalme e hidrate a sua pele todos os dias com o Thayers Facial Toner Rose Petal! Formulado com a receita tradicional da marca desde 1847, este tônico facial sem álcool combina extrato de hamamélis orgânico, aloe vera e água de rosas para equilibrar o pH e deixar o rosto macio, fresco e com viço natural.\n\n✨ Principais benefícios:\n\nReduz a Aparência dos Poros: Testado clinicamente para refinar os poros e uniformizar a textura da pele.\nHidratação Suave por 8 Horas: Enriquecido com Aloe Vera e Glicerina, hidrata sem deixar a pele oleosa ou pegajosa.\nLivre de Álcool (Alcohol-Free): Não resseca, não repuxa e não agride a barreira natural da pele.\nAcalma e Equilibra: O extrato de Hamamélis (Witch Hazel) ajuda a controlar o excesso de oleosidade e acalmar vermelhidões.\nFragrância Natural de Pétalas de Rosa: Aroma floral suave e refrescante.\nTamanho Prático (89ml / 3 fl oz): Ideal para testar, levar na bolsa, na nécessaire ou em viagens.\n\nModo de usar:\nApós lavar o rosto, aplique o tônico com um disco de algodão ou dê leves batidinhas diretamente na pele limpa com as mãos. Use de manhã e à noite antes do hidratante ou protetor solar.\n\nDetalhes do produto:\n\nMarca: Thayers\nLinha: Facial Toner Rose Petal\nAtivos principais: Hamamélis (Witch Hazel), Aloe Vera e Água de Rosas\nIndicação: Todos os tipos de pele (inclusive sensíveis)\nFórmula: Sem álcool, sem parabenos, sem ftalatos, não comedogênico e vegano\nVolume: 89ml",
+      "featured": false
+    },
     {
       "id": "p_1798075828559",
       "name": "Intensificador de Perfume para Roupas Arm & Hammer Light Lavender Escape 680g",
