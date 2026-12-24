@@ -145,7 +145,7 @@
       "category": "Perfumaria",
       "price": 384,
       "stock": 1,
-      "featured": false,
+      "featured": true,
       "images": [
         "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted1.jpeg",
         "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzarowanted/azzarowanted2.jpeg",
