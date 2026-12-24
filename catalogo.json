@@ -3,9 +3,23 @@
     "Cosméticos",
     "Perfumaria",
     "Miniaturas",
-    "Cuidado Pessoal"
+    "Cuidado Pessoal",
+    "Casa e Lavanderia"
   ],
   "produtos": [
+    {
+      "id": "p_1798075828559",
+      "name": "Intensificador de Perfume para Roupas Arm & Hammer Light Lavender Escape 680g",
+      "category": "Casa e Lavanderia",
+      "price": 122,
+      "stock": 2,
+      "images": [
+        "https://github.com/jeanmga/aleimport/tree/main/catalogo/limpeza/armhammer/image1.jpeg",
+        "https://github.com/jeanmga/aleimport/tree/main/catalogo/limpeza/armhammer/image1.jpeg"
+      ],
+      "description": "Deixe suas roupas, toalhas e roupas de cama com um perfume suave, limpo e duradouro com o Arm & Hammer Light In-Wash Scent Booster! Desenvolvido em cristais perfumados com a leveza da lavanda (Lavender Escape), ele potencializa o frescor da lavagem sem deixar aquele cheiro artificial ou enjoativo.\n\n✨ Principais benefícios:\n\n4X Mais Frescor: Contém 4 vezes mais ingredientes de frescor por dose em comparação aos sabões comuns.\nFragrância Leve e Duradoura: Aroma relaxante de lavanda que permanece nos tecidos por dias ou semanas após a lavagem.\nFórmula Pura e Suave: Feito com bicarbonato de sódio puro Arm & Hammer, sem parabenos, sem corantes e sem perfumes pesados.\nDissolve em Água Fria: Os cristais se dissolvem completamente em qualquer temperatura de água, sem deixar resíduos nas roupas ou na máquina.\nSeguro para Todos os Tecidos: Pode ser usado em roupas coloridas, brancas, peças de academia, lençóis e toalhas, em máquinas tradicionais ou HE.\n\nDetalhes do produto:\n\nMarca: Arm & Hammer\nLinha: Light In-Wash Scent Booster\nFragrância: Lavender Escape (Lavanda Suave)\nFormato: Cristais / Pérolas perfumadas para lavagem\nPeso líquido: 680g (24 oz / 1.5 lb)",
+      "featured": false
+    },
     {
       "id": "p_1798075423873",
       "name": "Desodorante Corporal Spray Secret Whole Body Peach & Vanilla Blossoms 28g (Sem Alumínio)",
