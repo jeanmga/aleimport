@@ -8,6 +8,22 @@
   ],
   "produtos": [
     {
+      "id": "p_1798229419160",
+      "name": "Miniatura VW Santana Clássico 1:32 Metal Diecast Preto com Som, Luz e Caixa Box",
+      "category": "Miniaturas",
+      "price": 79,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/santana132/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/santana132/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/santana132/image2.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/santana132/image3.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/miniaturas/santana132/image4.jpg"
+      ],
+      "description": "Um ícone dos clássicos brasileiros em versão compacta para colecionar ou presentear! O Volkswagen Santana em escala 1:32 combina acabamento em preto brilhante, ótimos detalhes e já acompanha caixa box com visor, perfeita para exposição ou presente.\n\nDestaques e Funcionalidades:\n\nEscala: 1:32 (compacta, ideal para estantes, mesas de escritório ou vitrines)\nEmbalagem: Acompanha caixa box original com visor transparente (marca Xin Shi Dai / Ingenuity Die-Cast)\nMaterial: Carroceria em metal diecast (liga de zinco) com detalhes em plástico e pneus em borracha\nAbertura completa: Abre as 4 portas, o capô e o porta-malas\nSom, Luz e Fricção: Acende os faróis, emite som realista e possui sistema de tração à fricção\nAcabamento fiel: Grade frontal com emblema VW, placa \"VW SANTANA\" dianteira e traseira, lanternas traseiras detalhadas, para-choques pretos, rodas clássicas prateadas e interior completo",
+      "featured": false
+    },
+    {
       "id": "p_1798228623506",
       "name": "Miniatura VW Santana 1:24 preto com som e luz",
       "category": "Miniaturas",
