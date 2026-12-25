@@ -39,26 +39,26 @@
     <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col gap-2 pointer-events-none max-w-[90vw] sm:max-w-sm"></div>
 
     <header class="sticky top-0 z-40 bg-white text-black border-b border-zinc-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-            <a href="#" class="flex items-center gap-3.5 sm:gap-4 shrink-0">
-                <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-zinc-950 border border-zinc-200 overflow-hidden flex items-center justify-center shrink-0">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="#" class="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
+                <span class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl bg-zinc-950 border border-zinc-200 overflow-hidden flex items-center justify-center shrink-0">
                     <img
                         src="./logo.jpg"
                         alt="Logo ALE Import"
                         class="w-full h-full object-cover block"
-                        onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-cyan font-black text-base tracking-tight\'>ALE</span>';"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-cyan font-black text-sm tracking-tight\'>ALE</span>';"
                     >
                 </span>
-                <span class="flex items-baseline gap-2 leading-none">
-                    <span class="font-black text-4xl sm:text-6xl tracking-tighter uppercase text-black">ALE</span>
-                    <span class="font-light text-xl sm:text-3xl tracking-normal text-zinc-600">import.com.br</span>
+                <span class="flex items-baseline gap-1 sm:gap-2 leading-none min-w-0">
+                    <span class="font-black text-2xl sm:text-6xl tracking-tighter uppercase text-black shrink-0">ALE</span>
+                    <span class="font-light text-xs sm:text-3xl tracking-normal text-zinc-600 truncate">import.com.br</span>
                 </span>
             </a>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button id="open-cart-btn" type="button" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer">
-                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                    <span>Carrinho</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="open-cart-btn" type="button" class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer whitespace-nowrap">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden xs:inline sm:inline">Carrinho</span>
                     <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-black text-white text-[11px] font-bold">0</span>
                 </button>
             </div>
@@ -122,7 +122,10 @@
                 <span class="text-zinc-400 font-normal">Checkout Mercado Pago</span>
             </div>
             <div class="text-center sm:justify-self-center">
-                <span id="footer-whatsapp-display" class="text-zinc-400">WhatsApp: (44) 99177-6073</span>
+                <a id="footer-whatsapp-link" href="https://wa.me/5544991776073" target="_blank" rel="noopener noreferrer" aria-label="Atendimento via WhatsApp" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-zinc-200 hover:text-white border border-zinc-800 hover:border-emerald-500 transition-colors font-semibold">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 group-hover:text-white"></i>
+                    <span>Atendimento</span>
+                </a>
             </div>
             <div class="flex items-center sm:justify-self-end">
                 <button id="footer-admin-btn" type="button" aria-label="Área restrita" title="Área restrita (Atalho: Ctrl + Shift + A)" class="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-500 hover:text-cyan transition-colors cursor-pointer text-xs font-medium">
@@ -638,6 +641,7 @@
         let carouselIndex = 0;
         let carouselTimer = null;
         let featuredSlides = [];
+        let lastIsDesktopCarousel = null;
         let currentDetailProductId = null;
         let currentDetailQty = 1;
         let catalogSyncTimer = null;
@@ -649,11 +653,13 @@
         let isSyncingOrders = false;
 
         function formatCurrency(v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
-        function formatPhoneDisplay(num) {
-            const d = (num || '').replace(/\D/g, '');
-            if (d.length === 13) return `(${d.slice(2,4)}) ${d.slice(4,9)}-${d.slice(9)}`;
-            if (d.length === 12) return `(${d.slice(2,4)}) ${d.slice(4,8)}-${d.slice(8)}`;
-            return d || 'Não configurado';
+        function getWhatsappHref(num) {
+            const d = (num || DEFAULT_WHATSAPP).replace(/\D/g, '');
+            return `https://wa.me/${d || DEFAULT_WHATSAPP}`;
+        }
+        function updateFooterWhatsapp() {
+            const link = document.getElementById('footer-whatsapp-link');
+            if (link) link.href = getWhatsappHref(storeWhatsapp);
         }
         function showToast(msg, type = 'success') {
             const c = document.getElementById('toast-container');
@@ -728,7 +734,7 @@
             }
             products = products.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
             storeWhatsapp = localStorage.getItem(STORAGE_KEY_WHATSAPP) || DEFAULT_WHATSAPP;
-            document.getElementById('footer-whatsapp-display').textContent = `WhatsApp: ${formatPhoneDisplay(storeWhatsapp)}`;
+            updateFooterWhatsapp();
             document.getElementById('admin-whatsapp-input').value = storeWhatsapp;
             setNextOrderNumber(getNextOrderNumber());
             catalogShuffleOrder = shuffleArray(products.map(p => p.id));
@@ -799,12 +805,13 @@
             }
         }
 
-        function buildFeaturedPairs(sourceProducts) {
-            const pairs = [];
-            for (let i = 0; i < sourceProducts.length; i += 2) {
-                pairs.push(sourceProducts.slice(i, i + 2));
+        function buildFeaturedSlides(sourceProducts, isDesktop) {
+            const chunkSize = isDesktop ? 2 : 1;
+            const slides = [];
+            for (let i = 0; i < sourceProducts.length; i += chunkSize) {
+                slides.push(sourceProducts.slice(i, i + chunkSize));
             }
-            return pairs;
+            return slides;
         }
 
         function renderCarousel() {
@@ -812,15 +819,17 @@
             const dots = document.getElementById('carousel-dots');
             const featuredPool = products.filter(p => p.featured);
             const source = featuredPool.length ? featuredPool : products.slice(0, 4);
-            featuredSlides = buildFeaturedPairs(source);
+            const isDesktop = window.innerWidth >= 768;
+            lastIsDesktopCarousel = isDesktop;
+            featuredSlides = buildFeaturedSlides(source, isDesktop);
             if (!featuredSlides.length) return;
             if (carouselIndex >= featuredSlides.length) carouselIndex = 0;
 
             track.innerHTML = featuredSlides.map(pair => `
                 <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-800">
                     ${pair.map(prod => `
-                        <div class="grid grid-cols-1 sm:grid-cols-12 items-center min-h-[145px] sm:min-h-[168px] bg-zinc-900/70">
-                            <div class="sm:col-span-7 p-3.5 sm:p-4 flex flex-col justify-center gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 items-center min-h-[160px] sm:min-h-[168px] bg-zinc-900/70">
+                            <div class="sm:col-span-7 p-3.5 sm:p-4 flex flex-col justify-center gap-2 order-2 sm:order-1">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="px-2 py-0.5 rounded-full bg-cyan text-black text-[10px] font-extrabold uppercase">Destaque</span>
                                     <span class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] truncate max-w-[140px]">${prod.category}</span>
@@ -833,8 +842,8 @@
                                     </button>
                                 </div>
                             </div>
-                            <div onclick="openProductDetail('${prod.id}')" class="sm:col-span-5 h-32 sm:h-40 bg-zinc-800 overflow-hidden cursor-pointer">
-                                <img src="${getPrimaryImage(prod)}" alt="${prod.name}" onerror="this.src='${getPlaceholderImage(prod.name)}'" class="w-full h-full object-cover object-[50%_15%]">
+                            <div onclick="openProductDetail('${prod.id}')" class="sm:col-span-5 h-44 sm:h-40 bg-zinc-950 p-2 overflow-hidden cursor-pointer order-1 sm:order-2 flex items-center justify-center">
+                                <img src="${getPrimaryImage(prod)}" alt="${prod.name}" onerror="this.src='${getPlaceholderImage(prod.name)}'" class="w-full h-full object-contain">
                             </div>
                         </div>
                     `).join('')}
@@ -1206,7 +1215,7 @@
                     ? 'Pedido gravado automaticamente em aleimport-pedidos (01-pendente) e enviado ao Telegram.'
                     : 'Pedido enviado ao Telegram (verifique o GitHub/Worker se não gravou no repo).';
                 document.getElementById('conf-mp-link').href = payUrl;
-                document.getElementById('conf-wa-link').href = `https://wa.me/${storeWhatsapp}?text=${waText}`;
+                document.getElementById('conf-wa-link').href = `${getWhatsappHref(storeWhatsapp)}?text=${waText}`;
                 document.getElementById('checkout-confirmation').classList.remove('hidden');
 
                 cart = [];
@@ -1301,7 +1310,7 @@
         document.getElementById('save-whatsapp-btn').addEventListener('click', () => {
             storeWhatsapp = document.getElementById('admin-whatsapp-input').value.replace(/\D/g,'') || DEFAULT_WHATSAPP;
             localStorage.setItem(STORAGE_KEY_WHATSAPP, storeWhatsapp);
-            document.getElementById('footer-whatsapp-display').textContent = `WhatsApp: ${formatPhoneDisplay(storeWhatsapp)}`;
+            updateFooterWhatsapp();
             showToast('WhatsApp salvo.');
         });
         document.getElementById('save-next-order-btn').addEventListener('click', () => {
@@ -1877,6 +1886,10 @@
         document.getElementById('admin-sort-select').addEventListener('change', (e) => { adminSortOrder = e.target.value; renderAdminTable(); });
         document.getElementById('carousel-prev').addEventListener('click', () => goToSlide(carouselIndex - 1));
         document.getElementById('carousel-next').addEventListener('click', () => goToSlide(carouselIndex + 1));
+        window.addEventListener('resize', () => {
+            const isDesktop = window.innerWidth >= 768;
+            if (isDesktop !== lastIsDesktopCarousel) renderCarousel();
+        });
         document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); requestAdminAccess(); } });
 
         window.addEventListener('DOMContentLoaded', async () => {
