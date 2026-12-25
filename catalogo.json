@@ -8,6 +8,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1798228623506",
+      "name": "Miniatura VW Santana 1:24 preto com som e luz",
+      "category": "Miniaturas",
+      "price": 129,
+      "stock": 1,
+      "images": [
+        "https://placehold.co/800x600/09090b/06B6D4?text=Miniatura%20VW%20Santa"
+      ],
+      "description": "Clássico absoluto das ruas brasileiras, o Volkswagen Santana chega nesta miniatura colecionável em escala 1:24, com acabamento em preto brilhante e excelente nível de detalhamento interno e externo.\n\nDestaques e Funcionalidades:\n\nEscala: 1:24 (tamanho ideal para exposição em estantes, mesas ou coleções)\nMaterial: Carroceria em metal diecast de alta resistência com detalhes em plástico e pneus em borracha\nAbertura completa: Abre as 4 portas, o capô (revelando os detalhes do motor) e o porta-malas\nEfeitos de Som e Luz: Acende os faróis e emite som realista de motor/buzina ao pressionar a suspensão ou abrir as portas\nAcabamento fiel: Grade frontal com emblema VW, placa \"VW SANTANA\", para-choques pretos, rodas clássicas prateadas e interior detalhado com painel, volante e bancos",
+      "featured": false
+    },
+    {
       "id": "p_1798125646008",
       "name": "Curativo Líquido Antisséptico e Analgésico Equate Liquid Bandage 9ml",
       "category": "Beleza e Cuidados Pessoais",
