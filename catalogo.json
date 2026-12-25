@@ -204,7 +204,7 @@
       "category": "Perfumaria",
       "price": 199,
       "stock": 1,
-      "featured": false,
+      "featured": true,
       "images": [
         "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzaro/azzaro1.jpeg",
         "https://jeanmga.github.io/aleimport/catalogo/perfumaria/azzaro/azzaro2.jpeg",
