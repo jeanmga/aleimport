@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798231633832",
+      "name": "Creme Corporal Bath & Body Works Aromatherapy Sleep Lavender + Vanilla 70g",
+      "category": "Cosméticos",
+      "price": 107,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bworkslavander/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bworkslavander/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bworkslavander/image2.jpeg"
+      ],
+      "description": "Relaxe a mente e hidrate profundamente a pele com o Bath & Body Works Aromatherapy Sleep – Lavender + Vanilla na versão Ultimate Hydration Body Cream de 70g (2.5 oz) — tamanho ideal para levar na bolsa, nécessaire ou em viagens.\n\nCombinando a suavidade aromática da lavanda com o conforto adocicado da baunilha, sua fórmula ultra-hidratante oferece até 48 horas de hidratação com textura rica e rápida absorção.\n\nDestaques e Benefícios:\n\nAroma relaxante: Fragrância equilibrada de lavanda + baunilha, perfeita para a rotina noturna e momentos de autocuidado\nHidratação intensa (48h): Enriquecido com manteiga de karité e ácido hialurônico, ajudando a manter a pele macia e nutrida\nTextura cremosa: Desliza facilmente na pele sem deixar sensação pegajosa\nTamanho prático: Embalagem compacta de 70g / 2.5 oz (Travel Size), excelente para viagens ou para experimentar a fragrância",
+      "featured": false
+    },
+    {
       "id": "p_1798229419160",
       "name": "Miniatura VW Santana Clássico 1:32 Metal Diecast Preto com Som, Luz e Caixa Box",
       "category": "Miniaturas",
