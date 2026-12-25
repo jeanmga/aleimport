@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798233381513",
+      "name": "Spray Protetor Térmico Capilar CHI 44 Iron Guard 59ml",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 77,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/protetorchi/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/protetorchi/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/protetorchi/image2.jpeg"
+      ],
+      "description": "Proteja seus fios contra os danos do calor com o CHI 44 Iron Guard Thermal Protection Spray, um dos protetores térmicos mais reconhecidos por profissionais de salão. Na versão compacta de 59 mL (2 fl. oz.), é ideal para levar na bolsa, em viagens ou para testar a linha antes do frasco maior.\n\nSua fórmula leve forma uma barreira protetora que ajuda a reduzir a quebra e o ressecamento causados por secador, chapinha e babyliss, mantendo o cabelo alinhado, macio e com brilho natural.\n\nDestaques e Benefícios:\n\nProteção térmica superior: Ajuda a proteger os fios contra o calor intenso de ferramentas térmicas (chapinha, secador e modelador)\nFórmula livre de parabenos: Paraben free, ideal para uso frequente sem pesar os fios\npH equilibrado (pH ~4.5): Auxilia na selagem das cutículas, contribuindo para menos frizz e mais brilho\nTamanho prático (Travel Size): Frasco em spray de 59 mL / 2 fl. oz., fácil de aplicar e perfeito para o dia a dia ou viagens\nProduto importado: Fabricado nos Estados Unidos (Made in the USA)",
+      "featured": false
+    },
+    {
       "id": "p_1798231633832",
       "name": "Creme Corporal Bath & Body Works Aromatherapy Sleep Lavender + Vanilla 70g",
       "category": "Cosméticos",
