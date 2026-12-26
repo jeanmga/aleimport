@@ -8,6 +8,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1798325175503",
+      "name": "Gel Antibacteriano PocketBac Bath & Body Works White Barn Strawberry Pound Cake 29mL",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 53,
+      "stock": 1,
+      "images": [
+        "https://placehold.co/800x600/09090b/06B6D4?text=Gel%20Antibacteriano"
+      ],
+      "description": "Leve praticidade e fragrância doce no dia a dia com o Bath & Body Works PocketBac Anti-Bacterial Hand Gel – Strawberry Pound Cake, na versão compacta de 29 mL (1 fl oz) — ideal para bolsa, mochila, carro, viagens ou nécessaire.\n\nCom textura em gel leve e secagem rápida, ajuda a higienizar as mãos quando não há água e sabão por perto, deixando um aroma envolvente inspirado em bolo de morango.\n\nDestaques e Benefícios:\n\nHigienização prática: Fórmula em gel antibacteriano para uso fora de casa\nFragrância marcante: Linha White Barn – Strawberry Pound Cake\nTamanho de bolso: Embalagem compacta de 29 mL / 1 fl oz, fácil de carregar\nProduto importado: Ideal para complementar kits de presente ou revenda na vitrine",
+      "featured": false
+    },
+    {
       "id": "p_1798324450071",
       "name": "Spray Volumizador Capilar Sexy Hair Big Spray & Play 50ml",
       "category": "Beleza e Cuidados Pessoais",
