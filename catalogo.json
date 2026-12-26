@@ -8,6 +8,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1798324450071",
+      "name": "Spray Volumizador Capilar Sexy Hair Big Spray & Play 50ml",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 116,
+      "stock": 4,
+      "images": [
+        "https://placehold.co/800x600/09090b/06B6D4?text=Spray%20Volumizador%20"
+      ],
+      "description": "Eleve o volume e a sustentação do penteado com o Sexy Hair Big Spray & Play Volumizing Hairspray, um finalizador em aerossol de alta performance na versão compacta de 50 mL (1.5 oz / 43 g) — ideal para bolsa, nécessaire, viagens ou para testar a linha.\n\nSua névoa seca e leve ajuda a encorpar os fios desde a raiz, entregando fixação duradoura com movimento, sem pesar ou deixar aspecto rígido em excesso.\n\nDestaques e Benefícios:\n\nVolume e corpo imediato: Auxilia na criação de penteados encorpados e com textura\nFixação de longa duração: Ajuda a manter o volume e o formato ao longo do dia\nNévoa fina e uniforme: Distribuição prática para acabamento de salão em casa\nTamanho Travel Size: Embalagem compacta de 50 mL / 1.5 oz, fácil de transportar\nProduto importado: Ideal para finalizações, escovas e penteados estruturados",
+      "featured": false
+    },
+    {
       "id": "p_1798233381513",
       "name": "Spray Protetor Térmico Capilar CHI 44 Iron Guard 59ml",
       "category": "Beleza e Cuidados Pessoais",
