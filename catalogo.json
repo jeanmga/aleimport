@@ -8,27 +8,13 @@
   ],
   "produtos": [
     {
-      "id": "p_1798326819207",
-      "name": "Gel Antibacteriano PocketBac Bath & Body Works White Barn Champagne Toast 29mL",
-      "category": "Beleza e Cuidados Pessoais",
-      "price": 53,
-      "stock": 1,
-      "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchampagnetoast/image0.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchampagnetoast/image1.jpg",
-        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchampagnetoast/image2.jpg"
-      ],
-      "description": "Higienize as mãos com praticidade e uma fragrância vibrante no dia a dia com o Bath & Body Works PocketBac Anti-Bacterial Hand Gel – Champagne Toast, na versão compacta de 29 mL (1 fl oz) — ideal para bolsa, mochila, carro, nécessaire ou viagens.\n\nSua fórmula em gel leve e de rápida absorção ajuda a manter as mãos limpas quando não há água e sabão por perto, deixando o aroma frutado, alegre e refrescante da linha White Barn – Champagne Toast.\n\nDestaques e Benefícios:\n\nHigienização prática: Fórmula em gel antibacteriano para uso diário fora de casa\nFragrância icônica: Linha White Barn – Champagne Toast, uma das mais queridas da Bath & Body Works\nTamanho de bolso: Embalagem compacta de 29 mL / 1 fl oz, fácil de carregar\nProduto importado: Excelente opção para uso pessoal, presente ou composição de kits",
-      "featured": false
-    },
-    {
       "id": "p_1798325986095",
       "name": "Gel Antibacteriano PocketBac Bath & Body Works Into The Night 29mL",
       "category": "Beleza e Cuidados Pessoais",
       "price": 53,
       "stock": 1,
       "images": [
-        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image0.jpg",
         "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image1.jpg",
         "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image2.jpg"
       ],
