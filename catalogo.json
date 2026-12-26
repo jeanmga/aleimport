@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798325986095",
+      "name": "Gel Antibacteriano PocketBac Bath & Body Works Into The Night 29mL",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 53,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bintothenight/image2.jpg"
+      ],
+      "description": "Mantenha as mãos limpas e perfumadas com sofisticação em qualquer lugar com o Bath & Body Works PocketBac Anti-Bacterial Hand Gel – Into The Night, na versão compacta de 29 mL (1 fl oz) — ideal para bolsa, mochila, carro, nécessaire ou viagens.\n\nSua fórmula em gel de rápida absorção higieniza as mãos quando não há água e sabão por perto, deixando a fragrância envolvente e elegante da linha Into The Night.\n\nDestaques e Benefícios:\n\nHigienização prática: Fórmula em gel antibacteriano para uso diário fora de casa\nFragrância sofisticada: Linha Into The Night, uma das mais procuradas da Bath & Body Works\nTamanho de bolso: Embalagem compacta de 29 mL / 1 fl oz, fácil de transportar\nProduto importado: Excelente opção para uso pessoal, presente ou composição de kits",
+      "featured": false
+    },
+    {
       "id": "p_1798325175503",
       "name": "Gel Antibacteriano PocketBac Bath & Body Works White Barn Strawberry Pound Cake 29mL",
       "category": "Beleza e Cuidados Pessoais",
