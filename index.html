@@ -260,6 +260,11 @@
                             <option value="MG">MG</option><option value="RJ">RJ</option><option value="Outro">Outro</option>
                         </select>
                     </div>
+                    <div class="sm:col-span-2">
+                        <label for="customer-cep" class="block text-xs font-semibold text-zinc-700 mb-1">CEP (para cálculo do frete) *</label>
+                        <input id="customer-cep" type="text" required maxlength="9" inputmode="numeric" placeholder="00000-000" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
+                        <p id="shipping-estimate-hint" class="text-[11px] font-medium text-cyan-dark mt-1 hidden"></p>
+                    </div>
                     <div id="addr-field" class="sm:col-span-2">
                         <label for="customer-address" class="block text-xs font-semibold text-zinc-700 mb-1">Endereço *</label>
                         <input id="customer-address" type="text" required placeholder="Rua / Av., número" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
@@ -270,7 +275,7 @@
                     </div>
                     <div id="city-field">
                         <label for="customer-city" class="block text-xs font-semibold text-zinc-700 mb-1">Cidade *</label>
-                        <input id="customer-city" type="text" required value="Maringá" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
+                        <input id="customer-city" type="text" required placeholder="Ex: Maringá" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
                     </div>
                     <div class="sm:col-span-2">
                         <label for="customer-note" class="block text-xs font-semibold text-zinc-700 mb-1">Observação</label>
@@ -336,7 +341,7 @@
             </div>
             <div class="flex justify-between text-zinc-600">
                 <span>Frete</span>
-                <span id="cart-shipping" class="font-medium text-black">R$ 25,00</span>
+                <span id="cart-shipping" class="font-medium text-black">Informe o CEP</span>
             </div>
             <div class="flex justify-between text-base font-extrabold text-black pt-1.5 border-t border-zinc-200">
                 <span>Total do Pedido</span>
@@ -733,6 +738,43 @@
             };
         }
 
+        // Tabela de frete regional por prefixo de CEP (saindo de Maringá/PR)
+        function calcularFretePorCEP(cep, quantidadeItens = 1) {
+            const limpo = String(cep || '').replace(/\D/g, '');
+            if (limpo.length !== 8) return null;
+
+            const p3 = parseInt(limpo.slice(0, 3), 10);
+            const p2 = parseInt(limpo.slice(0, 2), 10);
+
+            let frete = { valor: 48.00, prazo: '8 a 14 dias úteis', regiao: 'Norte/Nordeste' };
+
+            if (p3 >= 870 && p3 <= 871) {
+                frete = { valor: 10.00, prazo: '1 a 2 dias úteis', regiao: 'Maringá e região' };
+            } else if (p2 >= 80 && p2 <= 87) {
+                frete = { valor: 22.00, prazo: '3 a 5 dias úteis', regiao: 'Paraná' };
+            } else if (p2 >= 88 && p2 <= 99) {
+                frete = { valor: 28.00, prazo: '4 a 7 dias úteis', regiao: 'Sul' };
+            } else if (p2 >= 1 && p2 <= 39) {
+                frete = { valor: 32.00, prazo: '5 a 8 dias úteis', regiao: 'Sudeste' };
+            } else if (p2 >= 70 && p2 <= 79) {
+                frete = { valor: 36.00, prazo: '6 a 10 dias úteis', regiao: 'Centro-Oeste' };
+            }
+
+            if (quantidadeItens > 2) {
+                frete.valor += (quantidadeItens - 2) * 5.00;
+            }
+
+            return frete;
+        }
+
+        function formatCepMask(value) {
+            const digits = String(value || '').replace(/\D/g, '').slice(0, 8);
+            if (digits.length > 5) {
+                return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+            }
+            return digits;
+        }
+
         async function loadData() {
             try {
                 const res = await fetch(`./catalogo.json?v=${encodeURIComponent(CATALOG_VERSION)}&t=${Date.now()}`, { cache: 'no-store' });
@@ -1014,7 +1056,12 @@
         }
 
         function calculateCartTotals(subtotal) {
-            const baseShipping = cart.length === 0 ? 0 : FRETE_PADRAO;
+            const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+            const cepInput = document.getElementById('customer-cep');
+            const cepVal = cepInput ? cepInput.value : '';
+            const shippingInfo = cart.length === 0 ? null : calcularFretePorCEP(cepVal, totalItems);
+            const baseShipping = shippingInfo ? shippingInfo.valor : 0;
+
             let active = null;
             if (appliedCoupon && cart.length > 0) {
                 const check = findValidCoupon(appliedCoupon.code);
@@ -1030,7 +1077,7 @@
                 }
             }
             const total = Math.max(0, Number((subtotal - discount + shipping).toFixed(2)));
-            return { subtotal, discount, shipping, total, activeCoupon: active };
+            return { subtotal, discount, shipping, total, activeCoupon: active, shippingInfo };
         }
 
         function applyCouponFromInput() {
@@ -1080,9 +1127,12 @@
             document.getElementById('cart-count-badge').textContent = cart.reduce((s,i) => s + i.qty, 0);
             const box = document.getElementById('cart-items-container');
             const form = document.getElementById('checkout-form');
+            const hint = document.getElementById('shipping-estimate-hint');
+
             if (!cart.length) {
                 box.innerHTML = '<p class="text-sm text-zinc-500 text-center py-6">Seu carrinho está vazio.</p>';
                 form.classList.add('hidden');
+                if (hint) { hint.classList.add('hidden'); hint.textContent = ''; }
                 renderCouponUI(null, 0);
                 document.getElementById('cart-discount-row').classList.add('hidden');
                 document.getElementById('cart-discount-row').classList.remove('flex');
@@ -1114,6 +1164,16 @@
             }
             renderCouponUI(totals.activeCoupon, totals.discount);
 
+            if (hint) {
+                if (totals.shippingInfo) {
+                    hint.textContent = `${totals.shippingInfo.regiao} • Prazo estimado: ${totals.shippingInfo.prazo}`;
+                    hint.classList.remove('hidden');
+                } else {
+                    hint.classList.add('hidden');
+                    hint.textContent = '';
+                }
+            }
+
             const discountRow = document.getElementById('cart-discount-row');
             if (totals.activeCoupon && totals.activeCoupon.type === 'percent' && totals.discount > 0) {
                 discountRow.classList.remove('hidden');
@@ -1126,11 +1186,20 @@
             }
 
             document.getElementById('cart-subtotal').textContent = formatCurrency(totals.subtotal);
-            document.getElementById('cart-shipping').textContent = totals.activeCoupon?.type === 'free_shipping'
-                ? 'Grátis (R$ 0,00)'
-                : formatCurrency(totals.shipping);
+            if (totals.activeCoupon?.type === 'free_shipping') {
+                document.getElementById('cart-shipping').textContent = 'Grátis (R$ 0,00)';
+            } else if (totals.shippingInfo) {
+                document.getElementById('cart-shipping').textContent = formatCurrency(totals.shipping);
+            } else {
+                document.getElementById('cart-shipping').textContent = 'Informe o CEP';
+            }
             document.getElementById('cart-total').textContent = formatCurrency(totals.total);
         }
+
+        document.getElementById('customer-cep').addEventListener('input', (e) => {
+            e.target.value = formatCepMask(e.target.value);
+            updateCartUI();
+        });
 
         document.getElementById('apply-coupon-btn').addEventListener('click', applyCouponFromInput);
         document.getElementById('remove-coupon-btn').addEventListener('click', removeAppliedCoupon);
@@ -1149,6 +1218,13 @@
             if (!customerEmail || !customerEmail.includes('@')) {
                 showToast('Informe um e-mail válido para receber as atualizações do pedido.', 'error');
                 document.getElementById('customer-email').focus();
+                return;
+            }
+
+            const customerCep = document.getElementById('customer-cep').value.replace(/\D/g, '');
+            if (customerCep.length !== 8) {
+                showToast('Informe um CEP válido com 8 dígitos para calcular o frete.', 'error');
+                document.getElementById('customer-cep').focus();
                 return;
             }
 
@@ -1187,6 +1263,11 @@
                 },
                 total: totals.total,
                 frete: totals.shipping,
+                frete_info: totals.shippingInfo ? {
+                    regiao: totals.shippingInfo.regiao,
+                    prazo: totals.shippingInfo.prazo,
+                    cep: formatCepMask(customerCep),
+                } : null,
                 itens: itemsPayload,
                 items: itemsPayload,
                 email: customerEmail,
@@ -1195,6 +1276,7 @@
                     cpf: document.getElementById('customer-cpf').value.trim(),
                     email: customerEmail,
                     telefone: document.getElementById('customer-phone').value.trim(),
+                    cep: formatCepMask(customerCep),
                     endereco: document.getElementById('customer-address').value.trim(),
                     complemento: document.getElementById('customer-complement').value.trim(),
                     cidade: document.getElementById('customer-city').value.trim(),
