@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798415707827",
+      "name": "Hidratante Labial Spa Luxury Brazilian Sol Mini Lip Butter 2-Pack",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 49,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/spaluxuryminilipbuttersol/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/spaluxuryminilipbuttersol/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/spaluxuryminilipbuttersol/image2.jpeg"
+      ],
+      "description": "Kit com duas mini manteigas labiais Spa Luxury Brazilian Sol Mini Lip Butter em formato de bolso para hidratação diária, bolsa ou viagens.\n\nConteúdo: 2 bastões compactos em embalagem blister (variações de gramatura conforme lote importado).\nIndicação: hidratar e suavizar lábios secos em rotinas rápidas ou kits de presente.\nComo usar: aplique diretamente nos lábios secos sempre que precisar de maciez.",
+      "featured": false
+    },
+    {
       "id": "p_1798414897515",
       "name": "Hidratante Labial Spa Luxury Brazilian Flora Mini Lip Butter 2 x 1,5g",
       "category": "Beleza e Cuidados Pessoais",
