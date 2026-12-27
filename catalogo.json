@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798413483643",
+      "name": "Esfoliante Corporal Spa Luxury Brazilian Sol Pistache e Caramelo 141g",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 51,
+      "stock": 2,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchidpistachio/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchidpistachio/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchidpistachio/image2.jpg"
+      ],
+      "description": "O Spa Luxury Brazilian Sol Exfoliating Sugar Scrub esfolia e renova a pele no banho com cristais de açúcar e aroma doce de pistache e caramelo.\n\nConteúdo: 141,9 g (5 oz) em pote com tampa laranja.\nFragrância: pistache e caramelo.\nComo usar: passe na pele úmida em movimentos circulares suaves e enxágue bem.\nAtenção: evite aplicar em pele irritada ou machucada.",
+      "featured": false
+    },
+    {
       "id": "p_1798412800570",
       "name": "Esfoliante Corporal Spa Luxury Brazilian Orchid 141,9g",
       "category": "Beleza e Cuidados Pessoais",
