@@ -8,6 +8,19 @@
   ],
   "produtos": [
     {
+      "id": "p_1798370762224",
+      "name": "Máscara Capilar de Hidratação Profunda Eva NYC Therapy Session 60ml",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 92.6,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/evanyehairmask/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/evanyehairmask/image1.jpeg"
+      ],
+      "description": "Tratamento intensivo da Eva NYC com textura encorpada para ajudar a reparar, nutrir e devolver a maciez aos fios secos ou danificados, em tamanho compacto de 60 mL (2 fl oz).\n\nAtivos principais: óleo de argan, óleo de jojoba e proteína vegana, com fórmula vegana e livre de testes em animais.\nNotas olfativas: saída de frésia e ameixa, corpo de jasmim, magnólia e gardênia, e fundo de âmbar, baunilha bourbon e almíscar branco.\nComo usar: após o shampoo, aplique do comprimento às pontas, deixe agir por 3 a 5 minutos e enxágue (pode substituir o condicionador na rotina semanal).\nIndicação: cabelos ressecados, danificados ou com química, incluindo fios coloridos.",
+      "featured": false
+    },
+    {
       "id": "p_1798370134680",
       "name": "Lenços Faciais Demaquilantes 3 em 1 Burt's Bees Micellar Coco e Lótus",
       "category": "Beleza e Cuidados Pessoais",
