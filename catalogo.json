@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798329788423",
+      "name": "Creme Corporal Bath & Body Works Japanese Cherry Blossom 70g",
+      "category": "Cosméticos",
+      "price": 107.9,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bbodycreamjapanese/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bbodycreamjapanese/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bbodycreamjapanese/image2.jpeg"
+      ],
+      "description": "Hidrate a pele com um clássico floral frutado usando o Bath & Body Works Japanese Cherry Blossom Ultimate Hydration Body Cream na versão 70g (2.5 oz), ótimo para bolsa, nécessaire ou viagens. A fórmula traz manteiga de karité e ácido hialurônico com textura rica e rápida absorção.\n\nDestaques e Especificações\nFragrância: Flor de cerejeira japonesa, pera, jasmim branco e sândalo.\nHidratação: Fórmula com manteiga de karité e ácido hialurônico, sem parabenos e sem ftalatos.\nFormato: Bisnaga Travel Size 70g / 2.5 oz com tampa flip-top.\nUso diário: Aplique após o banho ou em áreas ressecadas como cotovelos e joelhos.",
+      "featured": false
+    },
+    {
       "id": "p_1798329076839",
       "name": "Creme Corporal Bath & Body Works Champagne Toast 70g",
       "category": "Cosméticos",
