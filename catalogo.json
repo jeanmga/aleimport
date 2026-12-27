@@ -8,6 +8,19 @@
   ],
   "produtos": [
     {
+      "id": "p_1798371960271",
+      "name": "Condicionador MONDAY Moisture + Ácido Hialurônico 90 ml — Sem Sulfatos, Cruelty-Free",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 69.9,
+      "stock": 5,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/conditionermonday/image0.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/conditionermonday/image1.jpeg"
+      ],
+      "description": "O Condicionador MONDAY Moisture + Ácido Hialurônico (90 ml / 3 fl. oz.) foi desenvolvido para hidratar, dar brilho e maciez a cabelos secos e opacos. Sua fórmula é livre de sulfatos e parabenos, cruelty-free e vem em embalagem reciclável em tamanho compacto, ideal para viagem ou para testar a linha.\n\nIndicação: Cabelos secos e opacos\nAtivo principal: Ácido hialurônico\nFórmula: Sem sulfatos e sem parabenos\nVolume: 90 ml (3 fl. oz. US)\nEmbalagem: Reciclável e cruelty-free",
+      "featured": false
+    },
+    {
       "id": "p_1798371217152",
       "name": "Shampoo MONDAY Smooth + Proteína de Trigo 90 ml — Sem Sulfatos, Cruelty-Free",
       "category": "Beleza e Cuidados Pessoais",
