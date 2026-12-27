@@ -8,6 +8,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798412800570",
+      "name": "Esfoliante Corporal Spa Luxury Brazilian Orchid 141,9g",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 51,
+      "stock": 2,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchid/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchid/image1.jpeg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/brazilianorchid/image2.jpeg"
+      ],
+      "description": "Esfoliante corporal em textura de açúcar da linha Spa Luxury na fragrância Brazilian Orchid (com notas de orquídea e sândalo), desenvolvido para remover células mortas e deixar a pele mais lisa e macia.\n\nConteúdo: 141,9 g (5 oz) em pote.\nIndicação: esfoliação corporal durante o banho, com atenção especial a áreas ressecadas como cotovelos, joelhos e pés.\nComo usar: aplique sobre a pele úmida em movimentos circulares suaves e enxágue em seguida.",
+      "featured": false
+    },
+    {
       "id": "p_1798371960271",
       "name": "Condicionador MONDAY Moisture + Ácido Hialurônico 90 ml — Sem Sulfatos, Cruelty-Free",
       "category": "Beleza e Cuidados Pessoais",
