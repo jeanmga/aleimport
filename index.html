@@ -363,7 +363,7 @@
                 </button>
             </div>
             <form id="admin-login-form" class="p-5 space-y-4">
-                <p class="text-xs text-zinc-500">Digite a chave administrativa (<strong class="text-black">ADMIN_API_KEY</strong>) configurada no Worker para acessar o painel e as vendas da <strong class="text-black">ALE Import</strong>.</p>
+                <p class="text-xs text-zinc-500">Digite a chave administrativa (<strong class="text-black">ADMIN_API_KEY</strong>).</p>
                 <div>
                     <label for="admin-login-password" class="block text-xs font-semibold text-zinc-700 mb-1">Chave administrativa</label>
                     <input id="admin-login-password" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
@@ -479,7 +479,7 @@
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                             <div class="flex items-center gap-2.5">
-                                <h3 class="text-sm font-bold text-black">Produtos Cadastrados</h3>
+                                <h3 id="admin-products-count-heading" class="text-sm font-bold text-black">0 Produtos cadastrados</h3>
                                 <select id="admin-sort-select" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold">
                                     <option value="cadastro">Ordem de cadastro</option>
                                     <option value="alpha-asc">Título (A → Z)</option>
@@ -738,7 +738,6 @@
             };
         }
 
-        // Tabela de frete regional por prefixo de CEP (saindo de Maringá/PR)
         function calcularFretePorCEP(cep, quantidadeItens = 1) {
             const limpo = String(cep || '').replace(/\D/g, '');
             if (limpo.length !== 8) return null;
@@ -801,6 +800,7 @@
             document.getElementById('admin-whatsapp-input').value = storeWhatsapp;
             setNextOrderNumber(getNextOrderNumber());
             catalogShuffleOrder = shuffleArray(products.map(p => p.id));
+            updateAdminProductsCount();
         }
 
         function saveProducts({ syncGitHub = true, immediate = false } = {}) {
@@ -1029,7 +1029,6 @@
             updateCartUI(); renderProducts();
         }
 
-        // Cupons no carrinho (1 cupom por pedido)
         function setCouponFeedback(message, isError = false) {
             const el = document.getElementById('coupon-feedback');
             if (!el) return;
@@ -1336,7 +1335,6 @@
             }
         });
 
-        // Admin & Abas
         function switchAdminTab(tab) {
             const isSales = tab === 'sales';
             const isCoupons = tab === 'coupons';
@@ -1449,7 +1447,15 @@
             lucide.createIcons();
         }
 
+        function updateAdminProductsCount() {
+            const heading = document.getElementById('admin-products-count-heading');
+            if (!heading) return;
+            const count = Array.isArray(products) ? products.length : 0;
+            heading.textContent = `${count} Produtos cadastrados`;
+        }
+
         function renderAdminTable() {
+            updateAdminProductsCount();
             const tbody = document.getElementById('admin-products-tbody');
             const rows = products.slice();
             if (adminSortOrder === 'alpha-asc') rows.sort((a,b) => a.name.localeCompare(b.name,'pt-BR'));
@@ -1532,7 +1538,6 @@
             renderCarousel();
         });
 
-        // Gerenciamento de Cupons no Admin
         function updateCouponPercentVisibility() {
             const type = document.getElementById('coupon-type-input').value;
             const wrap = document.getElementById('coupon-percent-wrapper');
@@ -1715,7 +1720,6 @@
             }
         });
 
-        // Vendas (Pedidos) — GitHub via Cloudflare Worker + Resend + Backup Local
         function getAdminApiKey(promptIfMissing = true) {
             let key = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
             if (!key && promptIfMissing) {
