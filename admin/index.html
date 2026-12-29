@@ -243,12 +243,17 @@
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                         <div>
-                            <h2 class="text-sm font-bold text-black">Cupons Cadastrados (catalogo.json)</h2>
-                            <p class="text-xs text-zinc-500">Alterações são salvas localmente e enviadas ao GitHub via Worker.</p>
+                            <h2 class="text-sm font-bold text-black">Cupons Cadastrados (aleimport-pedidos / cupons.json)</h2>
+                            <p class="text-xs text-zinc-500">Sincronizados diretamente com o repositório privado via Worker.</p>
                         </div>
-                        <button id="sync-coupons-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">
-                            Salvar no GitHub
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button id="reload-coupons-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-xs font-semibold cursor-pointer">
+                                Atualizar do GitHub
+                            </button>
+                            <button id="sync-coupons-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">
+                                Salvar no GitHub
+                            </button>
+                        </div>
                     </div>
                     <div class="overflow-x-auto border border-zinc-200 rounded-xl">
                         <table class="w-full text-left text-sm">
@@ -358,6 +363,7 @@
         let adminSortOrder = 'cadastro';
         let catalogSyncTimer = null;
         let isSyncingCatalog = false;
+        let isSyncingCoupons = false;
 
         let salesOrders = [];
         let salesStageFilter = 'ALL';
@@ -409,15 +415,11 @@
                 const json = await res.json();
                 products = Array.isArray(json) ? json : (json.produtos || []);
                 categoriesList = Array.isArray(json.categorias) ? json.categorias : [];
-                couponsList = Array.isArray(json.cupons) ? json.cupons.map(normalizeCoupon).filter(c => c.code) : [];
                 localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
                 localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-                localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
             } catch (_) {
                 products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
                 categoriesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || '[]');
-                const storedCoupons = JSON.parse(localStorage.getItem(STORAGE_KEY_COUPONS) || '[]');
-                couponsList = Array.isArray(storedCoupons) ? storedCoupons.map(normalizeCoupon).filter(c => c.code) : [];
             }
             products = products.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
             storeWhatsapp = localStorage.getItem(STORAGE_KEY_WHATSAPP) || DEFAULT_WHATSAPP;
@@ -426,10 +428,61 @@
             document.getElementById('category-suggestions').innerHTML = getCategories().map(c => `<option value="${c}">`).join('');
         }
 
+        async function fetchCouponsFromGitHub({ silent = false } = {}) {
+            const apiKey = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
+            if (!apiKey) return;
+            const reloadBtn = document.getElementById('reload-coupons-btn');
+            if (reloadBtn) { reloadBtn.disabled = true; reloadBtn.textContent = 'Atualizando...'; }
+            try {
+                const res = await fetch(`${WORKER_BASE}/coupons`, { headers: { 'x-admin-key': apiKey } });
+                const data = await res.json().catch(() => ({}));
+                if (res.status === 401) { sessionStorage.removeItem(ADMIN_KEY_SESSION); throw new Error('ADMIN_API_KEY inválida'); }
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                couponsList = Array.isArray(data.coupons) ? data.coupons.map(normalizeCoupon).filter(c => c.code) : [];
+                localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
+                renderCouponsTable();
+                if (!silent) showToast(`Cupons sincronizados (${couponsList.length}).`);
+            } catch (err) {
+                if (!silent) showToast('Erro ao carregar cupons: ' + err.message, 'error');
+            } finally {
+                if (reloadBtn) { reloadBtn.disabled = false; reloadBtn.textContent = 'Atualizar do GitHub'; }
+            }
+        }
+
+        async function syncCouponsToGitHub() {
+            localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
+            if (isSyncingCoupons) return;
+            const apiKey = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
+            if (!apiKey) { showToast('Salvo local. Faça login com ADMIN_API_KEY para salvar no GitHub.', 'error'); return; }
+            isSyncingCoupons = true;
+            const syncCouponsBtn = document.getElementById('sync-coupons-now-btn');
+            if (syncCouponsBtn) { syncCouponsBtn.disabled = true; syncCouponsBtn.textContent = 'Salvando...'; }
+            try {
+                const res = await fetch(`${WORKER_BASE}/coupons`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-key': apiKey },
+                    body: JSON.stringify({ cupons: couponsList }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.status === 401) { sessionStorage.removeItem(ADMIN_KEY_SESSION); throw new Error('ADMIN_API_KEY inválida'); }
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                if (Array.isArray(data.coupons)) {
+                    couponsList = data.coupons.map(normalizeCoupon).filter(c => c.code);
+                    localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
+                    renderCouponsTable();
+                }
+                showToast('cupons.json salvo no GitHub!');
+            } catch (err) {
+                showToast('Erro ao salvar cupons.json: ' + err.message, 'error');
+            } finally {
+                isSyncingCoupons = false;
+                if (syncCouponsBtn) { syncCouponsBtn.disabled = false; syncCouponsBtn.textContent = 'Salvar no GitHub'; }
+            }
+        }
+
         function saveProducts({ syncGitHub = true, immediate = false } = {}) {
             localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
             localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-            localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
             if (syncGitHub) scheduleCatalogSync(immediate);
         }
         function scheduleCatalogSync(immediate = false) {
@@ -444,15 +497,13 @@
 
             isSyncingCatalog = true;
             const syncBtn = document.getElementById('sync-catalog-now-btn');
-            const syncCouponsBtn = document.getElementById('sync-coupons-now-btn');
             if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Salvando...'; }
-            if (syncCouponsBtn) { syncCouponsBtn.disabled = true; syncCouponsBtn.textContent = 'Salvando...'; }
 
             try {
                 const res = await fetch(`${WORKER_BASE}/catalog`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json', 'x-admin-key': apiKey },
-                    body: JSON.stringify({ categorias: getCategories(), produtos: products, cupons: couponsList }),
+                    body: JSON.stringify({ categorias: getCategories(), produtos: products }),
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.status === 401) { sessionStorage.removeItem(ADMIN_KEY_SESSION); throw new Error('ADMIN_API_KEY inválida'); }
@@ -463,7 +514,6 @@
             } finally {
                 isSyncingCatalog = false;
                 if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Salvar no GitHub'; }
-                if (syncCouponsBtn) { syncCouponsBtn.disabled = false; syncCouponsBtn.textContent = 'Salvar no GitHub'; }
             }
         }
 
@@ -480,7 +530,7 @@
             document.getElementById('admin-tab-coupons').className = isCoupons ? activeCls : idleCls;
             document.getElementById('admin-tab-sales').className = isSales ? activeCls : idleCls;
 
-            if (isCoupons) renderCouponsTable();
+            if (isCoupons) { renderCouponsTable(); fetchCouponsFromGitHub({ silent: true }); }
             else if (isSales) { renderSalesTable(); fetchOrdersFromGitHub({ promptIfMissing: false }); }
         }
 
@@ -489,6 +539,7 @@
             document.getElementById('admin-panel').classList.remove('hidden');
             document.getElementById('admin-panel').classList.add('flex');
             await loadData();
+            await fetchCouponsFromGitHub({ silent: true });
             resetProductForm(); resetCouponForm(); renderAdminTable(); renderCouponsTable(); switchAdminTab('products');
             lucide.createIcons();
         }
@@ -666,19 +717,21 @@
             const c = couponsList.find(x => normalizeCouponCode(x.code) === normalizeCouponCode(code));
             if (!c) return;
             c.active = Boolean(active);
-            saveProducts({ immediate: true });
+            syncCouponsToGitHub();
         }
         function deleteCoupon(code) {
             const norm = normalizeCouponCode(code);
             if (!window.confirm(`Excluir o cupom "${norm}"?`)) return;
             couponsList = couponsList.filter(x => normalizeCouponCode(x.code) !== norm);
             if (normalizeCouponCode(document.getElementById('coupon-edit-code').value) === norm) resetCouponForm();
-            saveProducts({ immediate: true }); renderCouponsTable();
+            renderCouponsTable();
+            syncCouponsToGitHub();
         }
         document.getElementById('coupon-type-input').addEventListener('change', updateCouponPercentVisibility);
         document.getElementById('cancel-coupon-edit-btn').addEventListener('click', resetCouponForm);
-        document.getElementById('sync-coupons-now-btn').addEventListener('click', () => syncCatalogToGitHub());
-        document.getElementById('coupon-form').addEventListener('submit', (e) => {
+        document.getElementById('reload-coupons-btn').addEventListener('click', () => fetchCouponsFromGitHub({ silent: false }));
+        document.getElementById('sync-coupons-now-btn').addEventListener('click', () => syncCouponsToGitHub());
+        document.getElementById('coupon-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const editCode = normalizeCouponCode(document.getElementById('coupon-edit-code').value);
             const code = normalizeCouponCode(document.getElementById('coupon-code-input').value);
@@ -693,12 +746,14 @@
                 const idx = couponsList.findIndex(x => normalizeCouponCode(x.code) === editCode);
                 if (idx >= 0) couponsList[idx] = nextCoupon; else couponsList.unshift(nextCoupon);
             } else couponsList.unshift(nextCoupon);
-            saveProducts({ immediate: true }); resetCouponForm(); renderCouponsTable(); showToast(`Cupom ${code} salvo!`);
+            resetCouponForm();
+            renderCouponsTable();
+            await syncCouponsToGitHub();
         });
 
         document.getElementById('sync-catalog-now-btn').addEventListener('click', () => syncCatalogToGitHub());
         document.getElementById('export-json-btn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify({ categorias: getCategories(), produtos: products, cupons: couponsList }, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify({ categorias: getCategories(), produtos: products }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
         });
@@ -711,8 +766,7 @@
                 if (!Array.isArray(nextProducts)) throw new Error('Formato inválido');
                 products = nextProducts.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
                 categoriesList = Array.isArray(parsed.categorias) ? parsed.categorias : [];
-                couponsList = Array.isArray(parsed.cupons) ? parsed.cupons.map(normalizeCoupon).filter(c => c.code) : [];
-                saveProducts({ immediate: true }); resetProductForm(); resetCouponForm(); renderAdminTable(); renderCouponsTable();
+                saveProducts({ immediate: true }); resetProductForm(); renderAdminTable();
                 showToast('Catálogo importado e enviado ao GitHub!');
             } catch (err) { showToast('Erro ao importar JSON: ' + err.message, 'error'); }
             finally { e.target.value = ''; }
