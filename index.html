@@ -114,7 +114,7 @@
         </section>
     </main>
 
-     <footer class="bg-black text-zinc-400 py-8 border-t border-zinc-800 mt-auto">
+    <footer class="bg-black text-zinc-400 py-8 border-t border-zinc-800 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 items-center justify-items-center gap-3 sm:gap-4 text-xs sm:text-sm">
             <a
                 id="footer-instagram-link"
@@ -144,16 +144,16 @@
                 <span>Atendimento</span>
             </a>
 
-            <button
-                id="footer-admin-btn"
-                type="button"
+            <a
+                id="footer-admin-link"
+                href="./admin/"
                 aria-label="Área restrita"
                 title="Área restrita (Atalho: Ctrl + Shift + A)"
-                class="w-full max-w-[210px] h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-zinc-900 hover:bg-cyan text-zinc-200 hover:text-black border border-zinc-800 hover:border-cyan transition-colors font-semibold whitespace-nowrap cursor-pointer sm:justify-self-end"
+                class="w-full max-w-[210px] h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-zinc-900 hover:bg-cyan text-zinc-200 hover:text-black border border-zinc-800 hover:border-cyan transition-colors font-semibold whitespace-nowrap sm:justify-self-end"
             >
                 <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
                 <span>Área restrita</span>
-            </button>
+            </a>
         </div>
     </footer>
 
@@ -350,301 +350,9 @@
         </div>
     </aside>
 
-    <!-- Login Admin -->
-    <div id="admin-login-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-zinc-200">
-            <div class="px-5 py-4 bg-black text-white flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-cyan"></i>
-                    <h2 class="text-base font-bold">Área restrita</h2>
-                </div>
-                <button id="close-login-btn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form id="admin-login-form" class="p-5 space-y-4">
-                <p class="text-xs text-zinc-500">Digite a chave administrativa (<strong class="text-black">ADMIN_API_KEY</strong>).</p>
-                <div>
-                    <label for="admin-login-password" class="block text-xs font-semibold text-zinc-700 mb-1">Chave administrativa</label>
-                    <input id="admin-login-password" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan">
-                    <p id="admin-login-error" class="text-xs text-red-600 font-semibold mt-1.5 hidden">Chave inválida. Tente novamente.</p>
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-black hover:bg-cyan text-white hover:text-black font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    Entrar no Painel
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Painel Admin -->
-    <div id="admin-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-3 sm:p-6">
-        <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-zinc-200">
-            <div class="px-5 sm:px-6 py-4 bg-black text-white flex items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <i data-lucide="settings-2" class="w-5 h-5 text-cyan"></i>
-                    <h2 class="text-base sm:text-lg font-bold">Painel Admin • ALE Import</h2>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="admin-logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-600 text-xs font-semibold text-zinc-200 hover:text-white transition-colors cursor-pointer">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Sair / Bloquear</span>
-                    </button>
-                    <button id="close-admin-btn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-                <div class="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-3">
-                    <button id="admin-tab-products" type="button" class="px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer">
-                        Produtos & Estoque
-                    </button>
-                    <button id="admin-tab-coupons" type="button" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer">
-                        Cupons
-                    </button>
-                    <button id="admin-tab-sales" type="button" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer">
-                        Vendas (Pedidos)
-                    </button>
-                </div>
-
-                <!-- Aba: Produtos & Estoque -->
-                <div id="admin-products-view" class="space-y-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
-                            <h3 class="text-sm font-bold text-black mb-2">WhatsApp para avisos</h3>
-                            <div class="flex gap-2">
-                                <input id="admin-whatsapp-input" type="text" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
-                                <button id="save-whatsapp-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Salvar</button>
-                            </div>
-                        </div>
-
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
-                            <h3 class="text-sm font-bold text-black mb-2">Próximo nº de pedido</h3>
-                            <div class="flex gap-2">
-                                <input id="admin-next-order-input" type="number" min="101" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
-                                <button id="save-next-order-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Aplicar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 id="product-form-title" class="text-sm font-bold text-black flex items-center gap-2">
-                                <i data-lucide="plus-circle" class="w-4 h-4 text-cyan"></i>
-                                Adicionar Novo Produto
-                            </h3>
-                            <button id="cancel-edit-btn" type="button" class="hidden text-xs font-semibold text-zinc-500 hover:text-black underline cursor-pointer">Cancelar edição</button>
-                        </div>
-                        <form id="add-product-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                            <input id="prod-edit-id" type="hidden" value="">
-                            <div>
-                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Nome do Produto *</label>
-                                <input id="prod-name" type="text" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Categoria *</label>
-                                <input id="prod-category" list="category-suggestions" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
-                                <datalist id="category-suggestions"></datalist>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-xs font-semibold text-zinc-700 mb-1">Preço (R$) *</label>
-                                    <input id="prod-price" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-zinc-700 mb-1">Estoque *</label>
-                                    <input id="prod-stock" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
-                                </div>
-                            </div>
-                            <div class="sm:col-span-2 lg:col-span-3">
-                                <label class="block text-xs font-semibold text-zinc-700 mb-1">URLs das Fotos (separadas por vírgula ou linha)</label>
-                                <textarea id="prod-images" rows="2" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Descrição Completa</label>
-                                <textarea id="prod-description" rows="2" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
-                            </div>
-                            <div class="flex flex-col justify-between gap-2">
-                                <label class="flex items-center gap-2 cursor-pointer pt-1 sm:pt-5">
-                                    <input id="prod-featured" type="checkbox" class="w-4 h-4 accent-cyan">
-                                    <span class="text-xs font-semibold text-zinc-800">Destaque no Carrossel</span>
-                                </label>
-                                <button id="prod-submit-btn" type="submit" class="w-full px-6 py-2.5 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-bold text-sm cursor-pointer">+ Cadastrar Produto</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <h3 id="admin-products-count-heading" class="text-sm font-bold text-black">0 Produtos cadastrados</h3>
-                                <select id="admin-sort-select" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold">
-                                    <option value="cadastro">Ordem de cadastro</option>
-                                    <option value="alpha-asc">Título (A → Z)</option>
-                                    <option value="alpha-desc">Título (Z → A)</option>
-                                </select>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button id="sync-catalog-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">Salvar no GitHub</button>
-                                <button id="export-json-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-xs font-semibold cursor-pointer">Exportar catalogo.json</button>
-                                <label class="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-xs font-semibold cursor-pointer">
-                                    Importar JSON
-                                    <input id="import-json-input" type="file" accept=".json,application/json" class="hidden">
-                                </label>
-                            </div>
-                        </div>
-                        <div class="overflow-x-auto border border-zinc-200 rounded-xl">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-zinc-100 text-zinc-600 text-xs uppercase">
-                                    <tr>
-                                        <th class="px-4 py-3">Produto</th>
-                                        <th class="px-4 py-3">Categoria</th>
-                                        <th class="px-4 py-3">Preço</th>
-                                        <th class="px-4 py-3">Estoque</th>
-                                        <th class="px-4 py-3 text-center">Banner</th>
-                                        <th class="px-4 py-3 text-right">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-products-tbody" class="divide-y divide-zinc-200 bg-white"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Aba: Cupons -->
-                <div id="admin-coupons-view" class="hidden space-y-6">
-                    <div class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 id="coupon-form-title" class="text-sm font-bold text-black flex items-center gap-2">
-                                <i data-lucide="ticket-percent" class="w-4 h-4 text-cyan"></i>
-                                Novo Cupom de Desconto
-                            </h3>
-                            <button id="cancel-coupon-edit-btn" type="button" class="hidden text-xs font-semibold text-zinc-500 hover:text-black underline cursor-pointer">Cancelar edição</button>
-                        </div>
-                        <form id="coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
-                            <input id="coupon-edit-code" type="hidden" value="">
-                            <div>
-                                <label for="coupon-code-input" class="block text-xs font-semibold text-zinc-700 mb-1">Código *</label>
-                                <input id="coupon-code-input" type="text" required placeholder="Ex: ALE10 ou FRETEALE" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm uppercase">
-                            </div>
-                            <div>
-                                <label for="coupon-type-input" class="block text-xs font-semibold text-zinc-700 mb-1">Tipo *</label>
-                                <select id="coupon-type-input" class="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
-                                    <option value="percent">Percentual (% no subtotal)</option>
-                                    <option value="free_shipping">Frete Grátis (zera frete)</option>
-                                </select>
-                            </div>
-                            <div id="coupon-percent-wrapper">
-                                <label for="coupon-percent-input" class="block text-xs font-semibold text-zinc-700 mb-1">Percentual (%) *</label>
-                                <input id="coupon-percent-input" type="number" min="1" max="100" step="0.5" placeholder="Ex: 10" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
-                            </div>
-                            <div class="flex flex-col gap-2">
-                                <label class="flex items-center gap-2 cursor-pointer">
-                                    <input id="coupon-active-input" type="checkbox" checked class="w-4 h-4 accent-cyan">
-                                    <span class="text-xs font-semibold text-zinc-800">Cupom ativo</span>
-                                </label>
-                                <button id="coupon-submit-btn" type="submit" class="w-full px-4 py-2.5 rounded-xl bg-cyan hover:bg-cyan-dark text-black font-bold text-sm cursor-pointer">
-                                    + Salvar Cupom
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                            <div>
-                                <h3 class="text-sm font-bold text-black">Cupons Cadastrados (catalogo.json)</h3>
-                                <p class="text-xs text-zinc-500">Alterações são salvas localmente e enviadas ao GitHub via Worker.</p>
-                            </div>
-                            <button id="sync-coupons-now-btn" type="button" class="px-3 py-1.5 rounded-lg bg-black text-cyan text-xs font-bold cursor-pointer">
-                                Salvar no GitHub
-                            </button>
-                        </div>
-                        <div class="overflow-x-auto border border-zinc-200 rounded-xl">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-zinc-100 text-zinc-600 text-xs uppercase">
-                                    <tr>
-                                        <th class="px-4 py-3">Código</th>
-                                        <th class="px-4 py-3">Tipo</th>
-                                        <th class="px-4 py-3">Benefício</th>
-                                        <th class="px-4 py-3 text-center">Ativo</th>
-                                        <th class="px-4 py-3 text-right">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-coupons-tbody" class="divide-y divide-zinc-200 bg-white"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Aba: Vendas (Pedidos) -->
-                <div id="admin-sales-view" class="hidden space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-50 border border-zinc-200 rounded-xl p-4">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="sync-github-orders-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black hover:bg-zinc-800 text-cyan text-xs font-extrabold cursor-pointer">
-                                Atualizar do GitHub
-                            </button>
-                            <button id="change-worker-key-btn" type="button" class="px-3 py-2 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-zinc-800 text-xs font-bold cursor-pointer">
-                                Chave Worker
-                            </button>
-                            <label class="px-3.5 py-2 rounded-xl bg-cyan hover:bg-cyan-dark text-black text-xs font-extrabold cursor-pointer">
-                                Backup Local (JSONs)
-                                <input id="sales-files-input" type="file" accept=".json,application/json" multiple webkitdirectory class="hidden">
-                            </label>
-                            <select id="sales-stage-filter" class="px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs font-semibold">
-                                <option value="ALL">Todas as etapas</option>
-                                <option value="01-pendente">01-pendente</option>
-                                <option value="02-pago-preparo">02-pago-preparo</option>
-                                <option value="03-enviado">03-enviado</option>
-                                <option value="04-concluido">04-concluido</option>
-                                <option value="05-cancelado">05-cancelado</option>
-                            </select>
-                            <select id="sales-order-sort" class="px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs font-semibold">
-                                <option value="desc">Pedido (maior → menor)</option>
-                                <option value="asc">Pedido (menor → maior)</option>
-                            </select>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-[11px] text-zinc-500 font-semibold">Total Confirmado (02–04)</div>
-                            <div id="sales-revenue-total" class="text-lg font-black text-emerald-700">R$ 0,00</div>
-                        </div>
-                    </div>
-
-                    <div id="sales-sync-status" class="text-xs text-zinc-500 px-1">
-                        Sincronização direta com o repositório privado <strong>aleimport-pedidos</strong> via Cloudflare Worker.
-                    </div>
-
-                    <div class="overflow-x-auto border border-zinc-200 rounded-xl">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-zinc-100 text-zinc-600 text-xs uppercase">
-                                <tr>
-                                    <th class="px-4 py-3">Pedido</th>
-                                    <th class="px-4 py-3">Etapa</th>
-                                    <th class="px-4 py-3">Cliente</th>
-                                    <th class="px-4 py-3">Entrega / Cupom</th>
-                                    <th class="px-4 py-3">Total</th>
-                                    <th class="px-4 py-3 text-right">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody id="sales-orders-tbody" class="divide-y divide-zinc-200 bg-white">
-                                <tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Clique em "Atualizar do GitHub" para carregar os pedidos.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
         const WORKER_BASE = 'https://aleimport-mp.jeanmgapr.workers.dev';
         const WORKER_CHECKOUT_URL = `${WORKER_BASE}/`;
-        const ADMIN_KEY_SESSION = 'ale_admin_api_key';
-        const ORDER_STAGES = ['01-pendente', '02-pago-preparo', '03-enviado', '04-concluido', '05-cancelado'];
-
-        const FRETE_PADRAO = 25.00;
         const STORAGE_KEY_PRODUCTS = 'ale_import_products_v2';
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
         const STORAGE_KEY_COUPONS = 'ale_import_coupons_v1';
@@ -659,24 +367,15 @@
         let appliedCoupon = null;
         let cart = [];
         let storeWhatsapp = DEFAULT_WHATSAPP;
-        let isAdminAuthenticated = false;
         let activeCategory = 'Todos';
         let searchQuery = '';
         let catalogShuffleOrder = [];
-        let adminSortOrder = 'cadastro';
         let carouselIndex = 0;
         let carouselTimer = null;
         let featuredSlides = [];
         let lastIsDesktopCarousel = null;
         let currentDetailProductId = null;
         let currentDetailQty = 1;
-        let catalogSyncTimer = null;
-        let isSyncingCatalog = false;
-
-        let salesOrders = [];
-        let salesStageFilter = 'ALL';
-        let salesOrderSort = 'desc';
-        let isSyncingOrders = false;
 
         function formatCurrency(v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
         function getWhatsappHref(num) {
@@ -706,13 +405,10 @@
             return [getPlaceholderImage(prod.name)];
         }
         function getPrimaryImage(prod) { return getProductImages(prod)[0]; }
-        function parseImageUrls(raw) { return (raw || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean); }
         function getNextOrderNumber() { return Math.max(104, parseInt(localStorage.getItem(STORAGE_KEY_NEXT_ORDER) || '104', 10) || 104); }
         function setNextOrderNumber(n) {
             const val = Math.max(101, parseInt(n, 10) || 104);
             localStorage.setItem(STORAGE_KEY_NEXT_ORDER, String(val));
-            const inp = document.getElementById('admin-next-order-input');
-            if (inp) inp.value = val;
         }
         function shuffleArray(list) {
             const a = list.slice();
@@ -722,72 +418,44 @@
             }
             return a;
         }
-
-        function normalizeCouponCode(code) {
-            return String(code || '').trim().toUpperCase();
-        }
+        function normalizeCouponCode(code) { return String(code || '').trim().toUpperCase(); }
         function normalizeCoupon(c) {
             const code = normalizeCouponCode(c?.code);
             const type = c?.type === 'free_shipping' ? 'free_shipping' : 'percent';
             const percent = type === 'percent' ? Math.max(0, Math.min(100, Number(c?.percent) || 0)) : 0;
-            return {
-                code,
-                type,
-                percent,
-                active: c?.active !== false,
-            };
+            return { code, type, percent, active: c?.active !== false };
         }
 
         function calcularFretePorCEP(cep, quantidadeItens = 1) {
             const limpo = String(cep || '').replace(/\D/g, '');
             if (limpo.length !== 8) return null;
-
             const p3 = parseInt(limpo.slice(0, 3), 10);
             const p2 = parseInt(limpo.slice(0, 2), 10);
-
             let frete = { valor: 48.00, prazo: '8 a 14 dias úteis', regiao: 'Norte/Nordeste' };
-
-            if (p3 >= 870 && p3 <= 871) {
-                frete = { valor: 10.00, prazo: '1 a 2 dias úteis', regiao: 'Maringá e região' };
-            } else if (p2 >= 80 && p2 <= 87) {
-                frete = { valor: 22.00, prazo: '3 a 5 dias úteis', regiao: 'Paraná' };
-            } else if (p2 >= 88 && p2 <= 99) {
-                frete = { valor: 28.00, prazo: '4 a 7 dias úteis', regiao: 'Sul' };
-            } else if (p2 >= 1 && p2 <= 39) {
-                frete = { valor: 32.00, prazo: '5 a 8 dias úteis', regiao: 'Sudeste' };
-            } else if (p2 >= 70 && p2 <= 79) {
-                frete = { valor: 36.00, prazo: '6 a 10 dias úteis', regiao: 'Centro-Oeste' };
-            }
-
-            if (quantidadeItens > 2) {
-                frete.valor += (quantidadeItens - 2) * 5.00;
-            }
-
+            if (p3 >= 870 && p3 <= 871) frete = { valor: 10.00, prazo: '1 a 2 dias úteis', regiao: 'Maringá e região' };
+            else if (p2 >= 80 && p2 <= 87) frete = { valor: 22.00, prazo: '3 a 5 dias úteis', regiao: 'Paraná' };
+            else if (p2 >= 88 && p2 <= 99) frete = { valor: 28.00, prazo: '4 a 7 dias úteis', regiao: 'Sul' };
+            else if (p2 >= 1 && p2 <= 39) frete = { valor: 32.00, prazo: '5 a 8 dias úteis', regiao: 'Sudeste' };
+            else if (p2 >= 70 && p2 <= 79) frete = { valor: 36.00, prazo: '6 a 10 dias úteis', regiao: 'Centro-Oeste' };
+            if (quantidadeItens > 2) frete.valor += (quantidadeItens - 2) * 5.00;
             return frete;
         }
-
         function formatCepMask(value) {
             const digits = String(value || '').replace(/\D/g, '').slice(0, 8);
-            if (digits.length > 5) {
-                return `${digits.slice(0, 5)}-${digits.slice(5)}`;
-            }
-            return digits;
+            return digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
         }
 
         async function loadData() {
             try {
                 const res = await fetch(`./catalogo.json?v=${encodeURIComponent(CATALOG_VERSION)}&t=${Date.now()}`, { cache: 'no-store' });
-                if (res.ok) {
-                    const json = await res.json();
-                    products = Array.isArray(json) ? json : (json.produtos || []);
-                    categoriesList = Array.isArray(json.categorias) ? json.categorias : [];
-                    couponsList = Array.isArray(json.cupons) ? json.cupons.map(normalizeCoupon).filter(c => c.code) : [];
-                    localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
-                    localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-                    localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
-                } else {
-                    throw new Error('fetch falhou');
-                }
+                if (!res.ok) throw new Error('fetch falhou');
+                const json = await res.json();
+                products = Array.isArray(json) ? json : (json.produtos || []);
+                categoriesList = Array.isArray(json.categorias) ? json.categorias : [];
+                couponsList = Array.isArray(json.cupons) ? json.cupons.map(normalizeCoupon).filter(c => c.code) : [];
+                localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+                localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
+                localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
             } catch (_) {
                 products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
                 categoriesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || '[]');
@@ -797,86 +465,21 @@
             products = products.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
             storeWhatsapp = localStorage.getItem(STORAGE_KEY_WHATSAPP) || DEFAULT_WHATSAPP;
             updateFooterWhatsapp();
-            document.getElementById('admin-whatsapp-input').value = storeWhatsapp;
-            setNextOrderNumber(getNextOrderNumber());
             catalogShuffleOrder = shuffleArray(products.map(p => p.id));
-            updateAdminProductsCount();
         }
 
-        function saveProducts({ syncGitHub = true, immediate = false } = {}) {
+        function saveProductsLocal() {
             localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
             localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
             localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
-            if (syncGitHub) scheduleCatalogSync(immediate);
-        }
-
-        function scheduleCatalogSync(immediate = false) {
-            if (catalogSyncTimer) clearTimeout(catalogSyncTimer);
-            if (immediate) {
-                syncCatalogToGitHub();
-                return;
-            }
-            catalogSyncTimer = setTimeout(() => {
-                syncCatalogToGitHub();
-            }, 800);
-        }
-
-        async function syncCatalogToGitHub() {
-            if (isSyncingCatalog) return;
-            const apiKey = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
-            if (!apiKey) {
-                showToast('Salvo local. Faça login com ADMIN_API_KEY para salvar no GitHub.', 'error');
-                return;
-            }
-
-            isSyncingCatalog = true;
-            const syncBtn = document.getElementById('sync-catalog-now-btn');
-            const syncCouponsBtn = document.getElementById('sync-coupons-now-btn');
-            if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Salvando...'; }
-            if (syncCouponsBtn) { syncCouponsBtn.disabled = true; syncCouponsBtn.textContent = 'Salvando...'; }
-
-            const payload = {
-                categorias: getCategories().filter(c => c !== 'Todos'),
-                produtos: products,
-                cupons: couponsList,
-            };
-
-            try {
-                const res = await fetch(`${WORKER_BASE}/catalog`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-admin-key': apiKey,
-                    },
-                    body: JSON.stringify(payload),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (res.status === 401) {
-                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
-                    throw new Error('ADMIN_API_KEY inválida');
-                }
-                if (!res.ok) {
-                    throw new Error(data.error || `HTTP ${res.status}`);
-                }
-                showToast('catalogo.json salvo no GitHub!');
-            } catch (err) {
-                showToast('Erro ao salvar catalogo.json: ' + err.message, 'error');
-            } finally {
-                isSyncingCatalog = false;
-                if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Salvar no GitHub'; }
-                if (syncCouponsBtn) { syncCouponsBtn.disabled = false; syncCouponsBtn.textContent = 'Salvar no GitHub'; }
-            }
         }
 
         function buildFeaturedSlides(sourceProducts, isDesktop) {
             const chunkSize = isDesktop ? 2 : 1;
             const slides = [];
-            for (let i = 0; i < sourceProducts.length; i += chunkSize) {
-                slides.push(sourceProducts.slice(i, i + chunkSize));
-            }
+            for (let i = 0; i < sourceProducts.length; i += chunkSize) slides.push(sourceProducts.slice(i, i + chunkSize));
             return slides;
         }
-
         function renderCarousel() {
             const track = document.getElementById('carousel-track');
             const dots = document.getElementById('carousel-dots');
@@ -929,22 +532,13 @@
 
         function getCategories() {
             const ordered = [
-                ...new Set(
-                    [...(categoriesList || []), ...products.map(p => p.category)]
-                        .map(c => (c || '').trim())
-                        .filter(Boolean)
-                ),
-            ]
-                .filter(c => c.toLowerCase() !== 'todos')
-                .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
-
+                ...new Set([...(categoriesList || []), ...products.map(p => p.category)].map(c => (c || '').trim()).filter(Boolean)),
+            ].filter(c => c.toLowerCase() !== 'todos').sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
             return ['Todos', ...ordered];
         }
         function renderCategories() {
             const container = document.getElementById('category-filters');
-            const datalist = document.getElementById('category-suggestions');
             const cats = getCategories();
-            datalist.innerHTML = cats.filter(c => c !== 'Todos').map(c => `<option value="${c}">`).join('');
             container.innerHTML = cats.map(cat => `
                 <button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold border cursor-pointer ${cat === activeCategory ? 'bg-black text-cyan border-black' : 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-cyan'}">${cat}</button>
             `).join('');
@@ -1032,93 +626,66 @@
         function setCouponFeedback(message, isError = false) {
             const el = document.getElementById('coupon-feedback');
             if (!el) return;
-            if (!message) {
-                el.classList.add('hidden');
-                el.textContent = '';
-                return;
-            }
+            if (!message) { el.classList.add('hidden'); el.textContent = ''; return; }
             el.className = `text-xs font-semibold ${isError ? 'text-red-600' : 'text-emerald-700'}`;
             el.textContent = message;
             el.classList.remove('hidden');
         }
-
         function findValidCoupon(rawCode) {
             const code = normalizeCouponCode(rawCode);
             if (!code) return { ok: false, error: 'Digite um código de cupom.' };
             const found = couponsList.find(c => normalizeCouponCode(c.code) === code);
             if (!found) return { ok: false, error: 'Cupom não encontrado.' };
             if (!found.active) return { ok: false, error: 'Este cupom está inativo.' };
-            if (found.type === 'percent' && !(Number(found.percent) > 0)) {
-                return { ok: false, error: 'Cupom percentual inválido.' };
-            }
+            if (found.type === 'percent' && !(Number(found.percent) > 0)) return { ok: false, error: 'Cupom percentual inválido.' };
             return { ok: true, coupon: normalizeCoupon(found) };
         }
-
         function calculateCartTotals(subtotal) {
             const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-            const cepInput = document.getElementById('customer-cep');
-            const cepVal = cepInput ? cepInput.value : '';
+            const cepVal = document.getElementById('customer-cep')?.value || '';
             const shippingInfo = cart.length === 0 ? null : calcularFretePorCEP(cepVal, totalItems);
             const baseShipping = shippingInfo ? shippingInfo.valor : 0;
-
             let active = null;
-            if (appliedCoupon && cart.length > 0) {
-                const check = findValidCoupon(appliedCoupon.code);
-                if (check.ok) active = check.coupon;
-            }
+            if (appliedCoupon && cart.length > 0 && findValidCoupon(appliedCoupon.code).ok) active = findValidCoupon(appliedCoupon.code).coupon;
             let discount = 0;
             let shipping = baseShipping;
             if (active) {
-                if (active.type === 'free_shipping') {
-                    shipping = 0;
-                } else if (active.type === 'percent') {
-                    discount = Math.min(subtotal, Number((subtotal * (active.percent / 100)).toFixed(2)));
-                }
+                if (active.type === 'free_shipping') shipping = 0;
+                else if (active.type === 'percent') discount = Math.min(subtotal, Number((subtotal * (active.percent / 100)).toFixed(2)));
             }
             const total = Math.max(0, Number((subtotal - discount + shipping).toFixed(2)));
             return { subtotal, discount, shipping, total, activeCoupon: active, shippingInfo };
         }
-
         function applyCouponFromInput() {
             const inp = document.getElementById('coupon-input');
             const res = findValidCoupon(inp.value);
-            if (!res.ok) {
-                setCouponFeedback(res.error, true);
-                return;
-            }
+            if (!res.ok) { setCouponFeedback(res.error, true); return; }
             appliedCoupon = res.coupon;
             inp.value = res.coupon.code;
             setCouponFeedback('');
             updateCartUI();
             showToast(`Cupom ${res.coupon.code} aplicado!`);
         }
-
         function removeAppliedCoupon() {
             appliedCoupon = null;
             document.getElementById('coupon-input').value = '';
             setCouponFeedback('');
             updateCartUI();
         }
-
         function renderCouponUI(activeCoupon, discount) {
             const entryRow = document.getElementById('coupon-entry-row');
             const appliedBox = document.getElementById('coupon-applied-box');
-            const label = document.getElementById('coupon-applied-label');
-            const detail = document.getElementById('coupon-applied-detail');
             if (!entryRow || !appliedBox) return;
-
             if (activeCoupon) {
                 entryRow.classList.add('hidden');
-                appliedBox.classList.remove('hidden');
-                appliedBox.classList.add('flex');
-                label.textContent = activeCoupon.code;
-                detail.textContent = activeCoupon.type === 'free_shipping'
+                appliedBox.classList.remove('hidden'); appliedBox.classList.add('flex');
+                document.getElementById('coupon-applied-label').textContent = activeCoupon.code;
+                document.getElementById('coupon-applied-detail').textContent = activeCoupon.type === 'free_shipping'
                     ? 'Frete Grátis aplicado'
                     : `${activeCoupon.percent}% de desconto (${formatCurrency(discount)})`;
             } else {
                 entryRow.classList.remove('hidden');
-                appliedBox.classList.add('hidden');
-                appliedBox.classList.remove('flex');
+                appliedBox.classList.add('hidden'); appliedBox.classList.remove('flex');
             }
         }
 
@@ -1167,59 +734,39 @@
                 if (totals.shippingInfo) {
                     hint.textContent = `${totals.shippingInfo.regiao} • Prazo estimado: ${totals.shippingInfo.prazo}`;
                     hint.classList.remove('hidden');
-                } else {
-                    hint.classList.add('hidden');
-                    hint.textContent = '';
-                }
+                } else { hint.classList.add('hidden'); hint.textContent = ''; }
             }
 
             const discountRow = document.getElementById('cart-discount-row');
             if (totals.activeCoupon && totals.activeCoupon.type === 'percent' && totals.discount > 0) {
-                discountRow.classList.remove('hidden');
-                discountRow.classList.add('flex');
+                discountRow.classList.remove('hidden'); discountRow.classList.add('flex');
                 document.getElementById('cart-discount-label').textContent = `Desconto (${totals.activeCoupon.code} -${totals.activeCoupon.percent}%)`;
                 document.getElementById('cart-discount').textContent = `- ${formatCurrency(totals.discount)}`;
             } else {
-                discountRow.classList.add('hidden');
-                discountRow.classList.remove('flex');
+                discountRow.classList.add('hidden'); discountRow.classList.remove('flex');
             }
 
             document.getElementById('cart-subtotal').textContent = formatCurrency(totals.subtotal);
-            if (totals.activeCoupon?.type === 'free_shipping') {
-                document.getElementById('cart-shipping').textContent = 'Grátis (R$ 0,00)';
-            } else if (totals.shippingInfo) {
-                document.getElementById('cart-shipping').textContent = formatCurrency(totals.shipping);
-            } else {
-                document.getElementById('cart-shipping').textContent = 'Informe o CEP';
-            }
+            if (totals.activeCoupon?.type === 'free_shipping') document.getElementById('cart-shipping').textContent = 'Grátis (R$ 0,00)';
+            else if (totals.shippingInfo) document.getElementById('cart-shipping').textContent = formatCurrency(totals.shipping);
+            else document.getElementById('cart-shipping').textContent = 'Informe o CEP';
             document.getElementById('cart-total').textContent = formatCurrency(totals.total);
         }
 
-        document.getElementById('customer-cep').addEventListener('input', (e) => {
-            e.target.value = formatCepMask(e.target.value);
-            updateCartUI();
-        });
-
+        document.getElementById('customer-cep').addEventListener('input', (e) => { e.target.value = formatCepMask(e.target.value); updateCartUI(); });
         document.getElementById('apply-coupon-btn').addEventListener('click', applyCouponFromInput);
         document.getElementById('remove-coupon-btn').addEventListener('click', removeAppliedCoupon);
-        document.getElementById('coupon-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                applyCouponFromInput();
-            }
-        });
+        document.getElementById('coupon-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCouponFromInput(); } });
 
         document.getElementById('checkout-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!cart.length) return;
-
             const customerEmail = document.getElementById('customer-email').value.trim();
             if (!customerEmail || !customerEmail.includes('@')) {
                 showToast('Informe um e-mail válido para receber as atualizações do pedido.', 'error');
                 document.getElementById('customer-email').focus();
                 return;
             }
-
             const customerCep = document.getElementById('customer-cep').value.replace(/\D/g, '');
             if (customerCep.length !== 8) {
                 showToast('Informe um CEP válido com 8 dígitos para calcular o frete.', 'error');
@@ -1240,36 +787,16 @@
             const subtotal = itemsPayload.reduce((s,i) => s + i.unit_price * i.quantity, 0);
             const totals = calculateCartTotals(subtotal);
             const couponPayload = totals.activeCoupon ? {
-                code: totals.activeCoupon.code,
-                type: totals.activeCoupon.type,
-                percent: totals.activeCoupon.percent,
-                discount: totals.discount,
+                code: totals.activeCoupon.code, type: totals.activeCoupon.type, percent: totals.activeCoupon.percent, discount: totals.discount,
             } : null;
 
             const pedidoObj = {
-                numero: num,
-                id: orderId,
-                etapa: '01-pendente',
-                pasta_sugerida: `pedidos/01-pendente/${fileName}`,
-                criado_em: new Date().toISOString(),
-                retirada_pessoalmente: false,
-                cupom: couponPayload,
-                valores: {
-                    subtotal: totals.subtotal,
-                    desconto: totals.discount,
-                    frete: totals.shipping,
-                    total: totals.total,
-                },
-                total: totals.total,
-                frete: totals.shipping,
-                frete_info: totals.shippingInfo ? {
-                    regiao: totals.shippingInfo.regiao,
-                    prazo: totals.shippingInfo.prazo,
-                    cep: formatCepMask(customerCep),
-                } : null,
-                itens: itemsPayload,
-                items: itemsPayload,
-                email: customerEmail,
+                numero: num, id: orderId, etapa: '01-pendente', pasta_sugerida: `pedidos/01-pendente/${fileName}`,
+                criado_em: new Date().toISOString(), retirada_pessoalmente: false, cupom: couponPayload,
+                valores: { subtotal: totals.subtotal, desconto: totals.discount, frete: totals.shipping, total: totals.total },
+                total: totals.total, frete: totals.shipping,
+                frete_info: totals.shippingInfo ? { regiao: totals.shippingInfo.regiao, prazo: totals.shippingInfo.prazo, cep: formatCepMask(customerCep) } : null,
+                itens: itemsPayload, items: itemsPayload, email: customerEmail,
                 cliente: {
                     nome: document.getElementById('customer-name').value.trim(),
                     cpf: document.getElementById('customer-cpf').value.trim(),
@@ -1289,25 +816,16 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        orderId,
-                        items: itemsPayload,
-                        retirada: false,
-                        frete_custom: totals.shipping,
-                        desconto_cupom: totals.discount,
-                        cupom: couponPayload,
-                        nome: pedidoObj.cliente.nome,
-                        email: customerEmail,
-                        pedido_json: pedidoObj
+                        orderId, items: itemsPayload, retirada: false, frete_custom: totals.shipping,
+                        desconto_cupom: totals.discount, cupom: couponPayload, nome: pedidoObj.cliente.nome,
+                        email: customerEmail, pedido_json: pedidoObj
                     })
                 });
                 const data = await resp.json();
                 if (!resp.ok) throw new Error(data.error || 'Falha no checkout');
 
-                cart.forEach(item => {
-                    const p = products.find(x => x.id === item.id);
-                    if (p) p.stock = Math.max(0, p.stock - item.qty);
-                });
-                saveProducts({ syncGitHub: false });
+                cart.forEach(item => { const p = products.find(x => x.id === item.id); if (p) p.stock = Math.max(0, p.stock - item.qty); });
+                saveProductsLocal();
                 setNextOrderNumber(num + 1);
 
                 const payUrl = data.init_point || data.sandbox_init_point || '#';
@@ -1320,13 +838,10 @@
                 document.getElementById('conf-wa-link').href = `${getWhatsappHref(storeWhatsapp)}?text=${waText}`;
                 document.getElementById('checkout-confirmation').classList.remove('hidden');
 
-                cart = [];
-                appliedCoupon = null;
+                cart = []; appliedCoupon = null;
                 document.getElementById('coupon-input').value = '';
                 setCouponFeedback('');
-                updateCartUI();
-                renderProducts();
-                renderCarousel();
+                updateCartUI(); renderProducts(); renderCarousel();
                 showToast(`Pedido ${orderId} registrado!`);
             } catch (err) {
                 showToast('Erro ao gerar pagamento: ' + err.message, 'error');
@@ -1334,649 +849,6 @@
                 btn.disabled = false; btn.querySelector('span').textContent = 'Finalizar e Gerar Pagamento';
             }
         });
-
-        function switchAdminTab(tab) {
-            const isSales = tab === 'sales';
-            const isCoupons = tab === 'coupons';
-            document.getElementById('admin-products-view').classList.toggle('hidden', isSales || isCoupons);
-            document.getElementById('admin-coupons-view').classList.toggle('hidden', !isCoupons);
-            document.getElementById('admin-sales-view').classList.toggle('hidden', !isSales);
-
-            const activeCls = 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer';
-            const idleCls = 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer';
-
-            document.getElementById('admin-tab-products').className = (!isSales && !isCoupons) ? activeCls : idleCls;
-            document.getElementById('admin-tab-coupons').className = isCoupons ? activeCls : idleCls;
-            document.getElementById('admin-tab-sales').className = isSales ? activeCls : idleCls;
-
-            if (isCoupons) {
-                renderCouponsTable();
-            } else if (isSales) {
-                renderSalesTable();
-                fetchOrdersFromGitHub({ promptIfMissing: false });
-            }
-        }
-
-        function requestAdminAccess() {
-            if (isAdminAuthenticated) return openAdminPanel();
-            document.getElementById('admin-login-error').classList.add('hidden');
-            document.getElementById('admin-login-password').value = '';
-            const m = document.getElementById('admin-login-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeAdminLogin() { const m = document.getElementById('admin-login-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openAdminPanel() { resetProductForm(); resetCouponForm(); renderAdminTable(); renderCouponsTable(); switchAdminTab('products'); const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeAdminPanel() { const m = document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const input = document.getElementById('admin-login-password');
-            const errEl = document.getElementById('admin-login-error');
-            const key = input.value.trim();
-            if (!key) return;
-
-            errEl.classList.add('hidden');
-            const submitBtn = e.target.querySelector('button[type="submit"]');
-            const prevHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Validando...';
-
-            try {
-                const res = await fetch(`${WORKER_BASE}/auth/verify`, {
-                    method: 'POST',
-                    headers: { 'x-admin-key': key },
-                });
-                if (!res.ok) {
-                    errEl.textContent = 'Chave inválida. Tente novamente.';
-                    errEl.classList.remove('hidden');
-                    return;
-                }
-                sessionStorage.setItem(ADMIN_KEY_SESSION, key);
-                isAdminAuthenticated = true;
-                closeAdminLogin();
-                openAdminPanel();
-            } catch (_) {
-                errEl.textContent = 'Erro de conexão com o servidor.';
-                errEl.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = prevHtml;
-                lucide.createIcons();
-            }
-        });
-        document.getElementById('admin-logout-btn').addEventListener('click', () => {
-            isAdminAuthenticated = false;
-            sessionStorage.removeItem(ADMIN_KEY_SESSION);
-            closeAdminPanel();
-        });
-        document.getElementById('save-whatsapp-btn').addEventListener('click', () => {
-            storeWhatsapp = document.getElementById('admin-whatsapp-input').value.replace(/\D/g,'') || DEFAULT_WHATSAPP;
-            localStorage.setItem(STORAGE_KEY_WHATSAPP, storeWhatsapp);
-            updateFooterWhatsapp();
-            showToast('WhatsApp salvo.');
-        });
-        document.getElementById('save-next-order-btn').addEventListener('click', () => {
-            setNextOrderNumber(document.getElementById('admin-next-order-input').value);
-            showToast('Sequência de pedidos atualizada.');
-        });
-
-        function resetProductForm() {
-            const form = document.getElementById('add-product-form');
-            form.reset();
-            document.getElementById('prod-edit-id').value = '';
-            document.getElementById('product-form-title').innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4 text-cyan"></i> Adicionar Novo Produto';
-            document.getElementById('prod-submit-btn').textContent = '+ Cadastrar Produto';
-            document.getElementById('cancel-edit-btn').classList.add('hidden');
-            lucide.createIcons();
-        }
-
-        function startEditProduct(id) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('prod-edit-id').value = p.id;
-            document.getElementById('prod-name').value = p.name || '';
-            document.getElementById('prod-category').value = p.category || '';
-            document.getElementById('prod-price').value = p.price ?? '';
-            document.getElementById('prod-stock').value = p.stock ?? 0;
-            document.getElementById('prod-images').value = getProductImages(p).join('\n');
-            document.getElementById('prod-description').value = p.description || '';
-            document.getElementById('prod-featured').checked = Boolean(p.featured);
-            document.getElementById('product-form-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-cyan"></i> Editando Produto';
-            document.getElementById('prod-submit-btn').textContent = 'Salvar Alterações';
-            document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            document.getElementById('add-product-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            lucide.createIcons();
-        }
-
-        function updateAdminProductsCount() {
-            const heading = document.getElementById('admin-products-count-heading');
-            if (!heading) return;
-            const count = Array.isArray(products) ? products.length : 0;
-            heading.textContent = `${count} Produtos cadastrados`;
-        }
-
-        function renderAdminTable() {
-            updateAdminProductsCount();
-            const tbody = document.getElementById('admin-products-tbody');
-            const rows = products.slice();
-            if (adminSortOrder === 'alpha-asc') rows.sort((a,b) => a.name.localeCompare(b.name,'pt-BR'));
-            if (adminSortOrder === 'alpha-desc') rows.sort((a,b) => b.name.localeCompare(a.name,'pt-BR'));
-            tbody.innerHTML = rows.map(p => `
-                <tr class="hover:bg-zinc-50">
-                    <td class="px-4 py-3 font-semibold">${p.name}</td>
-                    <td class="px-4 py-3 text-zinc-600">${p.category}</td>
-                    <td class="px-4 py-3">${formatCurrency(p.price)}</td>
-                    <td class="px-4 py-3"><input type="number" min="0" value="${p.stock}" onchange="updateProductStock('${p.id}', this.value)" class="w-16 px-2 py-1 rounded border text-center font-bold"></td>
-                    <td class="px-4 py-3 text-center"><input type="checkbox" ${p.featured ? 'checked' : ''} onchange="toggleProductFeatured('${p.id}', this.checked)"></td>
-                    <td class="px-4 py-3 text-right">
-                        <div class="inline-flex items-center justify-end gap-1.5">
-                            <button type="button" onclick="startEditProduct('${p.id}')" title="Editar produto" aria-label="Editar produto" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 transition-colors cursor-pointer">
-                                <i data-lucide="pencil" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" onclick="deleteProduct('${p.id}')" title="Excluir produto" aria-label="Excluir produto" class="p-1.5 rounded-lg text-red-600 hover:text-white hover:bg-red-600 transition-colors cursor-pointer">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-            lucide.createIcons();
-        }
-        function updateProductStock(id, v) { const p = products.find(x => x.id === id); if (p) { p.stock = Math.max(0, parseInt(v,10)||0); saveProducts(); renderProducts(); renderCarousel(); } }
-        function toggleProductFeatured(id, c) { const p = products.find(x => x.id === id); if (p) { p.featured = c; saveProducts(); renderCarousel(); } }
-        function deleteProduct(id) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            if (!window.confirm(`Excluir "${p.name}" do catálogo?`)) return;
-            products = products.filter(x => x.id !== id);
-            if (document.getElementById('prod-edit-id').value === id) resetProductForm();
-            saveProducts({ immediate: true });
-            renderAdminTable();
-            renderProducts();
-            renderCarousel();
-        }
-
-        document.getElementById('cancel-edit-btn').addEventListener('click', resetProductForm);
-
-        document.getElementById('add-product-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const editId = document.getElementById('prod-edit-id').value.trim();
-            const name = document.getElementById('prod-name').value.trim();
-            const category = document.getElementById('prod-category').value.trim();
-            const price = parseFloat(document.getElementById('prod-price').value);
-            const stock = Math.max(0, parseInt(document.getElementById('prod-stock').value, 10) || 0);
-            const imgs = parseImageUrls(document.getElementById('prod-images').value);
-            const description = document.getElementById('prod-description').value.trim();
-            const featured = document.getElementById('prod-featured').checked;
-
-            if (category && !categoriesList.includes(category)) categoriesList.push(category);
-
-            if (editId) {
-                const idx = products.findIndex(x => x.id === editId);
-                if (idx >= 0) {
-                    products[idx] = {
-                        ...products[idx],
-                        name, category, price, stock,
-                        images: imgs.length ? imgs : [getPlaceholderImage(name)],
-                        description, featured
-                    };
-                }
-            } else {
-                const newId = 'p_' + Date.now();
-                products.unshift({
-                    id: newId, name, category, price, stock,
-                    images: imgs.length ? imgs : [getPlaceholderImage(name)],
-                    description, featured
-                });
-                catalogShuffleOrder.unshift(newId);
-            }
-
-            saveProducts({ immediate: true });
-            resetProductForm();
-            renderAdminTable();
-            renderCategories();
-            renderProducts();
-            renderCarousel();
-        });
-
-        function updateCouponPercentVisibility() {
-            const type = document.getElementById('coupon-type-input').value;
-            const wrap = document.getElementById('coupon-percent-wrapper');
-            const inp = document.getElementById('coupon-percent-input');
-            const isPercent = type === 'percent';
-            wrap.classList.toggle('hidden', !isPercent);
-            inp.required = isPercent;
-            if (!isPercent) inp.value = '';
-        }
-
-        function resetCouponForm() {
-            document.getElementById('coupon-form').reset();
-            document.getElementById('coupon-edit-code').value = '';
-            document.getElementById('coupon-active-input').checked = true;
-            document.getElementById('coupon-form-title').innerHTML = '<i data-lucide="ticket-percent" class="w-4 h-4 text-cyan"></i> Novo Cupom de Desconto';
-            document.getElementById('coupon-submit-btn').textContent = '+ Salvar Cupom';
-            document.getElementById('cancel-coupon-edit-btn').classList.add('hidden');
-            updateCouponPercentVisibility();
-            lucide.createIcons();
-        }
-
-        function startEditCoupon(code) {
-            const c = couponsList.find(x => normalizeCouponCode(x.code) === normalizeCouponCode(code));
-            if (!c) return;
-            document.getElementById('coupon-edit-code').value = c.code;
-            document.getElementById('coupon-code-input').value = c.code;
-            document.getElementById('coupon-type-input').value = c.type;
-            document.getElementById('coupon-percent-input').value = c.type === 'percent' ? c.percent : '';
-            document.getElementById('coupon-active-input').checked = Boolean(c.active);
-            document.getElementById('coupon-form-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-cyan"></i> Editando Cupom';
-            document.getElementById('coupon-submit-btn').textContent = 'Salvar Alterações';
-            document.getElementById('cancel-coupon-edit-btn').classList.remove('hidden');
-            updateCouponPercentVisibility();
-            lucide.createIcons();
-        }
-
-        function renderCouponsTable() {
-            const tbody = document.getElementById('admin-coupons-tbody');
-            if (!couponsList.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-zinc-400">Nenhum cupom cadastrado ainda.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = couponsList.map(c => {
-                const safeCode = normalizeCouponCode(c.code).replace(/'/g, "\\'");
-                const benefit = c.type === 'free_shipping'
-                    ? 'Frete Grátis (zera frete)'
-                    : `${c.percent}% de desconto`;
-                return `
-                    <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-3 font-extrabold text-black tracking-wide">${normalizeCouponCode(c.code)}</td>
-                        <td class="px-4 py-3 text-zinc-600">${c.type === 'free_shipping' ? 'Frete Grátis' : 'Percentual'}</td>
-                        <td class="px-4 py-3 font-semibold text-cyan-dark">${benefit}</td>
-                        <td class="px-4 py-3 text-center">
-                            <input type="checkbox" ${c.active ? 'checked' : ''} onchange="toggleCouponActive('${safeCode}', this.checked)">
-                        </td>
-                        <td class="px-4 py-3 text-right">
-                            <div class="inline-flex items-center justify-end gap-1.5">
-                                <button type="button" onclick="startEditCoupon('${safeCode}')" title="Editar cupom" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 transition-colors cursor-pointer">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="deleteCoupon('${safeCode}')" title="Excluir cupom" class="p-1.5 rounded-lg text-red-600 hover:text-white hover:bg-red-600 transition-colors cursor-pointer">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function toggleCouponActive(code, active) {
-            const c = couponsList.find(x => normalizeCouponCode(x.code) === normalizeCouponCode(code));
-            if (!c) return;
-            c.active = Boolean(active);
-            saveProducts({ immediate: true });
-            updateCartUI();
-        }
-
-        function deleteCoupon(code) {
-            const norm = normalizeCouponCode(code);
-            if (!window.confirm(`Excluir o cupom "${norm}"?`)) return;
-            couponsList = couponsList.filter(x => normalizeCouponCode(x.code) !== norm);
-            if (appliedCoupon && normalizeCouponCode(appliedCoupon.code) === norm) {
-                appliedCoupon = null;
-            }
-            if (normalizeCouponCode(document.getElementById('coupon-edit-code').value) === norm) {
-                resetCouponForm();
-            }
-            saveProducts({ immediate: true });
-            renderCouponsTable();
-            updateCartUI();
-        }
-
-        document.getElementById('coupon-type-input').addEventListener('change', updateCouponPercentVisibility);
-        document.getElementById('cancel-coupon-edit-btn').addEventListener('click', resetCouponForm);
-        document.getElementById('sync-coupons-now-btn').addEventListener('click', () => syncCatalogToGitHub());
-
-        document.getElementById('coupon-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const editCode = normalizeCouponCode(document.getElementById('coupon-edit-code').value);
-            const code = normalizeCouponCode(document.getElementById('coupon-code-input').value);
-            const type = document.getElementById('coupon-type-input').value === 'free_shipping' ? 'free_shipping' : 'percent';
-            const percent = type === 'percent' ? Number(document.getElementById('coupon-percent-input').value) : 0;
-            const active = document.getElementById('coupon-active-input').checked;
-
-            if (!code) {
-                showToast('Informe um código de cupom.', 'error');
-                return;
-            }
-            if (type === 'percent' && (!(percent > 0) || percent > 100)) {
-                showToast('Informe um percentual entre 1 e 100.', 'error');
-                return;
-            }
-
-            const duplicate = couponsList.some(x => normalizeCouponCode(x.code) === code && normalizeCouponCode(x.code) !== editCode);
-            if (duplicate) {
-                showToast('Já existe um cupom com esse código.', 'error');
-                return;
-            }
-
-            const nextCoupon = { code, type, percent, active };
-            if (editCode) {
-                const idx = couponsList.findIndex(x => normalizeCouponCode(x.code) === editCode);
-                if (idx >= 0) couponsList[idx] = nextCoupon;
-                else couponsList.unshift(nextCoupon);
-            } else {
-                couponsList.unshift(nextCoupon);
-            }
-
-            if (appliedCoupon && (normalizeCouponCode(appliedCoupon.code) === editCode || normalizeCouponCode(appliedCoupon.code) === code)) {
-                appliedCoupon = active ? nextCoupon : null;
-            }
-
-            saveProducts({ immediate: true });
-            resetCouponForm();
-            renderCouponsTable();
-            updateCartUI();
-            showToast(`Cupom ${code} salvo!`);
-        });
-
-        document.getElementById('sync-catalog-now-btn').addEventListener('click', () => syncCatalogToGitHub());
-
-        document.getElementById('export-json-btn').addEventListener('click', () => {
-            const payload = {
-                categorias: getCategories().filter(c => c !== 'Todos'),
-                produtos: products,
-                cupons: couponsList,
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = 'catalogo.json'; a.click(); URL.revokeObjectURL(url);
-        });
-
-        document.getElementById('import-json-input').addEventListener('change', async (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            try {
-                const parsed = JSON.parse(await file.text());
-                const nextProducts = Array.isArray(parsed) ? parsed : (parsed.produtos || []);
-                if (!Array.isArray(nextProducts)) throw new Error('Formato inválido');
-                products = nextProducts.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
-                categoriesList = Array.isArray(parsed.categorias) ? parsed.categorias : [];
-                couponsList = Array.isArray(parsed.cupons) ? parsed.cupons.map(normalizeCoupon).filter(c => c.code) : [];
-                catalogShuffleOrder = shuffleArray(products.map(p => p.id));
-                saveProducts({ immediate: true });
-                resetProductForm();
-                resetCouponForm();
-                renderAdminTable();
-                renderCouponsTable();
-                renderCategories();
-                renderProducts();
-                renderCarousel();
-                updateCartUI();
-                showToast('Catálogo importado e enviado ao GitHub!');
-            } catch (err) {
-                showToast('Erro ao importar JSON: ' + err.message, 'error');
-            } finally {
-                e.target.value = '';
-            }
-        });
-
-        function getAdminApiKey(promptIfMissing = true) {
-            let key = (sessionStorage.getItem(ADMIN_KEY_SESSION) || '').trim();
-            if (!key && promptIfMissing) {
-                key = (window.prompt('Informe a ADMIN_API_KEY do Worker para acessar os pedidos:') || '').trim();
-                if (key) sessionStorage.setItem(ADMIN_KEY_SESSION, key);
-            }
-            return key;
-        }
-        function setSalesStatus(text, isError = false) {
-            const el = document.getElementById('sales-sync-status');
-            if (!el) return;
-            el.className = `text-xs px-1 ${isError ? 'text-red-600 font-semibold' : 'text-zinc-500'}`;
-            el.innerHTML = text;
-        }
-        function detectOrderStage(parsed, relPath = '') {
-            const source = `${parsed.stage || ''} ${parsed.etapa || ''} ${parsed.pasta_sugerida || ''} ${relPath}`;
-            const match = source.match(/(01-pendente|02-pago-preparo|03-enviado|04-concluido|05-cancelado|04-entregue|99-cancelado)/);
-            if (!match) return '01-pendente';
-            if (match[1] === '04-entregue') return '04-concluido';
-            if (match[1] === '99-cancelado') return '05-cancelado';
-            return match[1];
-        }
-        function extractOrderNumber(order) {
-            const raw = String(order.numero ?? order.id ?? '').replace(/\D/g, '');
-            return parseInt(raw, 10) || 0;
-        }
-        function normalizeOrder(parsed, fallbackStage = '01-pendente', fallbackPath = '') {
-            const stage = detectOrderStage(parsed, fallbackPath || fallbackStage);
-            const num = extractOrderNumber(parsed);
-            const id = parsed.id || (num ? `PED-${num}` : `PED-${Date.now()}`);
-            return {
-                ...parsed,
-                numero: num,
-                id,
-                stage,
-                etapa: stage,
-                _ghPath: parsed._ghPath || fallbackPath || '',
-                _ghSha: parsed._ghSha || '',
-            };
-        }
-
-        async function fetchOrdersFromGitHub({ promptIfMissing = true } = {}) {
-            if (isSyncingOrders) return;
-            const apiKey = getAdminApiKey(promptIfMissing);
-            if (!apiKey) {
-                setSalesStatus('Informe a <strong>ADMIN_API_KEY</strong> (ou use "Backup Local") para listar os pedidos.');
-                return;
-            }
-
-            isSyncingOrders = true;
-            const btn = document.getElementById('sync-github-orders-btn');
-            if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando...'; }
-
-            try {
-                const res = await fetch(`${WORKER_BASE}/orders`, {
-                    headers: { 'x-admin-key': apiKey },
-                });
-                const data = await res.json().catch(() => ({}));
-
-                if (res.status === 401) {
-                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
-                    setSalesStatus('ADMIN_API_KEY inválida. Clique em <strong>Chave Worker</strong> para tentar novamente.', true);
-                    showToast('ADMIN_API_KEY inválida.', 'error');
-                    return;
-                }
-                if (!res.ok) {
-                    throw new Error(data.error || `HTTP ${res.status}`);
-                }
-
-                const list = Array.isArray(data.orders) ? data.orders : [];
-                salesOrders = list.map(o => normalizeOrder(o, o.stage || '01-pendente', o._ghPath || ''));
-                renderSalesTable();
-                setSalesStatus(`Sincronizado com o GitHub: <strong>${salesOrders.length}</strong> pedido(s) carregado(s).`);
-            } catch (err) {
-                setSalesStatus(`Falha ao buscar no GitHub: ${err.message}`, true);
-                showToast('Erro ao carregar pedidos do GitHub: ' + err.message, 'error');
-            } finally {
-                isSyncingOrders = false;
-                if (btn) { btn.disabled = false; btn.textContent = 'Atualizar do GitHub'; }
-            }
-        }
-
-        async function moveOrderStageOnGitHub(orderId, newStage) {
-            const idx = salesOrders.findIndex(o => String(o.id) === String(orderId));
-            const order = idx >= 0 ? salesOrders[idx] : null;
-            if (!order) return;
-
-            if (!order._ghPath || !order._ghSha) {
-                order.stage = newStage;
-                order.etapa = newStage;
-                renderSalesTable();
-                showToast('Etapa alterada localmente (sem vínculo GitHub para mover pasta).', 'error');
-                return;
-            }
-
-            const apiKey = getAdminApiKey(true);
-            if (!apiKey) return;
-
-            let rastreio = order.rastreio || order.codigo_rastreio || '';
-            let linkRastreio = order.linkRastreio || order.link_rastreio || 'https://rastreamento.correios.com.br/app/index.php';
-
-            if (newStage === '03-enviado') {
-                const informado = window.prompt(`Código de rastreamento para o pedido ${order.id} (deixe em branco se ainda não tiver):`, rastreio);
-                if (informado === null) {
-                    renderSalesTable();
-                    return;
-                }
-                rastreio = informado.trim();
-                if (rastreio) {
-                    const linkInformado = window.prompt('Link para acompanhar o rastreamento:', linkRastreio);
-                    if (linkInformado !== null && linkInformado.trim()) {
-                        linkRastreio = linkInformado.trim();
-                    }
-                }
-            }
-
-            const orderDataToSend = {
-                ...order,
-                rastreio,
-                codigo_rastreio: rastreio,
-                linkRastreio,
-            };
-
-            try {
-                const res = await fetch(`${WORKER_BASE}/orders/stage`, {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-admin-key': apiKey,
-                    },
-                    body: JSON.stringify({
-                        fromPath: order._ghPath,
-                        toStage: newStage,
-                        sha: order._ghSha,
-                        orderData: orderDataToSend,
-                    }),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (res.status === 401) {
-                    sessionStorage.removeItem(ADMIN_KEY_SESSION);
-                    throw new Error('ADMIN_API_KEY inválida');
-                }
-                if (!res.ok) {
-                    throw new Error(data.error || `HTTP ${res.status}`);
-                }
-
-                order.stage = newStage;
-                order.etapa = newStage;
-                order.rastreio = rastreio;
-                order.codigo_rastreio = rastreio;
-                order.linkRastreio = linkRastreio;
-                order._ghPath = data.path || order._ghPath;
-                order._ghSha = data.sha || order._ghSha;
-                order.pasta_sugerida = `${order._ghPath}`;
-
-                let emailMsg = '';
-                if (data.email) {
-                    if (data.email.ok) {
-                        if (data.email.tipo === 'confirmado') order.email_confirmado_enviado = true;
-                        if (data.email.tipo === 'enviado') order.email_enviado_enviado = true;
-                        if (data.email.tipo === 'entregue') order.email_entregue_enviado = true;
-                        emailMsg = ` • E-mail "${data.email.tipo}" enviado ao cliente!`;
-                    } else {
-                        emailMsg = ` • Aviso e-mail: ${data.email.error || 'não enviado'}`;
-                        showToast(`Pedido movido, mas e-mail não enviado: ${data.email.error || 'verifique o Resend'}`, 'error');
-                    }
-                }
-
-                renderSalesTable();
-                setSalesStatus(`Pedido <strong>${order.id}</strong> movido no GitHub para <strong>${newStage}</strong>.${emailMsg}`);
-                if (!data.email || data.email.ok) {
-                    showToast(`Pedido ${order.id} movido para ${newStage}${data.email?.ok ? ' e e-mail enviado!' : '.'}`);
-                }
-            } catch (err) {
-                showToast('Erro ao mover no GitHub: ' + err.message, 'error');
-                await fetchOrdersFromGitHub({ promptIfMissing: false });
-            }
-        }
-
-        document.getElementById('sync-github-orders-btn').addEventListener('click', () => fetchOrdersFromGitHub({ promptIfMissing: true }));
-        document.getElementById('change-worker-key-btn').addEventListener('click', () => {
-            sessionStorage.removeItem(ADMIN_KEY_SESSION);
-            fetchOrdersFromGitHub({ promptIfMissing: true });
-        });
-
-        document.getElementById('sales-files-input').addEventListener('change', async (e) => {
-            const files = Array.from(e.target.files || []).filter(f => f.name.toLowerCase().endsWith('.json'));
-            for (const file of files) {
-                try {
-                    const parsed = JSON.parse(await file.text());
-                    if (!parsed || (!parsed.id && !parsed.numero && !parsed.itens)) continue;
-                    const normalized = normalizeOrder(parsed, '01-pendente', file.webkitRelativePath || '');
-                    salesOrders = salesOrders.filter(o => o.id !== normalized.id);
-                    salesOrders.push(normalized);
-                } catch (_) {}
-            }
-            renderSalesTable();
-            showToast(`${salesOrders.length} pedido(s) carregado(s) do backup local.`);
-            e.target.value = '';
-        });
-
-        function renderSalesTable() {
-            const tbody = document.getElementById('sales-orders-tbody');
-            const confirmedTotal = salesOrders
-                .filter(o => ['02-pago-preparo', '03-enviado', '04-concluido', '04-entregue'].includes(o.stage || o.etapa))
-                .reduce((sum, o) => sum + Number(o.valores?.total || o.total || 0), 0);
-            document.getElementById('sales-revenue-total').textContent = formatCurrency(confirmedTotal);
-
-            const list = salesOrders
-                .filter(o => salesStageFilter === 'ALL' || (o.stage || o.etapa) === salesStageFilter)
-                .sort((a, b) => salesOrderSort === 'asc' ? extractOrderNumber(a) - extractOrderNumber(b) : extractOrderNumber(b) - extractOrderNumber(a));
-
-            if (!list.length) {
-                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Nenhum pedido encontrado para o filtro selecionado.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = list.map((o) => {
-                const currentStage = o.stage || o.etapa || '01-pendente';
-                const safeId = String(o.id).replace(/'/g, "\\'");
-                const clientEmail = o.cliente?.email || o.email || '';
-                const couponInfo = o.cupom?.code ? `<span class="text-cyan-dark font-semibold"> • ${o.cupom.code}</span>` : '';
-                return `
-                    <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${o.id})</span></td>
-                        <td class="px-4 py-3">
-                            <select onchange="moveOrderStageOnGitHub('${safeId}', this.value)" class="px-2 py-1 rounded-lg border border-zinc-300 bg-white text-xs font-bold">
-                                ${ORDER_STAGES.map(st => `<option value="${st}" ${currentStage === st ? 'selected' : ''}>${st}</option>`).join('')}
-                            </select>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="font-medium text-black">${o.cliente?.nome || '—'}</div>
-                            ${clientEmail ? `<div class="text-[11px] text-zinc-500">${clientEmail}</div>` : ''}
-                        </td>
-                        <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}${couponInfo}</td>
-                        <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || o.total || 0)}</td>
-                        <td class="px-4 py-3 text-right">
-                            <button type="button" onclick="exportUpdatedOrder('${safeId}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function exportUpdatedOrder(orderId) {
-            const o = salesOrders.find(x => String(x.id) === String(orderId));
-            if (!o) return;
-            const blob = new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = `pedido${extractOrderNumber(o)}.json`; a.click(); URL.revokeObjectURL(url);
-        }
-
-        document.getElementById('admin-tab-products').addEventListener('click', () => switchAdminTab('products'));
-        document.getElementById('admin-tab-coupons').addEventListener('click', () => switchAdminTab('coupons'));
-        document.getElementById('admin-tab-sales').addEventListener('click', () => switchAdminTab('sales'));
-        document.getElementById('sales-stage-filter').addEventListener('change', (e) => { salesStageFilter = e.target.value; renderSalesTable(); });
-        document.getElementById('sales-order-sort').addEventListener('change', (e) => { salesOrderSort = e.target.value; renderSalesTable(); });
 
         document.getElementById('open-cart-btn').addEventListener('click', () => { document.getElementById('cart-backdrop').classList.remove('hidden'); document.getElementById('cart-drawer').classList.remove('translate-x-full'); });
         document.getElementById('close-cart-btn').addEventListener('click', () => { document.getElementById('cart-backdrop').classList.add('hidden'); document.getElementById('cart-drawer').classList.add('translate-x-full'); });
@@ -1986,25 +858,15 @@
         document.getElementById('detail-qty-minus').addEventListener('click', () => { if (currentDetailQty > 1) { currentDetailQty--; document.getElementById('detail-qty-value').textContent = currentDetailQty; } });
         document.getElementById('detail-qty-plus').addEventListener('click', () => { const p = products.find(x => x.id === currentDetailProductId); if (p && currentDetailQty < p.stock) { currentDetailQty++; document.getElementById('detail-qty-value').textContent = currentDetailQty; } });
         document.getElementById('detail-add-cart-btn').addEventListener('click', () => { if (currentDetailProductId && currentDetailQty > 0) { addToCart(currentDetailProductId, currentDetailQty); closeProductDetail(); } });
-        document.getElementById('footer-admin-btn').addEventListener('click', requestAdminAccess);
-        document.getElementById('close-login-btn').addEventListener('click', closeAdminLogin);
-        document.getElementById('close-admin-btn').addEventListener('click', closeAdminPanel);
         document.getElementById('search-input').addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
-        document.getElementById('admin-sort-select').addEventListener('change', (e) => { adminSortOrder = e.target.value; renderAdminTable(); });
         document.getElementById('carousel-prev').addEventListener('click', () => goToSlide(carouselIndex - 1));
         document.getElementById('carousel-next').addEventListener('click', () => goToSlide(carouselIndex + 1));
-        window.addEventListener('resize', () => {
-            const isDesktop = window.innerWidth >= 768;
-            if (isDesktop !== lastIsDesktopCarousel) renderCarousel();
-        });
-        document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); requestAdminAccess(); } });
+        window.addEventListener('resize', () => { const isDesktop = window.innerWidth >= 768; if (isDesktop !== lastIsDesktopCarousel) renderCarousel(); });
+        document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); window.location.href = './admin/'; } });
 
         window.addEventListener('DOMContentLoaded', async () => {
             await loadData();
-            renderCarousel();
-            renderCategories();
-            renderProducts();
-            updateCartUI();
+            renderCarousel(); renderCategories(); renderProducts(); updateCartUI();
             lucide.createIcons();
         });
     </script>
