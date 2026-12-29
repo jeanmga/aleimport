@@ -307,13 +307,10 @@
 
             <div id="checkout-confirmation" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
                 <div class="text-sm font-extrabold text-emerald-900">Pedido <span id="conf-order-id"></span> registrado!</div>
-                <p id="conf-github-status" class="text-xs text-emerald-800">Os dados do pedido foram enviados para o atendimento.</p>
+                <p id="conf-github-status" class="text-xs text-emerald-800">Recebemos o seu pedido com sucesso, para confirmar e dar continuidade ao envio/preparo, por favor, siga para a etapa de pagamento.</p>
                 <div class="flex flex-col gap-2">
                     <a id="conf-mp-link" href="#" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center">
-                        Pagar no Mercado Pago
-                    </a>
-                    <a id="conf-wa-link" href="#" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-semibold text-xs text-center">
-                        Enviar comprovante/aviso no WhatsApp (opcional)
+                        Efetuar o pagamento
                     </a>
                 </div>
             </div>
@@ -825,13 +822,9 @@
                 setNextOrderNumber(num + 1);
 
                 const payUrl = data.init_point || data.sandbox_init_point || '#';
-                const waText = encodeURIComponent(`Olá! Acabei de gerar o pedido ${orderId} na ALE Import (Total: ${formatCurrency(totals.total)}).`);
                 document.getElementById('conf-order-id').textContent = orderId;
-                document.getElementById('conf-github-status').textContent = data.githubSaved
-                    ? 'Pedido gravado automaticamente em aleimport-pedidos (01-pendente) e enviado ao Telegram.'
-                    : 'Pedido enviado ao Telegram (verifique o GitHub/Worker se não gravou no repo).';
+                document.getElementById('conf-github-status').textContent = 'Recebemos o seu pedido com sucesso, para confirmar e dar continuidade ao envio/preparo, por favor, siga para a etapa de pagamento.';
                 document.getElementById('conf-mp-link').href = payUrl;
-                document.getElementById('conf-wa-link').href = `${getWhatsappHref(storeWhatsapp)}?text=${waText}`;
                 document.getElementById('checkout-confirmation').classList.remove('hidden');
 
                 cart = []; appliedCoupon = null;
