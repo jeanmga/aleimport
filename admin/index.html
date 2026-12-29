@@ -330,16 +330,26 @@
         </main>
     </div>
 
-    <!-- Modal Visualizar Pedido -->
-    <div id="order-view-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-[80] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-zinc-200">
-            <div class="px-5 py-3.5 bg-black text-white flex items-center justify-between">
-                <h2 id="order-view-title" class="text-sm font-bold">Detalhes do Pedido</h2>
-                <button id="close-order-view-btn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+    <!-- Modal Visualizar Pedido (Ficha Estruturada + JSON Opcional) -->
+    <div id="order-view-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-[80] hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-zinc-200">
+            <div class="px-5 py-3.5 bg-black text-white flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <h2 id="order-view-title" class="text-sm sm:text-base font-bold truncate">Detalhes do Pedido</h2>
+                    <p id="order-view-subtitle" class="text-[11px] text-zinc-400 truncate"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="toggle-order-json-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-cyan text-xs font-bold text-zinc-200 hover:text-black transition-colors cursor-pointer">
+                        Ver JSON bruto
+                    </button>
+                    <button id="close-order-view-btn" type="button" aria-label="Fechar" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
-            <pre id="order-view-json" class="p-5 overflow-auto text-xs bg-zinc-950 text-emerald-300 flex-1 m-0"></pre>
+
+            <div id="order-view-body" class="p-4 sm:p-6 overflow-y-auto space-y-5 bg-zinc-50 flex-1"></div>
+            <pre id="order-view-json" class="hidden p-5 overflow-auto text-xs bg-zinc-950 text-emerald-300 flex-1 m-0"></pre>
         </div>
     </div>
 
@@ -369,8 +379,24 @@
         let salesStageFilter = 'ALL';
         let salesOrderSort = 'desc';
         let isSyncingOrders = false;
+        let currentViewedOrder = null;
+        let showingRawOrderJson = false;
 
         function formatCurrency(v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function formatDateBr(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return String(iso);
+            return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        }
         function showToast(msg, type = 'success') {
             const c = document.getElementById('toast-container');
             const t = document.createElement('div');
@@ -616,8 +642,8 @@
             if (adminSortOrder === 'alpha-desc') rows.sort((a,b) => b.name.localeCompare(a.name,'pt-BR'));
             tbody.innerHTML = rows.map(p => `
                 <tr class="hover:bg-zinc-50">
-                    <td class="px-4 py-3 font-semibold">${p.name}</td>
-                    <td class="px-4 py-3 text-zinc-600">${p.category}</td>
+                    <td class="px-4 py-3 font-semibold">${escapeHtml(p.name)}</td>
+                    <td class="px-4 py-3 text-zinc-600">${escapeHtml(p.category)}</td>
                     <td class="px-4 py-3">${formatCurrency(p.price)}</td>
                     <td class="px-4 py-3"><input type="number" min="0" value="${p.stock}" onchange="updateProductStock('${p.id}', this.value)" class="w-16 px-2 py-1 rounded border text-center font-bold"></td>
                     <td class="px-4 py-3 text-center"><input type="checkbox" ${p.featured ? 'checked' : ''} onchange="toggleProductFeatured('${p.id}', this.checked)"></td>
@@ -698,7 +724,7 @@
                 const benefit = c.type === 'free_shipping' ? 'Frete Grátis (zera frete)' : `${c.percent}% de desconto`;
                 return `
                     <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-3 font-extrabold text-black tracking-wide">${normalizeCouponCode(c.code)}</td>
+                        <td class="px-4 py-3 font-extrabold text-black tracking-wide">${escapeHtml(normalizeCouponCode(c.code))}</td>
                         <td class="px-4 py-3 text-zinc-600">${c.type === 'free_shipping' ? 'Frete Grátis' : 'Percentual'}</td>
                         <td class="px-4 py-3 font-semibold text-cyan-dark">${benefit}</td>
                         <td class="px-4 py-3 text-center"><input type="checkbox" ${c.active ? 'checked' : ''} onchange="toggleCouponActive('${safeCode}', this.checked)"></td>
@@ -882,18 +908,236 @@
             e.target.value = '';
         });
 
+        function findCatalogProductForItem(item) {
+            if (item?.id) {
+                const byId = products.find(p => String(p.id) === String(item.id));
+                if (byId) return byId;
+            }
+            const title = String(item?.title || item?.name || '').trim().toLowerCase();
+            if (!title) return null;
+            return products.find(p => String(p.name || '').trim().toLowerCase() === title) || null;
+        }
+
+        function getOrderEmailEntries(order, clientEmail) {
+            const explicit = order.emails_enviados || order.historico_emails || order.email_log || order.emails;
+            if (Array.isArray(explicit) && explicit.length) {
+                return explicit.map((entry, idx) => ({
+                    subject: entry.assunto || entry.subject || `E-mail #${idx + 1}`,
+                    to: entry.para || entry.to || clientEmail || '—',
+                    stage: entry.etapa || entry.stage || '',
+                    sentAt: entry.enviado_em || entry.sent_at || entry.data || '',
+                    status: entry.status || 'Registrado',
+                    inferred: false,
+                }));
+            }
+
+            const stage = order.stage || order.etapa || '01-pendente';
+            const rastreio = order.rastreio || order.codigo_rastreio || '';
+            const to = clientEmail || 'Não informado';
+            const entries = [
+                {
+                    subject: `Confirmação do pedido ${order.id} (aguardando pagamento)`,
+                    to,
+                    stage: '01-pendente',
+                    sentAt: order.criado_em ? formatDateBr(order.criado_em) : 'No checkout',
+                    status: 'Estimado pelo fluxo',
+                    inferred: true,
+                },
+            ];
+
+            if (['02-pago-preparo', '03-enviado', '04-concluido', '04-entregue'].includes(stage)) {
+                entries.push({
+                    subject: `Pagamento confirmado e pedido ${order.id} em preparo`,
+                    to,
+                    stage: '02-pago-preparo',
+                    sentAt: 'Após confirmação',
+                    status: 'Estimado pelo fluxo',
+                    inferred: true,
+                });
+            }
+            if (['03-enviado', '04-concluido', '04-entregue'].includes(stage)) {
+                entries.push({
+                    subject: rastreio ? `Pedido ${order.id} enviado • Rastreio: ${rastreio}` : `Pedido ${order.id} enviado`,
+                    to,
+                    stage: '03-enviado',
+                    sentAt: 'Ao mover p/ enviado',
+                    status: 'Estimado pelo fluxo',
+                    inferred: true,
+                });
+            }
+            if (['04-concluido', '04-entregue'].includes(stage)) {
+                entries.push({
+                    subject: `Pedido ${order.id} concluído / entregue`,
+                    to,
+                    stage: '04-concluido',
+                    sentAt: 'Ao concluir',
+                    status: 'Estimado pelo fluxo',
+                    inferred: true,
+                });
+            }
+            if (['05-cancelado', '99-cancelado'].includes(stage)) {
+                entries.push({
+                    subject: `Pedido ${order.id} cancelado`,
+                    to,
+                    stage: '05-cancelado',
+                    sentAt: 'Ao cancelar',
+                    status: 'Estimado pelo fluxo',
+                    inferred: true,
+                });
+            }
+            return entries;
+        }
+
+        function renderOrderSummaryModal(o) {
+            const client = o.cliente || {};
+            const clientEmail = client.email || o.email || '—';
+            const stage = o.stage || o.etapa || '01-pendente';
+            const rawItems = Array.isArray(o.itens) ? o.itens : (Array.isArray(o.items) ? o.items : []);
+
+            const subtotalCalc = rawItems.reduce((sum, it) => sum + Number(it.unit_price ?? it.price ?? 0) * Number(it.quantity ?? it.qty ?? 1), 0);
+            const subtotal = Number(o.valores?.subtotal ?? subtotalCalc);
+            const discount = Number(o.valores?.desconto ?? o.desconto_cupom ?? o.cupom?.discount ?? 0);
+            const shipping = Number(o.valores?.frete ?? o.frete ?? 0);
+            const total = Number(o.valores?.total ?? o.total ?? Math.max(0, subtotal - discount + shipping));
+
+            const addressParts = [
+                client.endereco,
+                client.complemento ? `(${client.complemento})` : '',
+                client.cidade && client.uf ? `${client.cidade}/${client.uf}` : (client.cidade || client.uf || ''),
+                client.cep ? `CEP ${client.cep}` : '',
+            ].filter(Boolean);
+
+            const rastreio = o.rastreio || o.codigo_rastreio || '';
+            const linkRastreio = o.linkRastreio || o.link_rastreio || '';
+            const emails = getOrderEmailEntries(o, clientEmail);
+            const hasRealEmailLog = emails.some(e => !e.inferred);
+
+            const itemsHtml = rawItems.length
+                ? rawItems.map((it) => {
+                    const catalogProd = findCatalogProductForItem(it);
+                    const title = it.title || it.name || catalogProd?.name || 'Item';
+                    const qty = Number(it.quantity ?? it.qty ?? 1);
+                    const unitPrice = Number(it.unit_price ?? it.price ?? catalogProd?.price ?? 0);
+                    const lineTotal = unitPrice * qty;
+                    const desc = it.description || catalogProd?.description || '';
+                    return `
+                        <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div class="min-w-0 space-y-1">
+                                <div class="font-bold text-black text-sm">${escapeHtml(title)}</div>
+                                ${desc ? `<p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(desc)}</p>` : '<p class="text-xs text-zinc-400 italic">Sem descrição cadastrada.</p>'}
+                                <div class="text-[11px] text-zinc-500 font-medium">
+                                    Quantidade: <strong class="text-black">${qty} un.</strong> • Unitário: ${formatCurrency(unitPrice)}
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-sm font-black text-black">${formatCurrency(lineTotal)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('')
+                : '<p class="text-xs text-zinc-400 py-3">Nenhum item encontrado no pedido.</p>';
+
+            const emailsHtml = emails.map((em) => `
+                <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-bold text-black">${escapeHtml(em.subject)}</div>
+                        <div class="text-zinc-500 mt-0.5">Para: <span class="text-zinc-700 font-medium">${escapeHtml(em.to)}</span>${em.stage ? ` • Etapa: <span class="font-semibold">${escapeHtml(em.stage)}</span>` : ''}</div>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <span class="inline-block px-2 py-0.5 rounded-md font-semibold ${em.inferred ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(em.status)}</span>
+                        ${em.sentAt ? `<div class="text-[11px] text-zinc-400 mt-0.5">${escapeHtml(em.sentAt)}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('order-view-body').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-xl border border-zinc-200 p-4 space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-cyan-dark"></i>
+                            Cliente & Entrega
+                        </h3>
+                        <div class="text-sm font-extrabold text-black">${escapeHtml(client.nome || '—')}</div>
+                        <div class="text-xs text-zinc-600 space-y-1">
+                            <div><strong>E-mail:</strong> ${escapeHtml(clientEmail)}</div>
+                            <div><strong>Telefone:</strong> ${escapeHtml(client.telefone || '—')}</div>
+                            <div><strong>CPF:</strong> ${escapeHtml(client.cpf || '—')}</div>
+                            <div><strong>Endereço:</strong> ${escapeHtml(addressParts.join(' • ') || (o.retirada_pessoalmente ? 'Retirada pessoalmente' : '—'))}</div>
+                            ${client.observacao ? `<div><strong>Observação:</strong> ${escapeHtml(client.observacao)}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-zinc-200 p-4 space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                            <i data-lucide="receipt" class="w-3.5 h-3.5 text-cyan-dark"></i>
+                            Resumo Financeiro
+                        </h3>
+                        <div class="text-xs space-y-1.5">
+                            <div class="flex justify-between text-zinc-600"><span>Subtotal</span><span class="font-semibold text-black">${formatCurrency(subtotal)}</span></div>
+                            ${discount > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Desconto${o.cupom?.code ? ` (${escapeHtml(o.cupom.code)})` : ''}</span><span>- ${formatCurrency(discount)}</span></div>` : ''}
+                            <div class="flex justify-between text-zinc-600"><span>Frete${o.frete_info?.regiao ? ` (${escapeHtml(o.frete_info.regiao)})` : ''}</span><span class="font-semibold text-black">${shipping === 0 && o.cupom?.type === 'free_shipping' ? 'Grátis (R$ 0,00)' : formatCurrency(shipping)}</span></div>
+                            <div class="flex justify-between text-sm font-black text-black pt-2 border-t border-zinc-200"><span>Total</span><span class="text-cyan-dark">${formatCurrency(total)}</span></div>
+                        </div>
+                        ${rastreio ? `
+                            <div class="pt-2 border-t border-zinc-100 text-xs">
+                                <strong>Rastreio:</strong> <span class="font-mono font-bold text-black">${escapeHtml(rastreio)}</span>
+                                ${linkRastreio ? `<a href="${escapeHtml(linkRastreio)}" target="_blank" rel="noopener" class="ml-2 text-cyan-dark underline font-semibold">Acompanhar</a>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-zinc-200 p-4 space-y-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                        <i data-lucide="package" class="w-3.5 h-3.5 text-cyan-dark"></i>
+                        Itens Comprados (${rawItems.length})
+                    </h3>
+                    <div class="space-y-2.5">${itemsHtml}</div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-zinc-200 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                            <i data-lucide="mail" class="w-3.5 h-3.5 text-cyan-dark"></i>
+                            E-mails Enviados
+                        </h3>
+                        <span class="text-[11px] text-zinc-400">
+                            ${hasRealEmailLog ? 'Registrados no JSON do pedido' : 'Estimado pela etapa (JSON não grava log do Resend)'}
+                        </span>
+                    </div>
+                    <div class="space-y-2">${emailsHtml}</div>
+                </div>
+            `;
+            document.getElementById('order-view-json').textContent = JSON.stringify(o, null, 2);
+            document.getElementById('order-view-subtitle').textContent = `Criado em: ${formatDateBr(o.criado_em)} • Etapa: ${stage}`;
+        }
+
+        function setOrderModalRawMode(isRaw) {
+            showingRawOrderJson = Boolean(isRaw);
+            document.getElementById('order-view-body').classList.toggle('hidden', showingRawOrderJson);
+            document.getElementById('order-view-json').classList.toggle('hidden', !showingRawOrderJson);
+            document.getElementById('toggle-order-json-btn').textContent = showingRawOrderJson ? 'Ver resumo' : 'Ver JSON bruto';
+        }
+
         function openOrderModal(orderId) {
             const o = salesOrders.find(x => String(x.id) === String(orderId));
             if (!o) return;
+            currentViewedOrder = o;
             document.getElementById('order-view-title').textContent = `Pedido ${o.id} (${o.stage || o.etapa || '01-pendente'})`;
-            document.getElementById('order-view-json').textContent = JSON.stringify(o, null, 2);
+            renderOrderSummaryModal(o);
+            setOrderModalRawMode(false);
             const m = document.getElementById('order-view-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
             lucide.createIcons();
         }
+        document.getElementById('toggle-order-json-btn').addEventListener('click', () => {
+            if (!currentViewedOrder) return;
+            setOrderModalRawMode(!showingRawOrderJson);
+        });
         document.getElementById('close-order-view-btn').addEventListener('click', () => {
             const m = document.getElementById('order-view-modal');
             m.classList.add('hidden'); m.classList.remove('flex');
+            currentViewedOrder = null;
         });
 
         function renderSalesTable() {
@@ -912,24 +1156,24 @@
                 const currentStage = o.stage || o.etapa || '01-pendente';
                 const safeId = String(o.id).replace(/'/g, "\\'");
                 const clientEmail = o.cliente?.email || o.email || '';
-                const couponInfo = o.cupom?.code ? `<span class="text-cyan-dark font-semibold"> • ${o.cupom.code}</span>` : '';
+                const couponInfo = o.cupom?.code ? `<span class="text-cyan-dark font-semibold"> • ${escapeHtml(o.cupom.code)}</span>` : '';
                 return `
                     <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${o.id})</span></td>
+                        <td class="px-4 py-3 font-extrabold text-black">#${extractOrderNumber(o)} <span class="text-xs font-normal text-zinc-500">(${escapeHtml(o.id)})</span></td>
                         <td class="px-4 py-3">
                             <select onchange="moveOrderStageOnGitHub('${safeId}', this.value)" class="px-2 py-1 rounded-lg border border-zinc-300 bg-white text-xs font-bold">
                                 ${ORDER_STAGES.map(st => `<option value="${st}" ${currentStage === st ? 'selected' : ''}>${st}</option>`).join('')}
                             </select>
                         </td>
                         <td class="px-4 py-3">
-                            <div class="font-medium text-black">${o.cliente?.nome || '—'}</div>
-                            ${clientEmail ? `<div class="text-[11px] text-zinc-500">${clientEmail}</div>` : ''}
+                            <div class="font-medium text-black">${escapeHtml(o.cliente?.nome || '—')}</div>
+                            ${clientEmail ? `<div class="text-[11px] text-zinc-500">${escapeHtml(clientEmail)}</div>` : ''}
                         </td>
                         <td class="px-4 py-3 text-xs text-zinc-600">${o.retirada_pessoalmente ? 'Retirada' : 'Frete'}${couponInfo}</td>
                         <td class="px-4 py-3 font-extrabold">${formatCurrency(o.valores?.total || o.total || 0)}</td>
                         <td class="px-4 py-3 text-right">
                             <div class="inline-flex items-center justify-end gap-1.5">
-                                <button type="button" onclick="openOrderModal('${safeId}')" title="Visualizar JSON" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 cursor-pointer"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="openOrderModal('${safeId}')" title="Visualizar pedido" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 cursor-pointer"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                 <button type="button" onclick="exportUpdatedOrder('${safeId}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-cyan text-black text-xs font-bold cursor-pointer">Baixar JSON</button>
                             </div>
                         </td>
