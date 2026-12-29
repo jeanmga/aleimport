@@ -355,7 +355,6 @@
         const WORKER_CHECKOUT_URL = `${WORKER_BASE}/`;
         const STORAGE_KEY_PRODUCTS = 'ale_import_products_v2';
         const STORAGE_KEY_CATEGORIES = 'ale_import_categories_v1';
-        const STORAGE_KEY_COUPONS = 'ale_import_coupons_v1';
         const STORAGE_KEY_WHATSAPP = 'ale_import_whatsapp_v1';
         const STORAGE_KEY_NEXT_ORDER = 'ale_next_order_num';
         const CATALOG_VERSION = '2026-12-23-catalog-sync-v1';
@@ -363,7 +362,6 @@
 
         let products = [];
         let categoriesList = [];
-        let couponsList = [];
         let appliedCoupon = null;
         let cart = [];
         let storeWhatsapp = DEFAULT_WHATSAPP;
@@ -452,15 +450,11 @@
                 const json = await res.json();
                 products = Array.isArray(json) ? json : (json.produtos || []);
                 categoriesList = Array.isArray(json.categorias) ? json.categorias : [];
-                couponsList = Array.isArray(json.cupons) ? json.cupons.map(normalizeCoupon).filter(c => c.code) : [];
                 localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
                 localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-                localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
             } catch (_) {
                 products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
                 categoriesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || '[]');
-                const storedCoupons = JSON.parse(localStorage.getItem(STORAGE_KEY_COUPONS) || '[]');
-                couponsList = Array.isArray(storedCoupons) ? storedCoupons.map(normalizeCoupon).filter(c => c.code) : [];
             }
             products = products.map(p => ({ ...p, images: getProductImages(p), description: p.description || '' }));
             storeWhatsapp = localStorage.getItem(STORAGE_KEY_WHATSAPP) || DEFAULT_WHATSAPP;
@@ -471,7 +465,6 @@
         function saveProductsLocal() {
             localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
             localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-            localStorage.setItem(STORAGE_KEY_COUPONS, JSON.stringify(couponsList));
         }
 
         function buildFeaturedSlides(sourceProducts, isDesktop) {
@@ -631,40 +624,58 @@
             el.textContent = message;
             el.classList.remove('hidden');
         }
-        function findValidCoupon(rawCode) {
-            const code = normalizeCouponCode(rawCode);
-            if (!code) return { ok: false, error: 'Digite um código de cupom.' };
-            const found = couponsList.find(c => normalizeCouponCode(c.code) === code);
-            if (!found) return { ok: false, error: 'Cupom não encontrado.' };
-            if (!found.active) return { ok: false, error: 'Este cupom está inativo.' };
-            if (found.type === 'percent' && !(Number(found.percent) > 0)) return { ok: false, error: 'Cupom percentual inválido.' };
-            return { ok: true, coupon: normalizeCoupon(found) };
-        }
         function calculateCartTotals(subtotal) {
             const totalItems = cart.reduce((s, i) => s + i.qty, 0);
             const cepVal = document.getElementById('customer-cep')?.value || '';
             const shippingInfo = cart.length === 0 ? null : calcularFretePorCEP(cepVal, totalItems);
             const baseShipping = shippingInfo ? shippingInfo.valor : 0;
-            let active = null;
-            if (appliedCoupon && cart.length > 0 && findValidCoupon(appliedCoupon.code).ok) active = findValidCoupon(appliedCoupon.code).coupon;
+            const active = (appliedCoupon && cart.length > 0 && appliedCoupon.active !== false)
+                ? normalizeCoupon(appliedCoupon)
+                : null;
             let discount = 0;
             let shipping = baseShipping;
             if (active) {
                 if (active.type === 'free_shipping') shipping = 0;
-                else if (active.type === 'percent') discount = Math.min(subtotal, Number((subtotal * (active.percent / 100)).toFixed(2)));
+                else if (active.type === 'percent' && active.percent > 0) {
+                    discount = Math.min(subtotal, Number((subtotal * (active.percent / 100)).toFixed(2)));
+                }
             }
             const total = Math.max(0, Number((subtotal - discount + shipping).toFixed(2)));
             return { subtotal, discount, shipping, total, activeCoupon: active, shippingInfo };
         }
-        function applyCouponFromInput() {
+        async function applyCouponFromInput() {
             const inp = document.getElementById('coupon-input');
-            const res = findValidCoupon(inp.value);
-            if (!res.ok) { setCouponFeedback(res.error, true); return; }
-            appliedCoupon = res.coupon;
-            inp.value = res.coupon.code;
-            setCouponFeedback('');
-            updateCartUI();
-            showToast(`Cupom ${res.coupon.code} aplicado!`);
+            const btn = document.getElementById('apply-coupon-btn');
+            const code = normalizeCouponCode(inp.value);
+            if (!code) { setCouponFeedback('Digite um código de cupom.', true); return; }
+
+            btn.disabled = true;
+            try {
+                const res = await fetch(`${WORKER_BASE}/coupons/validate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.coupon) {
+                    setCouponFeedback(data.error || 'Cupom não encontrado ou inválido.', true);
+                    return;
+                }
+                const normalized = normalizeCoupon(data.coupon);
+                if (!normalized.active || (normalized.type === 'percent' && !(normalized.percent > 0))) {
+                    setCouponFeedback('Este cupom está inativo ou inválido.', true);
+                    return;
+                }
+                appliedCoupon = normalized;
+                inp.value = normalized.code;
+                setCouponFeedback('');
+                updateCartUI();
+                showToast(`Cupom ${normalized.code} aplicado!`);
+            } catch (_) {
+                setCouponFeedback('Erro ao validar cupom. Tente novamente.', true);
+            } finally {
+                btn.disabled = false;
+            }
         }
         function removeAppliedCoupon() {
             appliedCoupon = null;
@@ -724,10 +735,6 @@
             }).join('');
 
             const totals = calculateCartTotals(sub);
-            if (appliedCoupon && !totals.activeCoupon) {
-                appliedCoupon = null;
-                setCouponFeedback('O cupom anterior não está mais ativo.', true);
-            }
             renderCouponUI(totals.activeCoupon, totals.discount);
 
             if (hint) {
