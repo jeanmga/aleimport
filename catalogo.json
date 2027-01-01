@@ -9,6 +9,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1798847129790",
+      "name": "Creme Corporal Bath & Body Works Into The Night (70g)",
+      "category": "Cosméticos",
+      "price": 107.9,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/b&bbodycreamintothenight/image1.jpg"
+      ],
+      "description": "Deixe sua pele profundamente hidratada, macia e envolvida em uma fragrância marcante e sofisticada com o Into The Night Ultimate Hydration Body Cream da Bath & Body Works — um dos aromas mais icônicos, sensuais e desejados da marca (com notas envolventes de framboesa escura, cristais de âmbar, pétalas de rosa aveludadas, patchouli cremoso e almíscar mocha).\n\nSua fórmula rica e cremosa conta com Manteiga de Karité (Shea Butter) e Ácido Hialurônico (Hyaluronic Acid), oferecendo até 48 horas de hidratação intensa e proteção contra o ressecamento (Dry Skin Defense). A bisnaga compacta de 70g (Travel Size) é ideal para carregar na bolsa, nécessaire ou mala de viagem.\n\nDestaques do produto:\n\nHidratação profunda por até 48 horas com Manteiga de Karité e Ácido Hialurônico\nFragrância Into The Night: marcante, elegante e de longa fixação na pele\nFórmula testada e aprovada por dermatologistas (Dermatologist Approved)\nTamanho prático de 70g (2.5 oz), perfeito para levar na bolsa ou em viagens\n\nEspecificações:\n\nMarca: Bath & Body Works\nLinha: Ultimate Hydration Body Cream\nFragrância: Into The Night\nConteúdo: 70g (2.5 oz)\nCondição: Produto novo e importado",
+      "featured": false
+    },
+    {
       "id": "p_1798838509887",
       "name": "Álcool em Gel Bath & Body Works PocketBac Champagne Toast (29ml)",
       "category": "Beleza e Cuidados Pessoais",
