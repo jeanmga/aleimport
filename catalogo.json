@@ -9,6 +9,18 @@
   ],
   "produtos": [
     {
+      "id": "p_1798836795487",
+      "name": "Creme Hidratante Dove Body Love Beauty Cream Rosto e Corpo 75ml Importado",
+      "category": "Cosméticos",
+      "price": 51,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/dovebodylove/image0.jpg"
+      ],
+      "description": "Creme Hidratante Dove Body Love – Beauty Cream para Rosto e Corpo (75ml)\n\nCuide da sua pele todos os dias com o Dove Body Love Beauty Cream, um creme hidratante versátil desenvolvido tanto para o rosto quanto para o corpo (for face & body). Sua fórmula nutritiva oferece até 24 horas de hidratação, deixando a pele macia, suave e bem cuidada desde a primeira aplicação.\n\nCom textura leve de rápida absorção e toque seco (no greasy feel), ele hidrata sem deixar a pele oleosa ou pegajosa. O pote compacto de 75ml é perfeito para levar na bolsa, mochila, nécessaire ou viagens.\n\nDestaques do produto:\n\nUso 2 em 1: indicado para o rosto e para o corpo\nHidratação prolongada por até 24 horas (for soft and hydrated skin)\nAbsorção rápida e sensação não oleosa (fast absorption / no greasy feel)\nEmbalagem compacta e prática de 75ml para carregar no dia a dia\n\nEspecificações:\n\nMarca: Dove\nLinha: Body Love – Beauty Cream (Crème de Beauté)\nConteúdo: 75ml (2.53 fl. oz.)\nCondição: Produto novo e importado",
+      "featured": false
+    },
+    {
       "id": "p_1798836073087",
       "name": "Caneta Tira Manchas Instantâneo OxiClean Mini 7ml Importada EUA",
       "category": "Casa e Lavanderia",
