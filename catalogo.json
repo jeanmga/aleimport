@@ -8,6 +8,19 @@
   ],
   "produtos": [
     {
+      "id": "p_1798834124392",
+      "name": "Hidratante Labial Spa Luxury Brazilian Hibiscus Mini Lip Butter 1,5g Cada",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 49,
+      "stock": 2,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/spaluxurybrazilianhibiscus/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/spaluxurybrazilianhibiscus/image1.jpg"
+      ],
+      "description": "Kit com 2 Hidratantes Labiais Spa Luxury – Brazilian Hibiscus Mini Lip Butter\n\nMantenha seus lábios sempre macios, nutridos e protegidos com o kit Brazilian Hibiscus Mini Lip Butter da Spa Luxury. Com fórmula hidratante e nutritiva (Moisturizes & Nourish), ele ajuda a evitar o ressecamento diário e deixa os lábios com toque suave e sedoso.\n\nPor serem em tamanho mini e virem em embalagem com 2 unidades, são perfeitos para levar na bolsa, no bolso, na nécessaire ou deixar um em casa e outro no carro/trabalho.\n\nDestaques do produto:\n\nHidrata e nutre profundamente, deixando os lábios macios (Leaving Lips Feeling Smooth)\nFragrância suave e agradável de Hibisco (Brazilian Hibiscus)\nFormato bastão prático, compacto e fácil de aplicar\nKit econômico com 2 unidades lacradas na cartela original\n\nEspecificações:\n\nMarca: Spa Luxury\nLinha: Brazilian Hibiscus Mini Lip Butter\nConteúdo: 2 unidades de 1,5g cada (0.05 oz) – Peso total: 3g (0.1 oz)\nCondição: Produto novo, importado e lacrado na embalagem original",
+      "featured": false
+    },
+    {
       "id": "p_1798415707827",
       "name": "Hidratante Labial Spa Luxury Brazilian Sol Mini Lip Butter 2 x 1,5g",
       "category": "Beleza e Cuidados Pessoais",
