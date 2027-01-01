@@ -9,6 +9,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798837720399",
+      "name": "Creme Hidratante Dove Body Love Rich Nourishment Rosto e Corpo 75ml",
+      "category": "Cosméticos",
+      "price": 51,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/dovebodyloverich/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/dovebodyloverich/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/cosmeticos/dovebodyloverich/image2.jpg"
+      ],
+      "description": "Creme Hidratante Intensivo Dove Body Love – Rich Nourishment Cream para Rosto e Corpo (75ml)\n\nRecupere a maciez e a nutrição profunda da sua pele com o Dove Body Love Rich Nourishment Cream. Desenvolvido tanto para o rosto quanto para o corpo (for face & body), ele conta com fórmula rica e nutritiva enriquecida com Sérum Restaurador de Ceramidas (with Ceramide Restoring Serum), oferecendo até 72 horas de hidratação e cuidado prolongado.\n\nIdeal para peles secas, extrassecas ou áreas mais ressecadas como mãos, cotovelos e joelhos, sua textura cremosa nutre intensamente e ajuda a fortalecer a barreira natural da pele. O pote compacto de 75ml é perfeito para carregar na bolsa, mochila, nécessaire ou viagens.\n\nDestaques do produto:\n\nUso 2 em 1: indicado para o rosto e para o corpo\nHidratação e nutrição intensa por até 72 horas (long-lasting care for nourished skin)\nEnriquecido com Sérum Restaurador de Ceramidas\nEmbalagem compacta e prática de 75ml para carregar no dia a dia\n\nEspecificações:\n\nMarca: Dove\nLinha: Body Love – Rich Nourishment Cream (Crème Nourrissante Riche)\nConteúdo: 75ml (2.53 fl. oz.)\nCondição: Produto novo e importado",
+      "featured": false
+    },
+    {
       "id": "p_1798836795487",
       "name": "Creme Hidratante Dove Body Love Beauty Cream Rosto e Corpo Rosa 75ml",
       "category": "Cosméticos",
