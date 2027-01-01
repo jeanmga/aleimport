@@ -1,12 +1,27 @@
 {
   "categorias": [
     "Beleza e Cuidados Pessoais",
+    "Casa e Lavanderia",
     "Cosméticos",
     "Miniaturas",
     "Perfumaria",
     "Utilidades Domésticas"
   ],
   "produtos": [
+    {
+      "id": "p_1798836073087",
+      "name": "Caneta Tira Manchas Instantâneo OxiClean Mini 7ml Importada EUA",
+      "category": "Casa e Lavanderia",
+      "price": 53,
+      "stock": 4,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/limpeza/oxiclean/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/limpeza/oxiclean/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/limpeza/oxiclean/image2.jpg"
+      ],
+      "description": "Caneta Tira-Manchas Instantâneo OxiClean Mini Multi-Purpose (7ml)\n\nImprevistos acontecem a qualquer hora, mas uma mancha na roupa não precisa estragar o seu dia. A caneta tira-manchas portátil OxiClean Mini Multi-Purpose Instant Stain Remover foi desenvolvida para agir na hora (On-the-Go), removendo manchas difíceis de tecidos sem precisar lavar a peça imediatamente.\n\nCom 7ml de conteúdo (rende 2x mais comparado às canetas tradicionais de 3,5ml), ela tem o tamanho ideal para carregar na bolsa, mochila, carro, mala de viagem ou deixar na gaveta do escritório.\n\nIndicado para remover manchas recentes de:\n\nAlimentos (Food): molhos, ketchup, chocolate, gordura leve, frutas\nBebidas (Beverage): café, chá, sucos, vinho, refrigerante\nTinta (Ink): riscos leves de caneta\nMaquiagem (Makeup): base, batom, pó compacto\n\nDestaques do produto:\n\nAção rápida e prática: basta pressionar a ponta sobre a mancha fresca e esfregar suavemente\nFórmula multiuso segura para a maioria dos tecidos laváveis (brancos e coloridos)\nFormato compacto tipo caneta com tampa protetora — não vaza na bolsa\nRende o dobro (7ml / 0.24 fl oz)\n\nEspecificações:\n\nMarca: OxiClean\nModelo: Mini Multi-Purpose Instant Stain Remover\nConteúdo: 7ml (0.24 fl oz)\nOrigem: Importado dos EUA (Made in the U.S.A.)\nCondição: Produto novo e lacrado na cartela original",
+      "featured": false
+    },
     {
       "id": "p_1798834932752",
       "name": "Creme Hidratante Corporal Vaseline Intensive Care Cocoa Glow 75ml Importado",
