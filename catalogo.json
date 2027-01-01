@@ -9,6 +9,20 @@
   ],
   "produtos": [
     {
+      "id": "p_1798838509887",
+      "name": "Álcool em Gel Bath & Body Works PocketBac Champagne Toast (29ml)",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 52.9,
+      "stock": 1,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchamptoastsanitizer/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchamptoastsanitizer/image1.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/b&bchamptoastsanitizer/image2.jpg"
+      ],
+      "description": "Álcool em Gel Higienizador Hidratante Bath & Body Works PocketBac – Champagne Toast (29ml)\n\nMantenha suas mãos limpas, protegidas e deliciosamente perfumadas em qualquer lugar com o clássico PocketBac Anti-Bacterial Moisturizing Hand Sanitizer da Bath & Body Works, na fragrância icônica e queridinha Champagne Toast.\n\nDiferente dos higienizadores comuns que ressecam a pele, sua fórmula hidratante (Moisturizing) limpa e elimina germes deixando as mãos macias, suaves e com um aroma frutado sofisticado e vibrante (notas de champanhe borbulhante, frutas vermelhas e tangerina suculenta). O frasco compacto de 29ml cabe facilmente no bolso, na bolsa, na mochila ou nos suportes exclusivos PocketBac.\n\nDestaques do produto:\n\nHigieniza e protege as mãos enquanto hidrata a pele (Anti-Bacterial Moisturizing)\nFragrância Champagne Toast — uma das mais vendidas e elogiadas da Bath & Body Works\nSecagem rápida, sem deixar as mãos pegajosas\nFrasco portátil de 29ml com tampa flip-top segura, ideal para carregar no dia a dia\n\nEspecificações:\n\nMarca: Bath & Body Works\nLinha: PocketBac – Anti-Bacterial Moisturizing Hand Sanitizer\nFragrância: Champagne Toast\nConteúdo: 29ml (1 fl oz)\nCondição: Produto novo e importado",
+      "featured": false
+    },
+    {
       "id": "p_1798837720399",
       "name": "Creme Hidratante Dove Body Love Rich Nourishment Rosto e Corpo 75ml",
       "category": "Cosméticos",
