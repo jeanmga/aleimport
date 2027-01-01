@@ -8,6 +8,19 @@
   ],
   "produtos": [
     {
+      "id": "p_1798834932752",
+      "name": "Creme Hidratante Corporal Vaseline Intensive Care Cocoa Glow 75ml Importado",
+      "category": "Beleza e Cuidados Pessoais",
+      "price": 59,
+      "stock": 5,
+      "images": [
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/vaselineintensivecarecocoaglow/image0.jpg",
+        "https://jeanmga.github.io/aleimport/catalogo/belezaecuidadospessoais/vaselineintensivecarecocoaglow/image1.jpg"
+      ],
+      "description": "Creme Hidratante Corporal Vaseline Intensive Care – Cocoa Glow (75ml)\n\nGaranta hidratação profunda e brilho natural para a sua pele com o Vaseline Intensive Care Cocoa Glow. Enriquecido com manteiga de cacau pura (With pure cocoa butter) e micropartículas da clássica Vaseline Jelly, ele ajuda a restaurar a pele seca e opaca desde a primeira aplicação, devolvendo a maciez e a luminosidade natural.\n\nSua embalagem compacta de 75ml em pote redondo é super prática para carregar na bolsa, mochila ou nécessaire e manter o cuidado diário em qualquer lugar — ideal também para áreas mais ressecadas como mãos, cotovelos e joelhos.\n\nDestaques do produto:\n\nFormulado com manteiga de cacau pura e Vaseline Jelly\nHidrata profundamente e ajuda a recuperar a vitalidade e o viço natural da pele\nTextura cremosa de rápida absorção com fragrância suave e envolvente de cacau\nEmbalagem compacta e portátil de 75ml, perfeita para o dia a dia e viagens\n\nEspecificações:\n\nMarca: Vaseline\nLinha: Intensive Care – Cocoa Glow (Body Cream)\nConteúdo: 75ml (2.53 fl. oz. U.S.)\nCondição: Produto novo e importado",
+      "featured": false
+    },
+    {
       "id": "p_1798834124392",
       "name": "Hidratante Labial Spa Luxury Brazilian Hibiscus Mini Lip Butter 1,5g Cada",
       "category": "Beleza e Cuidados Pessoais",
