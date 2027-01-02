@@ -90,28 +90,13 @@
                 <button id="admin-tab-sales" type="button" class="px-4 py-2 rounded-xl bg-white text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer border border-zinc-200">
                     Vendas (Pedidos)
                 </button>
+                <button id="admin-tab-settings" type="button" class="px-4 py-2 rounded-xl bg-white text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer border border-zinc-200">
+                    Configurações
+                </button>
             </div>
 
             <!-- Aba: Produtos & Estoque -->
             <div id="admin-products-view" class="space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div class="bg-white border border-zinc-200 rounded-xl p-4">
-                        <h2 class="text-sm font-bold text-black mb-2">WhatsApp para avisos</h2>
-                        <div class="flex gap-2">
-                            <input id="admin-whatsapp-input" type="text" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
-                            <button id="save-whatsapp-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Salvar</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white border border-zinc-200 rounded-xl p-4">
-                        <h2 class="text-sm font-bold text-black mb-2">Próximo nº de pedido</h2>
-                        <div class="flex gap-2">
-                            <input id="admin-next-order-input" type="number" min="101" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
-                            <button id="save-next-order-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Aplicar</button>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-4">
                         <h2 id="product-form-title" class="text-sm font-bold text-black flex items-center gap-2">
@@ -179,15 +164,15 @@
                         </div>
                     </div>
                     <div class="overflow-x-auto border border-zinc-200 rounded-xl">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-zinc-200/70 text-zinc-700 text-xs uppercase">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-zinc-200/70 text-zinc-700 text-[11px] uppercase">
                                 <tr>
-                                    <th class="px-4 py-3">Produto</th>
-                                    <th class="px-4 py-3">Categoria</th>
-                                    <th class="px-4 py-3">Preço</th>
-                                    <th class="px-4 py-3">Estoque</th>
-                                    <th class="px-4 py-3 text-center">Banner</th>
-                                    <th class="px-4 py-3 text-right">Ações</th>
+                                    <th class="px-3 py-2">Produto</th>
+                                    <th class="px-3 py-2">Categoria</th>
+                                    <th class="px-3 py-2">Preço</th>
+                                    <th class="px-3 py-2">Estoque</th>
+                                    <th class="px-3 py-2 text-center">Banner</th>
+                                    <th class="px-3 py-2 text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-products-tbody" class="divide-y divide-zinc-200 bg-white"></tbody>
@@ -320,6 +305,27 @@
                             <tr><td colspan="6" class="px-4 py-6 text-center text-zinc-400">Clique em "Atualizar do GitHub" para carregar os pedidos.</td></tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Aba: Configurações -->
+            <div id="admin-settings-view" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-white border border-zinc-200 rounded-xl p-4">
+                        <h2 class="text-sm font-bold text-black mb-2">WhatsApp para avisos</h2>
+                        <div class="flex gap-2">
+                            <input id="admin-whatsapp-input" type="text" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
+                            <button id="save-whatsapp-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Salvar</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-zinc-200 rounded-xl p-4">
+                        <h2 class="text-sm font-bold text-black mb-2">Próximo nº de pedido</h2>
+                        <div class="flex gap-2">
+                            <input id="admin-next-order-input" type="number" min="101" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm">
+                            <button id="save-next-order-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">Aplicar</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </main>
@@ -541,15 +547,18 @@
         function switchAdminTab(tab) {
             const isSales = tab === 'sales';
             const isCoupons = tab === 'coupons';
-            document.getElementById('admin-products-view').classList.toggle('hidden', isSales || isCoupons);
+            const isSettings = tab === 'settings';
+            document.getElementById('admin-products-view').classList.toggle('hidden', isSales || isCoupons || isSettings);
             document.getElementById('admin-coupons-view').classList.toggle('hidden', !isCoupons);
             document.getElementById('admin-sales-view').classList.toggle('hidden', !isSales);
+            document.getElementById('admin-settings-view').classList.toggle('hidden', !isSettings);
 
             const activeCls = 'px-4 py-2 rounded-xl bg-black text-cyan text-xs font-extrabold cursor-pointer';
             const idleCls = 'px-4 py-2 rounded-xl bg-white text-zinc-700 hover:text-black text-xs font-extrabold cursor-pointer border border-zinc-200';
-            document.getElementById('admin-tab-products').className = (!isSales && !isCoupons) ? activeCls : idleCls;
+            document.getElementById('admin-tab-products').className = (!isSales && !isCoupons && !isSettings) ? activeCls : idleCls;
             document.getElementById('admin-tab-coupons').className = isCoupons ? activeCls : idleCls;
             document.getElementById('admin-tab-sales').className = isSales ? activeCls : idleCls;
+            document.getElementById('admin-tab-settings').className = isSettings ? activeCls : idleCls;
 
             if (isCoupons) { renderCouponsTable(); fetchCouponsFromGitHub({ silent: true }); }
             else if (isSales) { renderSalesTable(); fetchOrdersFromGitHub({ promptIfMissing: false }); }
@@ -637,15 +646,15 @@
             if (adminSortOrder === 'alpha-desc') rows.sort((a,b) => b.name.localeCompare(a.name,'pt-BR'));
             tbody.innerHTML = rows.map(p => `
                 <tr class="hover:bg-zinc-50">
-                    <td class="px-4 py-3 font-semibold">${escapeHtml(p.name)}</td>
-                    <td class="px-4 py-3 text-zinc-600">${escapeHtml(p.category)}</td>
-                    <td class="px-4 py-3">${formatCurrency(p.price)}</td>
-                    <td class="px-4 py-3"><input type="number" min="0" value="${p.stock}" onchange="updateProductStock('${p.id}', this.value)" class="w-16 px-2 py-1 rounded border text-center font-bold"></td>
-                    <td class="px-4 py-3 text-center"><input type="checkbox" ${p.featured ? 'checked' : ''} onchange="toggleProductFeatured('${p.id}', this.checked)"></td>
-                    <td class="px-4 py-3 text-right">
-                        <div class="inline-flex items-center justify-end gap-1.5">
-                            <button type="button" onclick="startEditProduct('${p.id}')" title="Editar produto" class="p-1.5 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                            <button type="button" onclick="deleteProduct('${p.id}')" title="Excluir produto" class="p-1.5 rounded-lg text-red-600 hover:text-white hover:bg-red-600 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    <td class="px-3 py-1.5 font-semibold text-black">${escapeHtml(p.name)}</td>
+                    <td class="px-3 py-1.5 text-zinc-600">${escapeHtml(p.category)}</td>
+                    <td class="px-3 py-1.5 whitespace-nowrap">${formatCurrency(p.price)}</td>
+                    <td class="px-3 py-1.5"><input type="number" min="0" value="${p.stock}" onchange="updateProductStock('${p.id}', this.value)" class="w-14 px-1.5 py-0.5 rounded border text-center text-xs font-bold"></td>
+                    <td class="px-3 py-1.5 text-center"><input type="checkbox" ${p.featured ? 'checked' : ''} onchange="toggleProductFeatured('${p.id}', this.checked)" class="w-3.5 h-3.5 accent-cyan"></td>
+                    <td class="px-3 py-1.5 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center justify-end gap-1">
+                            <button type="button" onclick="startEditProduct('${p.id}')" title="Editar produto" class="p-1 rounded-lg text-zinc-700 hover:text-black hover:bg-cyan-light/70 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" onclick="deleteProduct('${p.id}')" title="Excluir produto" class="p-1 rounded-lg text-red-600 hover:text-white hover:bg-red-600 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </div>
                     </td>
                 </tr>
@@ -1188,6 +1197,7 @@
         document.getElementById('admin-tab-products').addEventListener('click', () => switchAdminTab('products'));
         document.getElementById('admin-tab-coupons').addEventListener('click', () => switchAdminTab('coupons'));
         document.getElementById('admin-tab-sales').addEventListener('click', () => switchAdminTab('sales'));
+        document.getElementById('admin-tab-settings').addEventListener('click', () => switchAdminTab('settings'));
         document.getElementById('sales-stage-filter').addEventListener('change', (e) => { salesStageFilter = e.target.value; renderSalesTable(); });
         document.getElementById('sales-order-sort').addEventListener('change', (e) => { salesOrderSort = e.target.value; renderSalesTable(); });
         document.getElementById('admin-sort-select').addEventListener('change', (e) => { adminSortOrder = e.target.value; renderAdminTable(); });
